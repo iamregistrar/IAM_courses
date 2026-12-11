@@ -1,0 +1,544 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.78in, top=0.75in, bottom=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{iamnavy}{RGB}{22,48,84}
+\definecolor{iamteal}{RGB}{28,104,116}
+\definecolor{iamcrimson}{RGB}{138,38,53}
+\definecolor{iamtint}{RGB}{243,247,252}
+\definecolor{iamgray}{RGB}{95,100,110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iamnavy,
+    urlcolor=iamteal,
+    pdftitle={MATH 105: Fundamental Combinatorics -- 7-Day Assignment Solutions},
+    pdfauthor={Institute of Analytical Machines}
+}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{iamgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{iamgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\Large\bfseries\color{iamnavy}}{\thesection.}{0.6em}{}[\vspace{2pt}{\color{iamnavy!30}\titlerule[0.8pt]}]
+
+\newenvironment{solblock}[2]{%
+    \par\medskip\noindent\textbf{\color{iamnavy}#1}\hfill{\footnotesize\color{iamgray}\textit{[#2]}}\par\nopagebreak\vspace{2pt}%
+}{\par\medskip}
+
+\newcommand{\ans}[1]{\ifmmode{\color{iamcrimson}#1}\else\textbf{\color{iamcrimson}#1}\fi}
+\newcommand{\method}[1]{\par\noindent\textbf{\color{iamteal}#1}\ }
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+
+\setlist[itemize]{itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{itemsep=2pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{\color{iamgray}Institute of Analytical Machines}}\\[3pt]
+    {\LARGE\bfseries\color{iamnavy} MATH 105: Fundamental Combinatorics}\\[4pt]
+    {\large\color{iamteal} Detailed Solutions to 7-Day Assignment Problem Set}\\[2pt]
+    {\small\color{iamgray} Complete Solutions for Introductory Problems \#1--\#51 (Andreescu \& Feng)}
+\end{center}
+\vspace{4pt}
+{\color{iamnavy!40}\hrule height 1pt}
+\vspace{6pt}
+
+\tableofcontents
+\vspace{6pt}
+
+% ============================================================================
+\section{Day 1: Counting Principles, Permutations \& Place-Value Enumeration}
+% ============================================================================
+
+\begin{solblock}{Problem 1.1 (Alphabetical Monograms)}{Intro.\ \#1; AHSME 1989}
+\method{Method 1 (Bijection):} Because the surname begins with $Z$ and all three initials must be distinct and strictly increasing alphabetically, the first and middle initials must form a $2$-element subset of the first $25$ letters $\{A, B, \dots, Y\}$. Every $2$-element subset has a unique alphabetical ordering, so the count is
+\[
+    \binom{25}{2} = \frac{25 \cdot 24}{2} = \ans{300}.
+\]
+\method{Method 2 (Direct Summation):} Fixing the first initial at position $k \in \{1, \dots, 24\}$ leaves $25 - k$ choices for the middle initial, giving $24 + 23 + \cdots + 1 = \frac{24 \cdot 25}{2} = \ans{300}$.
+\end{solblock}
+
+\begin{solblock}{Problem 1.2 (Locker Digit Cost)}{Intro.\ \#2; AHSME 1999}
+At $\$0.02$ per digit, the total number of digits purchased is $137.94 / 0.02 = 6897$.
+Count digits by number of decimal places:
+\begin{itemize}
+    \item Lockers $1$--$9$: $9 \times 1 = 9$ digits.
+    \item Lockers $10$--$99$: $90 \times 2 = 180$ digits.
+    \item Lockers $100$--$999$: $900 \times 3 = 2700$ digits.
+\end{itemize}
+Together, lockers $1$ through $999$ consume $9 + 180 + 2700 = 2889$ digits. The remaining $6897 - 2889 = 4008$ digits belong to $4$-digit locker numbers, accounting for $4008 / 4 = 1002$ lockers. Thus $N = 999 + 1002 = \ans{2001}$.
+\end{solblock}
+
+\begin{solblock}{Problem 1.3 (Concatenated Digit Index)}{Intro.\ \#5; AHSME 1983}
+Block the digits after the decimal point by integer length:
+\begin{itemize}
+    \item $1$-digit numbers ($1$--$9$): $9$ digits.
+    \item $2$-digit numbers ($10$--$99$): $90 \times 2 = 180$ digits.
+\end{itemize}
+After $189$ digits, $1983 - 189 = 1794$ digits remain in the $3$-digit block. Dividing gives $1794 = 3 \times 598 + 0$, so the $1983^{\text{rd}}$ digit is the final (units) digit of the $598^{\text{th}}$ three-digit integer. Since the first three-digit integer is $100$, the $598^{\text{th}}$ is $100 + 598 - 1 = 697$, whose units digit is \ans{$7$}.
+\end{solblock}
+
+\begin{solblock}{Problem 1.4 (Stepladder Play-Off Orders)}{Intro.\ \#7; AHSME 1988}
+The play-off consists of $4$ sequential matches: ($\#5$ vs $\#4$), (winner vs $\#3$), (winner vs $\#2$), and (winner vs $\#1$). Each match has $2$ independent outcomes (win/loss), and distinct sequences of $4$ match outcomes assign a distinct prize ranking (specifically, the loser of match $k$ receives $(6-k)^{\text{th}}$ prize, and the final winner takes $1^{\text{st}}$). By the Product Rule, there are $2^4 = \ans{16}$ possible prize orders.
+\end{solblock}
+
+\begin{solblock}{Problem 1.5 (Spider Socks and Shoes)}{Intro.\ \#8; AMC12 2001}
+Label the $8$ socks $s_1, \dots, s_8$ and $8$ shoes $h_1, \dots, h_8$. There are $16!$ unconstrained permutations of these $16$ distinct items. Partition the permutations into classes by fixing the $2$ positions occupied by $\{s_k, h_k\}$ for each leg $k = 1, \dots, 8$; each class has $2^8$ permutations corresponding to swapping $s_k$ and $h_k$ independently on each leg, and exactly $1$ permutation per class satisfies $s_k$ before $h_k$ for every $k$. Hence there are \ans{$16! / 2^8$} valid orders.
+\end{solblock}
+
+\begin{solblock}{Problem 1.6 (Carry-Free Consecutive Addition)}{Intro.\ \#15; AIME 1992}
+Write $n = \overline{1abc}$ with $a,b,c \in \{0,\dots,9\}$ (note $n=2000$ has no successor in the set, and $n=1999$ has $1999+2000=3999$, which requires no carries). For any $n < 1999$, examine the rightmost digit of $n$ that is not $9$:
+\begin{itemize}
+    \item $c \neq 9$: then $n+1 = \overline{1ab(c+1)}$, so no carrying in adding $n+(n+1)$ requires $c+(c+1) \le 9$ ($c \le 4$) and $2b, 2a \le 9$ ($a,b \le 4$). Count: $5^3 = 125$.
+    \item $c = 9, b \neq 9$: then $n+1 = \overline{1a(b+1)0}$, requiring $b \le 4, a \le 4$ ($9+0=9$ carries nothing). Count: $5^2 = 25$.
+    \item $b = c = 9, a \neq 9$: then $n+1 = \overline{1(a+1)00}$, requiring $a \le 4$. Count: $5$.
+    \item $n = 1999$: $1999 + 2000 = 3999$ has no carry. Count: $1$.
+\end{itemize}
+Total pairs: $125 + 25 + 5 + 1 = \ans{156}$.
+\end{solblock}
+
+\begin{solblock}{Problem 1.7 (Attribute-Differing Blocks)}{Intro.\ \#18; AHSME 1989}
+From the reference block (\textit{plastic, medium, red, circle}), changing an attribute yields $2-1=1$ choice for material, $3-1=2$ for size, $4-1=3$ for color, and $4-1=3$ for shape. To differ in exactly $\binom{4}{2}=6$ pairs of attributes, sum the outcomes of each pair:
+\[
+    (1\cdot 2) + (1\cdot 3) + (1\cdot 3) + (2\cdot 3) + (2\cdot 3) + (3\cdot 3) = 2 + 3 + 3 + 6 + 6 + 9 = \ans{29}.
+\]
+\end{solblock}
+
+% ============================================================================
+\section{Day 2: Combinations, Stars \& Bars, Inclusion--Exclusion \& Parity}
+% ============================================================================
+
+\begin{solblock}{Problem 2.1 (Odd Binomial Coefficients)}{Intro.\ \#3; Revista Matematic\u{a} Timi\c{s}oara}
+Since $n$ is odd, $\binom{n}{k} = \binom{n}{n-k}$ pairs the first $(n-1)/2$ entries $\binom{n}{1}, \dots, \binom{n}{(n-1)/2}$ identically with the remaining entries $\binom{n}{(n+1)/2}, \dots, \binom{n}{n-1}$. Therefore,
+\[
+    \sum_{k=1}^{(n-1)/2} \binom{n}{k} = \frac{1}{2}\sum_{k=1}^{n-1} \binom{n}{k} = \frac{1}{2}\bigl(2^n - 2\bigr) = 2^{n-1} - 1.
+\]
+Because $n > 1$, $2^{n-1}-1$ is odd. A sum of integers is odd if and only if an odd number of its summands are odd, completing the proof.
+\end{solblock}
+
+\begin{solblock}{Problem 2.2 (Divisibility Exclusion Count)}{Intro.\ \#4; AMC12 2001}
+Let $M(d)$ be the set of multiples of $d$ in $\{1, \dots, 2001\}$, so $|M(d)| = \lfloor 2001/d \rfloor$.
+First count multiples of $3$ or $4$:
+\[
+    |M(3) \cup M(4)| = |M(3)| + |M(4)| - |M(12)| = \lfloor \tfrac{2001}{3}\rfloor + \lfloor \tfrac{2001}{4}\rfloor - \lfloor \tfrac{2001}{12}\rfloor = 667 + 500 - 166 = 1001.
+\]
+Among these, subtract those divisible by $5$, namely $|M(15) \cup M(20)|$:
+\[
+    |M(15) \cup M(20)| = |M(15)| + |M(20)| - |M(60)| = \lfloor \tfrac{2001}{15}\rfloor + \lfloor \tfrac{2001}{20}\rfloor - \lfloor \tfrac{2001}{60}\rfloor = 133 + 100 - 33 = 200.
+\]
+Thus $1001 - 200 = \ans{801}$ integers satisfy the condition.
+\end{solblock}
+
+\begin{solblock}{Problem 2.3 (Reduced Fractions with Product $20!$)}{Intro.\ \#10; AIME 1991}
+For $p/q$ to be in lowest terms, $\gcd(p,q) = 1$. Consequently, for each prime $r \mid 20!$, the entire prime-power factor $r^{v_r(20!)}$ must divide either $p$ or $q$, never both. The primes not exceeding $20$ are $2, 3, 5, 7, 11, 13, 17, 19$ ($8$ primes). Assigning each prime power to either $p$ or $q$ produces $2^8 = 256$ reduced fractions $p/q$ with $pq = 20!$. Grouping them into $128$ reciprocal pairs $\{p/q, q/p\}$ (note $p/q \neq 1$ since $20!$ is not a square), exactly one member of each pair lies in $(0,1)$. Thus there are \ans{$128$} such rationals.
+\end{solblock}
+
+\begin{solblock}{Problem 2.4 (Non-Consecutive Integer Selection)}{Intro.\ \#11}
+Any valid selection $1 \le a_1 < a_2 < a_3 < a_4 < a_5 \le 18$ satisfies $a_{i+1} - a_i \ge 2$. Map $(a_1, \dots, a_5) \mapsto (b_1, \dots, b_5) = (a_1, a_2-1, a_3-2, a_4-3, a_5-4)$. Then $1 \le b_1 < b_2 < b_3 < b_4 < b_5 \le 14$, and the inverse map $a_i = b_i + (i-1)$ recovers a valid selection uniquely. Thus the number of choices is $\binom{14}{5} = \ans{2002}$.
+\end{solblock}
+
+\begin{solblock}{Problem 2.5 (Odd Integer Quadruples)}{Intro.\ \#13; AIME 1998}
+Write $x_i = 2y_i - 1$ with positive integers $y_i \ge 1$. Substituting into $x_1+x_2+x_3+x_4 = 98$ gives
+\[
+    2(y_1 + y_2 + y_3 + y_4) - 4 = 98 \implies y_1 + y_2 + y_3 + y_4 = 51.
+\]
+By Stars and Bars for positive integer solutions, the count is $\binom{51-1}{4-1} = \binom{50}{3} = \ans{19{,}600}$.
+\end{solblock}
+
+\begin{solblock}{Problem 2.6 (Separated Professors in a Row)}{Intro.\ \#16; AHSME 1994}
+Imagine $6$ indistinguishable student slots placed in a line. To ensure every professor sits strictly between two students and no two professors are adjacent, the $3$ professors must occupy $3$ distinct gaps chosen from the $5$ interior gaps between the $6$ students. The number of ordered assignments of Professors Alpha, Beta, and Gamma to $3$ of these $5$ gaps is $P(5,3) = 5 \times 4 \times 3 = \ans{60}$.
+\end{solblock}
+
+\begin{solblock}{Problem 2.7 (Memorable Telephone Numbers)}{Intro.\ \#19; AHSME 1998}
+Let $A$ be the set of $7$-digit numbers with $d_1d_2d_3 = d_4d_5d_6$ and $B$ the set with $d_1d_2d_3 = d_5d_6d_7$.
+\begin{itemize}
+    \item In $A$, $d_4d_5d_6$ determines $d_1d_2d_3$ uniquely and $d_7$ is free, so $|A| = 10^3 \cdot 10 = 10^4$.
+    \item Symmetrically, $|B| = 10^4$.
+    \item In $A \cap B$, $d_4d_5d_6 = d_5d_6d_7$ forces $d_4 = d_5 = d_6 = d_7$ (and hence $d_1 = d_2 = d_3 = d_4$), giving $|A \cap B| = 10$ constant strings.
+\end{itemize}
+By Inclusion--Exclusion, $|A \cup B| = 10^4 + 10^4 - 10 = \ans{19{,}990}$.
+\end{solblock}
+
+% ============================================================================
+\section{Day 3: Bijections, Double Counting, Symmetry \& Expectation}
+% ============================================================================
+
+\begin{solblock}{Problem 3.1 (Checkerboard Colorings Modulo Rotation)}{Intro.\ \#20; AIME 1996}
+There are $\binom{49}{2} = 1176$ pairs of yellow squares on the $7 \times 7$ grid before quotienting by rotation.
+A $2$-square pair is mapped to itself by a $180^\circ$ rotation (orbit size $2$) if and only if the two squares are diametrically opposite about the center square; there are $\frac{49-1}{2} = 24$ such pairs. No $2$-square pair is fixed by a $90^\circ$ rotation. Every other pair has a rotational orbit of size $4$. Hence the number of inequivalent colorings is
+\[
+    \frac{1176 - 24}{4} + \frac{24}{2} = 288 + 12 = \ans{300}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 3.2 (Unordered Subset Unions)}{Intro.\ \#22; AIME 1993}
+For an \emph{ordered} pair $(A, B)$ with $A \cup B = S$, each of the $6$ elements of $S$ must lie in $A \setminus B$, $B \setminus A$, or $A \cap B$ ($3$ independent choices per element), yielding $3^6 = 729$ ordered pairs. Only $(S, S)$ has $A = B$; the other $3^6 - 1 = 728$ ordered pairs form $728 / 2 = 364$ unordered pairs $\{A, B\}$. Adding $\{S, S\}$ gives $364 + 1 = \ans{365}$.
+\end{solblock}
+
+\begin{solblock}{Problem 3.3 (Sums of Distinct Powers of 3)}{Intro.\ \#25; AIME 1986}
+A positive integer is a sum of distinct powers of $3$ if and only if its base-$3$ representation uses only digits $0$ and $1$. Mapping each positive integer's base-$2$ digits directly to base $3$ preserves strict numerical order (since at the most significant differing bit, $1 > 0$ in both base $2$ and base $3$). Thus the $100^{\text{th}}$ term corresponds to $100$ in binary:
+\[
+    100 = 64 + 32 + 4 = 1100100_{(2)} \longmapsto 1100100_{(3)} = 3^6 + 3^5 + 3^2 = 729 + 243 + 9 = \ans{981}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 3.4 (Complementary Three-Card Sets)}{Intro.\ \#26; AIME 1997}
+Observe that any two distinct cards uniquely determine the third card needed to form a complementary set: for each of the $3$ attributes, if the two cards match, the third must match; if they differ, the third must take the unique remaining value. Since the two cards differ in at least one attribute, this third card is necessarily distinct from both. Double-counting pairs of cards belonging to a complementary set (each of the $\binom{27}{2}$ pairs determines $1$ set, and each set contains $\binom{3}{2}=3$ pairs) yields
+\[
+    \frac{1}{3}\binom{27}{2} = \frac{27 \cdot 26}{6} = \ans{117}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 3.5 (Expected Boy--Girl Adjacencies)}{Intro.\ \#28; AHSME 1989}
+For each adjacent pair of positions $(i, i+1)$ ($1 \le i \le 19$), let $I_i = 1$ if positions $i$ and $i+1$ hold a boy and a girl (in either order) and $0$ otherwise. Then $S = \sum_{i=1}^{19} I_i$. Over a uniform random permutation of the $20$ students, the probability that positions $(i, i+1)$ hold a boy and girl is
+\[
+    \E[I_i] = \frac{2 \cdot 7 \cdot 13}{20 \cdot 19} = \frac{91}{190}.
+\]
+By Linearity of Expectation, $\E[S] = 19 \cdot \frac{91}{190} = \ans{\frac{91}{10}}$ (i.e., $9.1$).
+\end{solblock}
+
+\begin{solblock}{Problem 3.6 (Divisors of $n^2$ Not Dividing $n$)}{Intro.\ \#30; AIME 1995}
+Since $n^2 = 2^{62} 3^{38}$ has $(62+1)(38+1) = 63 \times 39$ total positive divisors, and pairing $d \leftrightarrow n^2/d$ matches every divisor strictly less than $n$ with one strictly greater than $n$, there are $\frac{63 \cdot 39 - 1}{2} = 1228$ divisors of $n^2$ strictly less than $n$. Of these, all proper divisors of $n = 2^{31}3^{19}$ are counted—and there are $(31+1)(19+1) - 1 = 639$ such proper divisors. Subtracting gives $1228 - 639 = \ans{589}$.
+
+\medskip\noindent\textit{Remark (Direct Bijection):} Writing $d = 2^{31+a} 3^{19-b}$ (when $2^a < 3^b$) or $2^{31-a} 3^{19+b}$ (when $2^a > 3^b$) with $1 \le a \le 31$ and $1 \le b \le 19$ directly gives $31 \times 19 = 589$ divisors!
+\end{solblock}
+
+\begin{solblock}{Problem 3.7 (Sum of Alternating Subset Sums)}{Intro.\ \#45; AIME 1983}
+Define the alternating sum of $\emptyset$ to be $0$, and partition all $2^7$ subsets of $\{1, \dots, 7\}$ into $2^6$ pairs $\{A,\, A \cup \{7\}\}$ where $7 \notin A$. If $A = \{a_1 > a_2 > \cdots > a_k\}$, then $A \cup \{7\} = \{7 > a_1 > \cdots > a_k\}$, so their alternating sums add to
+\[
+    (a_1 - a_2 + \cdots \pm a_k) + (7 - a_1 + a_2 - \cdots \mp a_k) = 7.
+\]
+(For $A = \emptyset$, $0 + 7 = 7$.) Summing over all $2^6 = 64$ pairs yields $64 \times 7 = \ans{448}$.
+\end{solblock}
+
+\begin{solblock}{Problem 3.8 (Circular Boy--Girl Pairings)}{Intro.\ \#49; USAMO 2002 submission, Zuming Feng}
+Call a matching of the $30$ students into $15$ boy--girl pairs a \textit{good pairing} ($15!$ such pairings). Given a good pairing, arranging the $15$ pairs around a round table (modulo rotation, $14!$ cyclic orders of pairs, and $2^{15}$ choices of whether boy or girl sits clockwise in each pair) creates $14! \cdot 15! \cdot 2^{15}$ valid ``pairing + seating'' pairs.
+
+Now count by seating arrangement: a valid seating admits either $1$ good pairing (if at least one boy sits next to a boy, which breaks the circle into maximal alternating blocks forced from ends) or $2$ good pairings (if boys and girls strictly alternate around the circle, allowing clockwise or counterclockwise pairing). Let $x_1$ and $x_2$ be the numbers of seatings of types 1 and 2. Then $x_2 = 14! \cdot 15!$ (seat boys in $14!$ cyclic orders, then girls in the $15$ gaps in $15!$ ways), and Double Counting gives $x_1 + 2x_2 = 14! \cdot 15! \cdot 2^{15}$. Hence the total number of valid seatings is
+\[
+    x_1 + x_2 = (x_1 + 2x_2) - x_2 = \ans{14! \cdot 15! \cdot (2^{15} - 1)}.
+\]
+\end{solblock}
+
+% ============================================================================
+\section{Day 4: Recurrences, Generating Polynomials \& Grid Combinatorics}
+% ============================================================================
+
+\begin{solblock}{Problem 4.1 (Modular Consecutive-Four Sums)}{Intro.\ \#21; ARML 1999}
+Modulo $3$, the numbers $\{21, 31, 41, 51, 61, 71, 81\}$ reduce to $\{0, 1, 2, 0, 1, 2, 0\}$ (three $0$'s, two $1$'s, two $2$'s). Let $(r_1, \dots, r_7)$ be the residues modulo $3$ of a valid ordering. Since $r_1+r_2+r_3+r_4 \equiv 0$ and $r_4+r_5+r_6+r_7 \equiv 0 \pmod 3$, adding them yields
+\[
+    (r_1 + \cdots + r_7) + r_4 \equiv 0 \pmod 3.
+\]
+Since $r_1 + \cdots + r_7 = 0+1+2+0+1+2+0 = 6 \equiv 0 \pmod 3$, this forces $r_4 \equiv 0 \pmod 3$. Next, comparing consecutive 4-term sums $r_k+r_{k+1}+r_{k+2}+r_{k+3} \equiv r_{k+1}+r_{k+2}+r_{k+3}+r_{k+4} \equiv 0 \pmod 3$ gives $r_1 \equiv r_5$, $r_2 \equiv r_6$, and $r_3 \equiv r_7 \pmod 3$.
+Thus $(r_1, r_2, r_3)$ must contain one $0$, one $1$, and one $2$ ($3! = 6$ ways), which uniquely forces $r_4 = 0$ and $(r_5, r_6, r_7) = (r_1, r_2, r_3)$. Finally, assign the actual numbers within each residue class: $3!$ ways for the three multiples of $3$ ($21,51,81$), $2!$ ways for $\{31,61\}$, and $2!$ ways for $\{41,71\}$. Total arrangements: $6 \times 6 \times 2 \times 2 = \ans{144}$.
+\end{solblock}
+
+\begin{solblock}{Problem 4.2 (Back-and-Forth Locker Opening)}{Intro.\ \#29; AIME 1996}
+Let $L_k$ denote the number of the last locker opened when starting with $2^k$ lockers. On the first pass from $1$ to $2^k$, all odd-numbered lockers are opened, leaving the $2^{k-1}$ even-numbered lockers $2, 4, \dots, 2^k$. Turning around, the student walks from $2^k$ down to $2$; re-indexing each even locker $m$ as $2^{k-1} + 1 - \frac{m}{2}$ reduces the remaining process to the $2^{k-1}$-locker game. Hence
+\[
+    L_{k-1} = 2^{k-1} + 1 - \frac{L_k}{2} \implies L_k = 2^k + 2 - 2L_{k-1}.
+\]
+Applying this recurrence twice gives $L_k = 2^k + 2 - 2(2^{k-1} + 2 - 2L_{k-2}) = 4L_{k-2} - 2$.
+Starting from $L_0 = 1$, we obtain $L_2 = 2$, $L_4 = 6$, $L_6 = 22$, $L_8 = 86$, and $L_{10} = 4(86) - 2 = \ans{342}$. (Closed form: $L_k = \frac{1}{3}(4^{\lfloor (k+1)/2\rfloor} + 2)$.)
+\end{solblock}
+
+\begin{solblock}{Problem 4.3 (High-Multiplicity Ordered Sums)}{Intro.\ \#33; USAMO 1999 submission, Jim Propp}
+\method{Method 1 (Extremal Bounds):} There are $1 \cdot 2 \cdot \dots \cdot n = n!$ total valid tuples $(a_1, \dots, a_n)$, and for each fixed $(a_1, \dots, a_{n-1})$ at most one choice of $a_n \in \{1,\dots,n\}$ can hit a given sum $m$. Thus $m$ can be represented in $(n-1)!$ ways \emph{only if} every one of the $(n-1)!$ prefixes $(a_1,\dots,a_{n-1})$ admits a valid $a_n \in \{1,\dots,n\}$.
+\begin{itemize}
+    \item Using the minimum prefix $(1,1,\dots,1)$, we need $m \le (n-1) + n = 2n - 1$.
+    \item Using the maximum prefix $(1,2,\dots,n-1)$, we need $m \ge \frac{(n-1)n}{2} + 1$.
+\end{itemize}
+Combining both inequalities gives $\frac{n(n-1)}{2} + 1 \le 2n - 1 \implies n^2 - 5n + 4 \le 0 \implies 1 \le n \le 4$.
+Conversely, for $n = 1, 2, 3, 4$, taking $m = 1, 3, 5, 7$ respectively achieves $(n-1)!$ representations (since the interval $[\sum_{i=1}^{n-1} a_i + 1, \sum_{i=1}^{n-1} a_i + n]$ always contains $m$). Thus \ans{$n \in \{1, 2, 3, 4\}$}.
+\end{solblock}
+
+\begin{solblock}{Problem 4.4 (Coloring a Regular Dodecagon)}{Intro.\ \#37}
+By the Cycle Coloring Formula (Day 4 Notes), the number of proper $k$-colorings of an $n$-cycle ($n \ge 3$) is $p_{n,k} = (k-1)^n + (-1)^n (k-1)$. For $n = 12$ and $k = 4$:
+\[
+    p_{12,4} = (4-1)^{12} + (-1)^{12}(4-1) = 3^{12} + 3 = 531{,}441 + 3 = \ans{531{,}444}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 4.5 (Zero-Sum $\pm 1$ Square Arrays)}{Intro.\ \#39; AIME 1997}
+Each row and column must contain two $1$'s and two $-1$'s. There are $\binom{4}{2} = 6$ ways to fill Row 1. Partition the $\binom{4}{2}=6$ choices for Row 2 according to how many columns match Row 1:
+\begin{itemize}
+    \item \textit{All 4 columns match ($1$ way):} Rows 3 and 4 are forced to be the negative of Row 1 ($1$ way).
+    \item \textit{Exactly 2 columns match ($4$ ways):} In the two matching columns, Rows 3 and 4 are forced; in the two differing columns, each needs one $1$ and one $-1$ in Rows 3 and 4, giving $2$ ways.
+    \item \textit{0 columns match ($1$ way):} Every column already sums to $0$ after Rows 1 and 2, so Row 3 can be any of $\binom{4}{2} = 6$ valid rows and Row 4 is forced ($6$ ways).
+\end{itemize}
+Total matrices: $6 \times (1\cdot 1 + 4\cdot 2 + 1\cdot 6) = 6 \times 15 = \ans{90}$.
+\end{solblock}
+
+\begin{solblock}{Problem 4.6 (Two-Red-Vertices Grid Colorings)}{Intro.\ \#40; IMO Shortlist 1996}
+Consider the bottom row of $n$ vertices ($2^n$ possible colorings):
+\begin{itemize}
+    \item If two adjacent vertices in the bottom row share the same color (say both red, or both blue), then in the unit square directly above them, the top two vertices are uniquely forced to both have the opposite color! Propagating left/right and upward across rows uniquely forces every single remaining vertex on the entire grid. There are $2^n - 2$ such bottom-row colorings (excluding the $2$ alternating R-B-R-\dots and B-R-B-\dots colorings).
+    \item If the bottom row alternates colors, then the second row must also alternate colors (in either of $2$ ways: R-B-R-\dots or B-R-B-\dots) so that every unit square has $1$ red on the bottom and $1$ red on the top. Repeating for each of the $n$ rows independently gives $2^n$ valid colorings.
+\end{itemize}
+Summing both disjoint cases yields $(2^n - 2) + 2^n = \ans{2^{n+1} - 2}$.
+\end{solblock}
+
+\begin{solblock}{Problem 4.7 (Valid States in $5 \times 7$ Chomp)}{Intro.\ \#46; AIME 1992}
+At any stage of the game, a square remains uneaten if and only if no square below it or to its left has been eaten; equivalently, the uneaten squares form $7$ columns of non-increasing heights $5 \ge h_1 \ge h_2 \ge \cdots \ge h_7 \ge 0$ from left to right. Conversely, any such staircase can be reached (e.g., by biting off the lowest eaten square in each column from right to left). The upper-right boundary of this staircase is a lattice path from top-left $(0,5)$ to bottom-right $(7,0)$ consisting of $7$ horizontal steps ($H$) and $5$ vertical steps ($V$). Thus there are $\binom{7+5}{5} = \binom{12}{5} = \ans{792}$ reachable boards.
+\end{solblock}
+
+% ============================================================================
+\section{Day 5: Pigeonhole Principle \& Extremal Combinatorics}
+% ============================================================================
+
+\begin{solblock}{Problem 5.1 (Round Table Neighbors)}{Intro.\ \#6}
+Suppose for contradiction that no person has two girl neighbors. Label the $50$ seats $1, 2, \dots, 50$ in cyclic order, and split the table into two sub-circles of $25$ people each: odd seats $(1, 3, 5, \dots, 49)$ and even seats $(2, 4, 6, \dots, 50)$. By assumption, no two girls are separated by a single seat, so no two girls sit adjacent in either $25$-person sub-circle! Consequently, each sub-circle contains at most $\lfloor 25/2 \rfloor = 12$ girls, giving at most $12 + 12 = 24$ girls in total—contradicting that there are $25$ girls.
+\end{solblock}
+
+\begin{solblock}{Problem 5.2 (Guaranteeing Matching Sock Pairs)}{Intro.\ \#9; AHSME 1986}
+In any draw of $n$ socks across $4$ colors, at most one sock per color can be left unpaired (which happens iff the count of that color is odd). With $22$ socks, one could draw $5$ red, $5$ green, $5$ blue, and $7$ black socks, leaving $4$ unpaired socks and only $(22-4)/2 = 9$ pairs.
+With $23$ socks, since $23$ is odd, it cannot be the sum of four odd integers; hence at most $3$ colors have odd counts, leaving at most $3$ unpaired socks and at least $(23-3)/2 = 10$ pairs. Thus the minimum is \ans{$23$}.
+\end{solblock}
+
+\begin{solblock}{Problem 5.3 (Equal Pairwise Sums in a Subset)}{Intro.\ \#17}
+Order the $16$ integers as $1 \le a_1 < a_2 < \cdots < a_{16} \le 100$. Consider all $\binom{16}{2} = 120$ positive differences $a_i - a_j$ ($i > j$), each lying in $\{1, 2, \dots, 99\}$.
+If two pairs $(a_i, a_j)$ and $(a_k, a_\ell)$ have equal difference $a_i - a_j = a_k - a_\ell$, then $a_i + a_\ell = a_k + a_j$. The four elements $a_i, a_j, a_k, a_\ell$ are all distinct \emph{unless} $a_j = a_k$ (or $a_i = a_\ell$), meaning $a_k$ is the midpoint of $(a_i, a_\ell)$, i.e., $2a_k = a_i + a_\ell$.
+However, each element $a_k$ can serve as the midpoint of \emph{at most one} colliding pair of differences—for if $2a_k = a_i + a_\ell = a_{i'} + a_{\ell'}$ with distinct indices, then $\{a_i, a_\ell, a_{i'}, a_{\ell'}\}$ immediately gives our desired four distinct integers! Deleting one pair for each of the at most $16$ elements leaves at least $120 - 16 = 104$ pairs whose differences lie in $\{1,\dots,99\}$. By the Pigeonhole Principle, two remaining pairs have the same difference, yielding four distinct integers with $a + b = c + d$.
+\end{solblock}
+
+\begin{solblock}{Problem 5.4 (Triangle Property in Consecutive Integers)}{Intro.\ \#23; AIME 2001}
+Suppose $\{a_1 < a_2 < \cdots < a_{10}\} \subseteq \{4, 5, \dots, n\}$ lacks the triangle property. Then $a_k \ge a_{k-1} + a_{k-2}$ for $3 \le k \le 10$. Applying the Fibonacci recurrence bound inductively from $a_1 \ge 4$ and $a_2 \ge 5$:
+\[
+    n \ge a_{10} \ge F_9 a_2 + F_8 a_1 = 34 a_2 + 21 a_1 \ge 34(5) + 21(4) = 170 + 84 = 254.
+\]
+Conversely, the $10$-element subset $\{4, 5, 9, 14, 23, 37, 60, 97, 157, 254\} \subseteq \{4,\dots,254\}$ lacks the triangle property. Thus the largest $n$ for which every $10$-element subset has the triangle property is $254 - 1 = \ans{253}$.
+\end{solblock}
+
+\begin{solblock}{Problem 5.5 (Monochromatic Sum Triple)}{Intro.\ \#24; MOSP 1997}
+If $A$ is finite with maximum $m$ (or empty), then for any $k > \max(n, m)$ the numbers $a=k, b=k+1, a+b=2k+1$ are all in $B$. By symmetry, assume both $A$ and $B$ are infinite.
+Suppose for contradiction that for some $n \in \N$, neither $A$ nor $B$ contains any triple $\{a, b, a+b\}$ with $a \neq b$ and $a, b > n$. Since $A$ is infinite, choose three elements $x > y > z > n$ in $A$ such that also $y - z > n$ (e.g., take $z > n$, then $y > 2z$, then $x > y$). Because $A$ contains no triple $\{a,b,a+b\}$ above $n$, the sums $x+y$, $y+z$, and $z+x$ must all belong to $B$ (and are distinct and $> n$). Now look at $y - z > n$:
+\begin{itemize}
+    \item If $y - z \in A$, then $\{z,\, y-z,\, y\} \subseteq A$, where $z \neq y-z$ because $y > 2z$ implies $y - z > z > n$, a contradiction.
+    \item If $y - z \in B$, then $\{y-z,\, x+z,\, x+y\} \subseteq B$ satisfies $(y-z) + (x+z) = x+y$ with $y-z \neq x+z$ (since $x+z > y > y-z$). Contradiction!
+\end{itemize}
+Both cases yield a contradiction, completing the proof.
+\end{solblock}
+
+\begin{solblock}{Problem 5.6 (Arena Seating by School)}{Intro.\ \#31; China 1990}
+\textbf{Lower Bound:} Suppose $79$ schools send $25$ students each and $1$ school sends $15$ students ($79 \times 25 + 15 = 1990$). Since $8 \times 25 = 200 > 199$, each row can hold at most $7$ of the $25$-student schools, requiring at least $\lceil 79 / 7 \rceil = 12$ rows.
+
+\textbf{Upper Bound ($12$ rows suffice):} Order the schools arbitrarily and seat them greedily row by row, filling the first $10$ rows completely ($1990$ seats total) even if up to $9$ schools are split across row boundaries. Remove those at-most-$9$ split schools; the remaining schools already fit inside the first $10$ rows. Since $5 \times 39 = 195 \le 199$, each of rows $11$ and $12$ can accommodate up to $5$ full schools, easily holding all $\le 9$ split schools. Hence \ans{$12$} rows always suffice.
+\end{solblock}
+
+\begin{solblock}{Problem 5.7 (Distinct Subset Sums)}{Intro.\ \#34; AIME 1986}
+First, $|S| \le 5$: if $|S| \ge 6$, take a $6$-element subset $S_0 \subseteq S$. It has $\binom{6}{1}+\binom{6}{2}+\binom{6}{3}+\binom{6}{4} = 56$ nonempty subsets of size $\le 4$, each with sum at most $15+14+13+12 = 54$. By Pigeonhole, two distinct subsets have equal sum; removing common elements gives two disjoint nonempty subsets with equal sum, contradiction.
+Next, $S' = \{8, 11, 13, 14, 15\}$ has sum $61$ and distinct subset sums (any two disjoint subsets of different sizes or same size can be verified directly; max 2-sum $14+15=29 < 8+11+13=32$, and among 2-sums $\{19,21,22,23,24,25,26,27,28,29\}$ are all distinct!). Could a 5-element set $a < b < c < d < e \le 15$ have sum $\ge 62$? Since $d+e \le 29$, we need $a+b+c \ge 33$, forcing $c \ge 12$. Since all $\binom{5}{2}=10$ two-element sums are distinct and lie in $[a+b, d+e]$, we have $d+e - (a+b) \ge 9$, so $a+b \le 20$. With $a+b+c \ge 33$, this forces $c = 13$ (hence $d=14, e=15$) and $a+b = 20$. Then $12+15 = 13+14$ forbids $12$, so $b \le 11$, giving $(a,b)=(9,11)$; but $9+15 = 11+13 = 24$, invalid! Thus the maximum sum is \ans{$61$}.
+\end{solblock}
+
+\begin{solblock}{Problem 5.8 (Avoiding Differences 4 and 7)}{Intro.\ \#48; AIME 1989}
+Partition any $11$ consecutive integers $\{k+1, \dots, k+11\}$ into $6$ sets:
+\[
+    \{k+1, k+5\},\quad \{k+2, k+9\},\quad \{k+3, k+7\},\quad \{k+4, k+11\},\quad \{k+6, k+10\},\quad \{k+8\}.
+\]
+Each pair differs by $4$ or $7$, so $S$ contains at most $1$ element from each set. Can $S$ contain $6$ elements in $\{1,\dots,11\}$? That forces $8 \in S$, which forces $1 \notin S \implies 5 \in S \implies 9 \notin S \implies 2 \in S \implies 6 \notin S \implies 10 \in S \implies 3 \notin S \implies 7 \in S \implies 11 \notin S \implies 4 \in S \implies 8 \notin S$, contradiction! Thus any $11$ consecutive integers contain at most $5$ elements of $S$.
+Since $1989 = 180 \times 11 + 9$, $|S| \le 180 \cdot 5 + 5 = 905$. Achieving $905$: let $T' = \{1, 3, 4, 6, 9\}$; within $T'$ differences are in $\{1,2,3,5,6,8\}$, and wrapping modulo $11$, no pair in $T' + 11\Z$ differs by $4$ or $7$. Taking $S = \{x \in \{1,\dots,1989\} : x \bmod 11 \in \{1,3,4,6,9\}\}$ places $5$ elements in every block of $11$ and $5$ in $\{1981,\dots,1989\}$, giving $|S| = \ans{905}$.
+\end{solblock}
+
+
+% ============================================================================
+\section{Day 6: Induction, Constructive Algorithms \& Combinatorial Graphs}
+% ============================================================================
+
+\begin{solblock}{Problem 6.1 (Maximum Universal Handshakers)}{Intro.\ \#12; AHSME 1978}
+If at least one person has not shaken hands with everyone else, there exists a pair of people $\{A, B\}$ who did not shake hands with each other. Neither $A$ nor $B$ shook hands with everyone else, leaving at most $N - 2$ people who could have shaken hands with all $N-1$ others. Conversely, if every pair except $\{A, B\}$ shook hands, then all $N-2$ remaining people shook hands with everyone else. Thus the maximum is \ans{$N - 2$}.
+\end{solblock}
+
+\begin{solblock}{Problem 6.2 (Card-Stack Shuffles)}{Intro.\ \#14; USSR 1968}
+Induct on $n$, the total number of distinct names appearing across all cards. Let $L$ and $R$ denote the left and right stacks (initially $|L| > |R|$).
+\begin{itemize}
+    \item \textbf{Base Case ($n = 1$):} Every card carries the unique name $a_1$, so shuffling on $a_1$ swaps $L$ and $R$, leaving $|R| > |L|$.
+    \item \textbf{Inductive Step:} Assume the statement holds whenever $\le n$ distinct names appear, and consider $n + 1$ names $a_1, \dots, a_n, a$. Partition the cards into those bearing \emph{only} the single name $a$ (call the sets in the two stacks $L_a, R_a$) and the remaining cards (which all carry at least one name from $\{a_1,\dots,a_n\}$).
+    \begin{enumerate}
+        \item If $|L_a| > |R_a|$, first perform the shuffle on $a$, producing new stacks $L', R'$ with $|L_a'| < |R_a'|$. If $|R'| > |L'|$, we are done. Otherwise $|L'| \ge |R'|$, which forces the non-``only $a$'' cards to satisfy $|L_{\text{rest}}'| > |R_{\text{rest}}'|$. Applying the induction hypothesis on $\{a_1,\dots,a_n\}$ to those remaining cards (which never moves cards in $L_a'$ or $R_a'$) yields $|R_{\text{rest}}''| > |L_{\text{rest}}''|$; combined with $|R_a'| > |L_a'|$, we end with $|R_{\text{final}}| > |L_{\text{final}}|$.
+        \item If $|L_a| \le |R_a|$, then since $|L| > |R|$ initially, the non-``only $a$'' cards already satisfy $|L_{\text{rest}}| > |R_{\text{rest}}|$. Ignore $a$ and apply the induction hypothesis to $\{a_1,\dots,a_n\}$ on the non-``only $a$'' cards: those shuffles never touch $L_a$ or $R_a$, and end with $|R_{\text{rest}}'| > |L_{\text{rest}}'|$. Since $|R_a| \ge |L_a|$, we conclude $|R_{\text{final}}| > |L_{\text{final}}|$.
+    \end{enumerate}
+\end{itemize}
+\end{solblock}
+
+\begin{solblock}{Problem 6.3 (Common Friend of Every $m$ Students)}{Intro.\ \#27; China 1990}
+\method{Lower Bound:} Pick any $m$ students; their unique common friend has at least those $m$ friends, so $P$ has at least $m$ friends.
+
+\method{Upper Bound:} Suppose for contradiction that $P$'s friend set $S$ has size $n \ge m + 1$. For every $(m-1)$-element subset $T \subseteq S$, adding $P$ yields an $m$-element set $T \cup \{P\}$, which by hypothesis has a unique common friend $Q_T$. Because $Q_T$ is a friend of $P$, necessarily $Q_T \in S$.
+Moreover, for any two distinct $(m-1)$-element subsets $T_1 \neq T_2$ of $S$, we must have $Q_{T_1} \neq Q_{T_2}$; otherwise, $|T_1 \cup T_2| \ge m$, so any $m$-element subset of $T_1 \cup T_2$ would have \emph{two} distinct common friends $P$ and $Q_{T_1}$, contradicting uniqueness! (Note $Q_{T_1} \neq P$ since $P \notin S$.)
+Thus $T \mapsto Q_T$ is an injection from the $(m-1)$-element subsets of $S$ into $S$, forcing
+\[
+    \binom{n}{m-1} \le n.
+\]
+However, since $n \ge m + 1$ and $m \ge 3$, we have $2 \le m-1 \le n-2$, so $\binom{n}{m-1} \ge \binom{n}{2} = \frac{n(n-1)}{2} > n$ (as $n \ge 4$), a contradiction! Therefore $P$ has exactly \ans{$m$} friends.
+\end{solblock}
+
+\begin{solblock}{Problem 6.4 (Consolidating Candy Bars)}{Intro.\ \#35; China 1994, Zonghu Qiu}
+\ans{Yes}, it is always possible. Induct on the total number of candy bars $N \ge 4$.
+\begin{itemize}
+    \item \textbf{Base Case ($N = 4$):} Disregarding extra empty boxes, focus on $4$ boxes. Up to reordering, the initial nonzero counts are $(1,1,1,1)$, $(2,1,1,0)$, $(2,2,0,0)$, $(3,1,0,0)$, or $(4,0,0,0)$. Each reaches $(4,0,0,0)$ via:
+    \[
+        (1,1,1,1) \to (3,1,0,0) \to (2,0,2,0) \to (1,0,1,2) \to (0,0,0,4).
+    \]
+    (Note $(2,1,1,0)$ needs one step $(2,1,1,0) \to (1,0,3,0)$ to join $(3,1,0,0)$.)
+    \item \textbf{Inductive Step:} Assume $N \ge 4$ bars can always be consolidated, and consider $N + 1$ bars. Mark one bar as \textit{special} and apply the induction hypothesis to the remaining $N$ bars (ignoring the special bar), gathering those $N$ bars into a single box. If the special bar is already in that box, we are done; otherwise it sits alone or with $0$ others in another box, leaving a configuration $(1, N, 0, 0)$ across $4$ boxes (possible since $n \ge 4$). Now execute:
+    \[
+        (1, N, 0, 0) \to (0, N-1, 2, 0) \to (0, N-2, 1, 2) \to (2, N-3, 0, 2) \to (1, N-1, 0, 1) \to (0, N+1, 0, 0).
+    \]
+    (Valid since $N \ge 4 \implies N - 3 \ge 1$.) Thus all $N+1$ bars end in one box.
+\end{itemize}
+\end{solblock}
+
+\begin{solblock}{Problem 6.5 (Average-Free Permutation of $1,\dots,1000$)}{Intro.\ \#36}
+\ans{Yes}, it is possible. We first prove by induction on $m \ge 0$ that $\{1, 2, \dots, 2^m\}$ admits such an arrangement.
+\begin{itemize}
+    \item \textbf{Base Case ($m=0$):} $(1)$ trivially works.
+    \item \textbf{Inductive Step:} Given a valid arrangement $(a_1, a_2, \dots, a_{2^m})$ of $\{1, \dots, 2^m\}$, form the arrangement of $\{1, \dots, 2^{m+1}\}$ by placing all odd numbers first and all even numbers second:
+    \[
+        (2a_1 - 1,\, 2a_2 - 1,\, \dots,\, 2a_{2^m} - 1,\quad 2a_1,\, 2a_2,\, \dots,\, 2a_{2^m}).
+    \]
+    Consider any two distinct elements $x, y$ in this list:
+    \begin{itemize}
+        \item If both are in the odd half ($2a_i-1$ and $2a_j-1$), their average is $2\cdot\frac{a_i+a_j}{2}-1$; if $\frac{a_i+a_j}{2}$ is an integer $a_k$, then $k$ does not lie between $i$ and $j$ by the induction hypothesis, and it cannot lie in the even half because $2a_k-1$ is odd!
+        \item Symmetrically, if both are in the even half, their even average $2\cdot\frac{a_i+a_j}{2}$ cannot lie between them.
+        \item If one is odd and one is even, their sum is odd, so their average is not an integer!
+    \end{itemize}
+\end{itemize}
+Finally, take a valid arrangement of $\{1, 2, \dots, 1024\}$ ($2^{10}$) and delete $1021, \dots, 1024$ (all numbers $> 1000$). Deleting elements preserves the relative order of $\{1, \dots, 1000\}$ and cannot place any average between two endpoints, yielding a valid arrangement of $\{1, \dots, 1000\}$.
+\end{solblock}
+
+\begin{solblock}{Problem 6.6 (Doubling Ball Piles)}{Intro.\ \#41}
+We prove by induction on $m \ge 0$ that $2^m$ balls distributed in any piles can always be combined into a single pile ($64 = 2^6$).
+\begin{itemize}
+    \item \textbf{Base Case ($m = 0, 1$):} For $1$ ball, already one pile. For $2$ balls, either $(2)$ or $(1,1) \to (2,0)$.
+    \item \textbf{Inductive Step:} Assume $2^m$ balls can always be combined. Given $2^{m+1}$ balls in piles, since the total is even, the number of piles containing an \emph{odd} number of balls is even. Pair up all odd-sized piles and apply one move to each pair (moving the smaller odd size $q$ from the larger odd pile $p$ leaves $p-q$ even and $2q$ even). Now every pile has an even number of balls. Group the balls in every pile into pairs (``super-balls''). There are $2^m$ super-balls distributed across the piles, and any legal move on super-balls corresponds directly to a legal move on pairs of real balls. By the induction hypothesis, all $2^m$ super-balls—hence all $2^{m+1}$ real balls—can be gathered into one pile.
+\end{itemize}
+\end{solblock}
+
+\begin{solblock}{Problem 6.7 (Sequential Coin Flipping)}{Intro.\ \#44; China 1989, Pingshen Tao}
+\textbf{Part 1 (Impossibility of Both):} Suppose from some starting configuration $A$, a sequence $T_1$ of moves ($1, 2, \dots, 2001$ flips) yields all heads, and a sequence $T_2$ yields all tails. Starting from all tails, apply $T_2$ in reverse ($2001, 2000, \dots, 1$ flips) to reach $A$, then apply $T_1$ to reach all heads. In this combined process, each of the $2001$ coins changed state, so each coin was flipped an odd number of times, meaning the total number of coin flips is odd (sum of $2001$ odd integers). However, the actual total number of flips is $2(1 + 2 + \cdots + 2001) = 2001 \times 2002$, which is even—contradiction!
+
+\textbf{Part 2 (Always Reachable):} We prove by induction on odd $n = 2k+1$ that from any state of $n$ coins, flipping $1, 2, \dots, n$ coins in succession can make all $n$ coins face the same way ($n=1$ is trivial). Assume true for $2k-1$ coins, and consider $2k+1$ coins:
+\begin{itemize}
+    \item \textit{Case 1 (Not all same):} Pick one heads coin $C_1$ and one tails coin $C_2$. By the induction hypothesis on the remaining $2k-1$ coins, the first $2k-1$ moves can make all $2k-1$ coins face the same way. If they end facing heads (resp.\ tails), on step $2k$ flip those $2k-1$ coins together with $C_2$ (resp.\ $C_1$), making all $2k+1$ coins uniform; step $2k+1$ flips all $2k+1$ coins, keeping them uniform.
+    \item \textit{Case 2 (All same initially):} Place the $2k+1$ coins around a circle. On move $i$ ($1 \le i \le 2k+1$), flip the next $i$ consecutive coins clockwise. Total flips is $1+2+\cdots+(2k+1) = (k+1)(2k+1)$, and by cyclic symmetry each coin is flipped exactly $k+1$ times, so all $2k+1$ coins end facing the same direction (all unchanged if $k+1$ is even, or all inverted if $k+1$ is odd).
+\end{itemize}
+\end{solblock}
+
+% ============================================================================
+\section{Day 7: Parity Arguments, Invariants \& Monovariants}
+% ============================================================================
+
+\begin{solblock}{Problem 7.1 (Leading Digit 9 in Powers of 9)}{Intro.\ \#32; AIME 1990}
+Compare the number of decimal digits of $9^{k-1}$ and $9^k$ for $1 \le k \le 4000$. Multiplying by $9 < 10$ increases the digit count by either $0$ or $1$.
+When does $9^k$ have the \emph{same} number of digits as $9^{k-1}$?
+If $9^{k-1}$ has $d$ digits, then $9^{k-1} \ge 10^{d-1}$ implies $9^k \ge 9 \cdot 10^{d-1}$, so $9^k$ has $d$ digits if and only if $9 \cdot 10^{d-1} \le 9^k < 10^d$—which means the leftmost digit of $9^k$ is \textbf{$9$}!
+Going from $9^0 = 1$ ($1$ digit) to $9^{4000}$ ($3817$ digits) involves $4000$ multiplications by $9$ and $3817 - 1 = 3816$ increases in digit length. Hence there are $4000 - 3816 = 184$ values of $k \in \{1,\dots,4000\}$ where digit length does not increase. Since $9^0 = 1$ does not start with $9$, exactly \ans{$184$} elements of $T$ begin with $9$.
+\end{solblock}
+
+\begin{solblock}{Problem 7.2 (Even Common Friends at a Party)}{Intro.\ \#38}
+Fix any person $P$ at the party. Let $A$ be the set of $P$'s friends and $B$ be the set of the remaining people (excluding $P$ and $A$). Since $|A|$ is even and there are $2n$ people total, $|B| = 2n - 1 - |A|$ is \textbf{odd} (hence $B \neq \emptyset$).
+In the induced subgraph on $B$, the sum of degrees (number of friends inside $B$) is twice the number of friendships inside $B$, which is even. Since $|B|$ is odd, at least one person $Q \in B$ must have an \emph{even} number of friends in $B$. Because $Q$ has an even total number of friends at the party (and is not friends with $P$), $Q$ must also have an \textbf{even} number of friends in $A$—which is precisely the number of common friends of $P$ and $Q$.
+\end{solblock}
+
+\begin{solblock}{Problem 7.3 (Solitaire with a ``Large'' Integer)}{Intro.\ \#42; USAMO 1999 submission, Richard Stong}
+At any stage after the first move, let the list of nonnegative integers be $a_1, \dots, a_n$, and let $\ell$ be the index of the entry designated \textit{large} on the previous move. Define the monovariant
+\[
+    M = \sum_{i \neq \ell} a_i \in \Z_{\ge 0}.
+\]
+On the next move, a new index $\ell' \neq \ell$ is designated \textit{large}, removing $a_{\ell'}$ from $M$, while the previous large entry $a_\ell$ is replaced by $a_\ell^{\text{new}} \le a_{\ell'} - 1$, which enters $M$:
+\[
+    M_{\text{new}} - M = a_\ell^{\text{new}} - a_{\ell'} \le -1.
+\]
+Thus $M$ is a nonnegative integer that strictly decreases by at least $1$ on every move after the first, forcing termination in finitely many moves.
+\end{solblock}
+
+\begin{solblock}{Problem 7.4 (Subset-Chain Length Constraint)}{Intro.\ \#43; USAMO 2000 submission, Cecil Rousseau}
+For any subset $S \subseteq \{1, \dots, n\}$, define the invariant-tracker $\sigma(S) = \sum_{x \in S} x$ (with $\sigma(\emptyset) = 0$).
+Observe how $\sigma(S)$ changes under each operation:
+\begin{itemize}
+    \item Operation (a) or (c) increases $\sigma(S)$ by $+1$.
+    \item Operation (b) (deleting $n$) decreases $\sigma(S)$ by $-n$.
+\end{itemize}
+Append the single legal step $\{n\} \to \emptyset$ (operation (b)) to the given sequence to form a closed cycle of length $k = 2^n$ starting and ending at $\emptyset$. If operation (b) occurs $d$ times in this cycle and (a)/(c) occur $2^n - d$ times, then the net change in $\sigma$ around the cycle is zero:
+\[
+    (2^n - d)(+1) + d(-n) = 0 \implies 2^n = d(n + 1).
+\]
+Since $(n+1) \mid 2^n$, $n + 1$ must be a power of $2$, so $n = 2^m - 1$ for some integer $m$.
+\end{solblock}
+
+\begin{solblock}{Problem 7.5 (White Squares on a Parity Chessboard)}{Intro.\ \#47}
+Index the squares by $(i, j)$ for $1 \le i \le 1998$ and $1 \le j \le 2002$, with entry $a_{i,j} \in \{0, 1\}$. Color $(i, j)$ white if $i \equiv j \pmod 2$ and black if $i \not\equiv j \pmod 2$.
+Let $R_{\text{odd}}$ be the sum of all entries in the $999$ odd-indexed rows ($i = 1, 3, \dots, 1997$), and let $C_{\text{even}}$ be the sum of all entries in the $1001$ even-indexed columns ($j = 2, 4, \dots, 2002$).
+Since each row and column sum is odd:
+\begin{itemize}
+    \item $R_{\text{odd}}$ is the sum of $999$ odd numbers, hence odd.
+    \item $C_{\text{even}}$ is the sum of $1001$ odd numbers, hence odd.
+\end{itemize}
+Notice which squares contribute to $R_{\text{odd}} + C_{\text{even}}$:
+\begin{itemize}
+    \item Odd row, odd column (white): counted once (in $R_{\text{odd}}$).
+    \item Even row, even column (white): counted once (in $C_{\text{even}}$).
+    \item Even row, odd column (black): counted $0$ times.
+    \item Odd row, even column (black): counted twice (in both $R_{\text{odd}}$ and $C_{\text{even}}$).
+\end{itemize}
+Therefore, letting $S(B^*)$ be the sum over odd-row, even-column black squares, the sum over all white squares is
+\[
+    W = R_{\text{odd}} + C_{\text{even}} - 2S(B^*).
+\]
+Since $R_{\text{odd}}$ and $C_{\text{even}}$ are both odd, $R_{\text{odd}} + C_{\text{even}}$ is even, so $W$ is \textbf{even}.
+\end{solblock}
+
+\begin{solblock}{Problem 7.6 (King's Even-Touching Tour)}{Intro.\ \#50; Baltic Way 1999}
+\ans{No}, such a tour is impossible. Suppose for contradiction that a valid tour exists, visiting squares $s_1, s_2, \dots, s_{64}$ in order.
+For each step $k \ge 2$, let $t_k$ be the number of previously visited squares $\{s_1, \dots, s_{k-1}\}$ that touch $s_k$.
+\begin{itemize}
+    \item On move $2$, $s_2$ touches only $s_1$, so $t_2 = 1$ (odd).
+    \item For every move $k \in \{3, \dots, 64\}$, $t_k$ is even by hypothesis.
+\end{itemize}
+Hence $\sum_{k=2}^{64} t_k$ is \textbf{odd}.
+On the other hand, every unordered pair of touching squares on the $8 \times 8$ board is counted in $\sum_{k=2}^{64} t_k$ \emph{exactly once}—namely at the step when the second square of the pair is visited! Thus $\sum_{k=2}^{64} t_k$ equals the total number $T$ of pairs of touching squares on an $8 \times 8$ chessboard.
+However, $T$ is \textbf{even}: the number of vertical (N--S) touching pairs equals the number of horizontal (E--W) touching pairs (by $90^\circ$ rotation), and the number of NE--SW touching pairs equals the number of NW--SE touching pairs (also by $90^\circ$ rotation), so $T = 2(\text{N--S}) + 2(\text{NE--SW})$ is even—contradiction!
+\end{solblock}
+
+\begin{solblock}{Problem 7.7 (Quarrelsome Apartment Residents)}{Intro.\ \#51; St.\ Petersburg 1988}
+Let $a_1, a_2, \dots, a_{120}$ be the numbers of residents in the $120$ apartments, with $\sum_{i=1}^{120} a_i = 119$. Define the handshake monovariant
+\[
+    \Phi = \sum_{i=1}^{120} \binom{a_i}{2} = \sum_{i=1}^{120} \frac{a_i(a_i - 1)}{2} \in \Z_{\ge 0}.
+\]
+Suppose apartment $1$ is overpopulated ($a_1 \ge 15$) and its $a_1$ residents move into $a_1$ distinct apartments $j_1, j_2, \dots, j_{a_1}$ (note $1 \notin \{j_1,\dots,j_{a_1}\}$).
+\begin{itemize}
+    \item Apartment $1$ loses $\binom{a_1}{2} \ge \binom{15}{2} = 105$ internal pairs.
+    \item Each receiving apartment $j_r$ increases from $a_{j_r}$ to $a_{j_r} + 1$, increasing $\binom{a_{j_r}}{2}$ by $a_{j_r}$. Thus the total gain across receiving apartments is $\sum_{r=1}^{a_1} a_{j_r}$.
+\end{itemize}
+Because all residents outside apartment $1$ number $119 - a_1 \le 119 - 15 = 104$, we have
+\[
+    \Delta \Phi = \sum_{r=1}^{a_1} a_{j_r} - \binom{a_1}{2} \le 104 - 105 = -1.
+\]
+Hence $\Phi$ is a nonnegative integer that strictly decreases by at least $1$ each day, so the process must terminate in finitely many days.
+\end{solblock}
+
+\end{document}

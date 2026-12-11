@@ -1,0 +1,248 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.68in, top=0.65in, bottom=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Compact section headings for B&W worksheet
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}[\vspace{2pt}\hrule height 0.6pt]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\newcommand{\probref}[1]{\hfill\mbox{\footnotesize\normalfont\textit{[#1]}}}
+
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3.5pt, topsep=3pt, parsep=1pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{Institute of Analytical Machines}}\\[2pt]
+    {\Large\bfseries MATH 105: Fundamental Combinatorics}\\[3pt]
+    {\normalsize\bfseries 7-Day Assignment Problem Set (Introductory Combinatorics)}
+\end{center}
+\vspace{2pt}
+\hrule height 0.8pt
+\vspace{4pt}
+\noindent\footnotesize\textit{Reference Text:} Titu Andreescu and Zuming Feng, \textit{102 Combinatorial Problems: From the Training of the USA IMO Team} (Chapter 1: Introductory Problems \#1--\#51). All 51 introductory problems are included below in condensed form; solve each rigorously on separate sheets.
+\vspace{4pt}
+\hrule height 0.4pt
+
+% ============================================================================
+\section{Day 1: Counting Principles, Permutations \& Place-Value Enumeration}
+% ============================================================================
+\begin{enumerate}[label=\textbf{1.\arabic*.}]
+    \item \textbf{Alphabetical Monograms} \probref{Andreescu \& Feng, Intro.\ \#1; AHSME 1989} \\
+    A family with surname Zeta wishes to choose first and middle initials so that the three-letter monogram (first, middle, Z) has no repeated letters and is strictly in alphabetical order. How many valid monograms exist?
+
+    \item \textbf{Locker Digit Cost} \probref{Andreescu \& Feng, Intro.\ \#2; AHSME 1999} \\
+    School lockers are numbered $1, 2, 3, \dots, N$. Each plastic digit costs $\$0.02$ (so locker $9$ costs $\$0.02$ and locker $10$ costs $\$0.04$). If labeling all lockers costs $\$137.94$ in total, determine $N$.
+
+    \item \textbf{Concatenated Digit Index} \probref{Andreescu \& Feng, Intro.\ \#5; AHSME 1983} \\
+    Let $x = 0.123456789101112\dots 998999$ be formed by writing the integers $1$ through $999$ consecutively after the decimal point. Find the $1983^{\text{rd}}$ digit to the right of the decimal point.
+
+    \item \textbf{Stepladder Play-Off Orders} \probref{Andreescu \& Feng, Intro.\ \#7; AHSME 1988} \\
+    In a 5-bowler stepladder play-off, $\#5$ plays $\#4$; the loser takes $5^{\text{th}}$ prize and the winner plays $\#3$. The loser of that match takes $4^{\text{th}}$ prize and the winner plays $\#2$, whose loser takes $3^{\text{rd}}$ prize and winner plays $\#1$ for $1^{\text{st}}$ and $2^{\text{nd}}$ prizes. How many distinct prize orderings of bowlers $\#1$--$\#5$ are possible?
+
+    \item \textbf{Spider Socks and Shoes} \probref{Andreescu \& Feng, Intro.\ \#8; AMC12 2001} \\
+    A spider has $8$ distinct legs, with one sock and one shoe for each leg. In how many orders can it put on all $16$ items if, on every leg, the sock must precede the shoe?
+
+    \item \textbf{Carry-Free Consecutive Addition} \probref{Andreescu \& Feng, Intro.\ \#15; AIME 1992} \\
+    For how many pairs of consecutive integers $(n, n+1)$ in $\{1000, 1001, 1002, \dots, 2000\}$ is no carrying required when adding $n + (n+1)$ in base $10$?
+
+    \item \textbf{Attribute-Differing Blocks} \probref{Andreescu \& Feng, Intro.\ \#18; AHSME 1989} \\
+    A set of $96$ distinct blocks covers all combinations of $2$ materials (\textit{plastic, wood}), $3$ sizes (\textit{small, medium, large}), $4$ colors (\textit{blue, green, red, yellow}), and $4$ shapes (\textit{circle, hexagon, square, triangle}). How many blocks differ from the ``plastic medium red circle'' in exactly two attributes?
+\end{enumerate}
+
+% ============================================================================
+\section{Day 2: Combinations, Stars \& Bars, Inclusion--Exclusion \& Parity}
+% ============================================================================
+\begin{enumerate}[label=\textbf{2.\arabic*.}]
+    \item \textbf{Odd Binomial Coefficients} \probref{Andreescu \& Feng, Intro.\ \#3; Revista Matematic\u{a} Timi\c{s}oara} \\
+    Let $n > 1$ be an odd integer. Prove that the list $\binom{n}{1}, \binom{n}{2}, \dots, \binom{n}{(n-1)/2}$ contains an odd number of odd integers.
+
+    \item \textbf{Divisibility Exclusion Count} \probref{Andreescu \& Feng, Intro.\ \#4; AMC12 2001} \\
+    How many positive integers $k \le 2001$ are divisible by $3$ or $4$, but not divisible by $5$?
+
+    \item \textbf{Reduced Fractions with Product $20!$} \probref{Andreescu \& Feng, Intro.\ \#10; AIME 1991} \\
+    How many rational numbers strictly between $0$ and $1$, when written in lowest terms $p/q$, satisfy $pq = 20!$?
+
+    \item \textbf{Non-Consecutive Integer Selection} \probref{Andreescu \& Feng, Intro.\ \#11} \\
+    Find the number of ways to choose $5$ integers from $\{1, 2, \dots, 18\}$ such that no two chosen integers differ by $1$ (i.e., any two chosen differ by at least $2$).
+
+    \item \textbf{Odd Integer Quadruples} \probref{Andreescu \& Feng, Intro.\ \#13; AIME 1998} \\
+    Count the ordered quadruples $(x_1, x_2, x_3, x_4)$ of positive odd integers satisfying $x_1 + x_2 + x_3 + x_4 = 98$.
+
+    \item \textbf{Separated Professors in a Row} \probref{Andreescu \& Feng, Intro.\ \#16; AHSME 1994} \\
+    Nine chairs in a row are to be occupied by $6$ students and Professors Alpha, Beta, and Gamma. The three professors choose their chairs first so that each professor will sit strictly between two students. In how many ways can the three professors choose their chairs?
+
+    \item \textbf{Memorable Telephone Numbers} \probref{Andreescu \& Feng, Intro.\ \#19; AHSME 1998} \\
+    A 7-digit number $d_1d_2d_3\text{-}d_4d_5d_6d_7$ (each $d_i \in \{0,1,\dots,9\}$) is called \textit{memorable} if $d_1d_2d_3$ matches $d_4d_5d_6$ or $d_5d_6d_7$ (or both). How many memorable 7-digit numbers exist?
+\end{enumerate}
+
+% ============================================================================
+\section{Day 3: Bijections, Double Counting, Symmetry \& Expectation}
+% ============================================================================
+\begin{enumerate}[label=\textbf{3.\arabic*.}]
+    \item \textbf{Checkerboard Colorings Modulo Rotation} \probref{Andreescu \& Feng, Intro.\ \#20; AIME 1996} \\
+    Two squares of a $7 \times 7$ grid are painted yellow and the rest green. Colorings related by a planar rotation are considered equivalent. How many inequivalent colorings exist?
+
+    \item \textbf{Unordered Subset Unions} \probref{Andreescu \& Feng, Intro.\ \#22; AIME 1993} \\
+    Let $|S| = 6$. In how many ways can one select an unordered pair $\{A, B\}$ of (not necessarily distinct) subsets of $S$ such that $A \cup B = S$?
+
+    \item \textbf{Sums of Distinct Powers of 3} \probref{Andreescu \& Feng, Intro.\ \#25; AIME 1986} \\
+    List in increasing order all positive integers that are powers of $3$ or sums of distinct powers of $3$: $1, 3, 4, 9, 10, 12, 13, \dots$. Find the $100^{\text{th}}$ term of this sequence.
+
+    \item \textbf{Complementary Three-Card Sets} \probref{Andreescu \& Feng, Intro.\ \#26; AIME 1997} \\
+    A 27-card deck contains one card for every combination of $3$ shapes, $3$ colors, and $3$ shades. A 3-card set is \textit{complementary} if, in each of the three attributes (shape, color, shade), the three cards either all agree or are all distinct. How many complementary 3-card sets exist?
+
+    \item \textbf{Expected Boy--Girl Adjacencies} \probref{Andreescu \& Feng, Intro.\ \#28; AHSME 1989} \\
+    Seven boys and thirteen girls line up randomly in a row. Let $S$ be the number of adjacent pairs of positions occupied by one boy and one girl. Find the average (expected) value of $S$ over all $20!$ orderings.
+
+    \item \textbf{Divisors of $n^2$ Not Dividing $n$} \probref{Andreescu \& Feng, Intro.\ \#30; AIME 1995} \\
+    Let $n = 2^{31} 3^{19}$. How many positive integer divisors of $n^2$ are strictly less than $n$ and do not divide $n$?
+
+    \item \textbf{Sum of Alternating Subset Sums} \probref{Andreescu \& Feng, Intro.\ \#45; AIME 1983} \\
+    For each nonempty subset of $\{1, 2, \dots, 7\}$, order its elements from largest to smallest and form the alternating sum $a_1 - a_2 + a_3 - \cdots$ (e.g., $\{1,2,4,6,9\} \mapsto 9-6+4-2+1 = 6$). Find the sum of these alternating sums over all $127$ nonempty subsets.
+
+    \item \textbf{Circular Boy--Girl Pairings} \probref{Andreescu \& Feng, Intro.\ \#49; USAMO 2002 submission, Zuming Feng} \\
+    Fifteen boys and fifteen girls sit around a circular table. How many seating arrangements (up to rotation) allow the teacher to pair every student with an adjacent student of the opposite gender?
+\end{enumerate}
+
+% ============================================================================
+\section{Day 4: Recurrences, Generating Polynomials \& Grid Combinatorics}
+% ============================================================================
+\begin{enumerate}[label=\textbf{4.\arabic*.}]
+    \item \textbf{Modular Consecutive-Four Sums} \probref{Andreescu \& Feng, Intro.\ \#21; ARML 1999} \\
+    In how many ways can the seven numbers $21, 31, 41, 51, 61, 71, 81$ be arranged in a row so that the sum of every four consecutive numbers is divisible by $3$?
+
+    \item \textbf{Back-and-Forth Locker Opening} \probref{Andreescu \& Feng, Intro.\ \#29; AIME 1996} \\
+    Closed lockers numbered $1$ to $1024$ stand in a row. A student walks from $1$ to $1024$ opening locker $1$ and alternating skip/open among closed lockers. At the end, he turns around, opens the first closed locker encountered, and again alternates skip/open among remaining closed lockers, repeating back and forth until all lockers are open. What is the number of the last locker opened?
+
+    \item \textbf{High-Multiplicity Ordered Sums} \probref{Andreescu \& Feng, Intro.\ \#33; USAMO 1999 submission, Jim Propp} \\
+    For which integers $n \ge 1$ does there exist an integer $m$ writable in the form $m = a_1 + a_2 + \cdots + a_n$, with $a_i \in \{1, 2, \dots, i\}$ for each $1 \le i \le n$, in at least $(n-1)!$ ways?
+
+    \item \textbf{Coloring a Regular Dodecagon} \probref{Andreescu \& Feng, Intro.\ \#37} \\
+    A regular dodecagon $A_1A_2\dots A_{12}$ with center $O$ is divided into $12$ triangles $OA_iA_{i+1}$ ($A_{13}=A_1$). In how many ways can these $12$ regions be colored using red, blue, green, and yellow so that adjacent triangles receive different colors?
+
+    \item \textbf{Zero-Sum $\pm 1$ Square Arrays} \probref{Andreescu \& Feng, Intro.\ \#39; AIME 1997} \\
+    How many $4 \times 4$ matrices with entries in $\{1, -1\}$ have every row sum equal to $0$ and every column sum equal to $0$?
+
+    \item \textbf{Two-Red-Vertices Grid Colorings} \probref{Andreescu \& Feng, Intro.\ \#40; IMO Shortlist 1996} \\
+    An $(n-1) \times (n-1)$ square grid has $n^2$ vertices, each colored red or blue. How many colorings satisfy the property that every unit square has exactly two red vertices?
+
+    \item \textbf{Valid States in $5 \times 7$ Chomp} \probref{Andreescu \& Feng, Intro.\ \#46; AIME 1992} \\
+    In \textit{Chomp} on a $5 \times 7$ grid, each move selects a remaining square and removes it together with all squares above and to its right (see diagram below, where selecting the shaded square removes it and the four $\times$ squares). How many subsets of the $35$ squares can appear as the remaining board during a game (including the full board and the empty board)?
+    \begin{center}
+    \begin{tikzpicture}[scale=0.34]
+        \fill[gray!35] (2,2) rectangle (3,3);
+        \draw[thick] (0,0) grid (7,2);
+        \draw[thick] (0,2) grid (4,3);
+        \draw[thick] (0,3) grid (3,5);
+        \draw[dashed] (3,3) grid (7,5);
+        \draw[dashed] (4,2) grid (7,3);
+        \foreach \x/\y in {2/3, 2/4, 3/2, 3/3}{
+            \draw[thick] (\x,\y) -- (\x+1,\y+1) (\x+1,\y) -- (\x,\y+1);
+        }
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+% ============================================================================
+\section{Day 5: Pigeonhole Principle \& Extremal Combinatorics}
+% ============================================================================
+\begin{enumerate}[label=\textbf{5.\arabic*.}]
+    \item \textbf{Round Table Neighbors} \probref{Andreescu \& Feng, Intro.\ \#6} \\
+    Twenty-five boys and twenty-five girls sit around a circular table. Prove that there must exist a person both of whose immediate neighbors are girls.
+
+    \item \textbf{Guaranteeing Matching Sock Pairs} \probref{Andreescu \& Feng, Intro.\ \#9; AHSME 1986} \\
+    A dark drawer holds $100$ red, $80$ green, $60$ blue, and $40$ black socks. What is the minimum number of socks that must be drawn blindly to guarantee at least $10$ disjoint pairs of matching-color socks?
+
+    \item \textbf{Equal Pairwise Sums in a Subset} \probref{Andreescu \& Feng, Intro.\ \#17} \\
+    Prove that among any $16$ distinct integers in $\{1, 2, \dots, 100\}$, there exist four distinct integers $a, b, c, d$ such that $a + b = c + d$.
+
+    \item \textbf{Triangle Property in Consecutive Integers} \probref{Andreescu \& Feng, Intro.\ \#23; AIME 2001} \\
+    A set has the \textit{triangle property} if it contains three distinct elements forming the side lengths of a positive-area triangle. Find the largest integer $n$ such that every $10$-element subset of $\{4, 5, 6, \dots, n\}$ has the triangle property.
+
+    \item \textbf{Monochromatic Sum Triple} \probref{Andreescu \& Feng, Intro.\ \#24; MOSP 1997} \\
+    Let $\mathbb{N} = A \sqcup B$ be a partition of the natural numbers into two disjoint sets. Prove that for every $n \in \mathbb{N}$, there exist distinct $a, b > n$ such that $\{a, b, a+b\} \subseteq A$ or $\{a, b, a+b\} \subseteq B$.
+
+    \item \textbf{Arena Seating by School} \probref{Andreescu \& Feng, Intro.\ \#31; China 1990} \\
+    An arena has $199$ seats per row. A total of $1990$ students attend, with at most $39$ students from any single school. If all students from the same school must sit in the same row, what is the minimum number of rows needed to guarantee seating all students?
+
+    \item \textbf{Distinct Subset Sums} \probref{Andreescu \& Feng, Intro.\ \#34; AIME 1986} \\
+    Let $S \subseteq \{1, 2, \dots, 15\}$ have the property that no two disjoint subsets of $S$ have the same sum of elements. Find the maximum possible sum of the elements of $S$.
+
+    \item \textbf{Avoiding Differences 4 and 7} \probref{Andreescu \& Feng, Intro.\ \#48; AIME 1989} \\
+    Let $S \subseteq \{1, 2, \dots, 1989\}$ be a subset such that no two elements of $S$ differ by $4$ or $7$. Determine the maximum possible size $|S|$.
+\end{enumerate}
+
+% ============================================================================
+\section{Day 6: Induction, Constructive Algorithms \& Combinatorial Graphs}
+% ============================================================================
+\begin{enumerate}[label=\textbf{6.\arabic*.}]
+    \item \textbf{Maximum Universal Handshakers} \probref{Andreescu \& Feng, Intro.\ \#12; AHSME 1978} \\
+    In a room of $N > 3$ people, at least one person has not shaken hands with everyone else. What is the maximum number of people who could have shaken hands with everyone else in the room?
+
+    \item \textbf{Card-Stack Shuffles} \probref{Andreescu \& Feng, Intro.\ \#14; USSR 1968} \\
+    Finitely many cards are split into a left stack and a right stack, with strictly more cards on the left. Each card bears one or more distinct names. A \textit{shuffle} on a name moves every card bearing that name to the opposite stack. Prove that one can always choose a sequence of distinct names whose shuffles leave strictly more cards in the right stack.
+
+    \item \textbf{Common Friend of Every $m$ Students} \probref{Andreescu \& Feng, Intro.\ \#27; China 1990} \\
+    At a math camp, every group of $m$ students ($m \ge 3$) has exactly one common friend (friendship is mutual and irreflexive). If student $P$ has the maximum number of friends, determine how many friends $P$ has.
+
+    \item \textbf{Consolidating Candy Bars} \probref{Andreescu \& Feng, Intro.\ \#35; China 1994, Zonghu Qiu} \\
+    At least $4$ candy bars are distributed among $n \ge 4$ boxes. A move consists of picking two nonempty boxes, taking one bar from each, and placing both bars into a third box. Determine whether it is always possible to gather all bars into a single box.
+
+    \item \textbf{Average-Free Permutation of $1,\dots,1000$} \probref{Andreescu \& Feng, Intro.\ \#36} \\
+    Determine, with proof, whether the integers $1, 2, \dots, 1000$ can be arranged in a row so that for any two distinct integers, their arithmetic mean never appears between them.
+
+    \item \textbf{Doubling Ball Piles} \probref{Andreescu \& Feng, Intro.\ \#41} \\
+    Sixty-four balls are divided among several piles. A legal move selects two piles $A$ (with $p$ balls) and $B$ (with $q$ balls, $p \ge q$) and moves $q$ balls from $A$ to $B$. Prove that all $64$ balls can always be combined into one pile.
+
+    \item \textbf{Sequential Coin Flipping} \probref{Andreescu \& Feng, Intro.\ \#44; China 1989, Pingshen Tao} \\
+    There are $2001$ coins on a table. For $i = 1, 2, \dots, 2001$ in order, one must flip over exactly $i$ coins. Prove that from any starting state it is always possible to reach either all-heads or all-tails, but never both.
+\end{enumerate}
+
+% ============================================================================
+\section{Day 7: Parity Arguments, Invariants \& Monovariants}
+% ============================================================================
+\begin{enumerate}[label=\textbf{7.\arabic*.}]
+    \item \textbf{Leading Digit 9 in Powers of 9} \probref{Andreescu \& Feng, Intro.\ \#32; AIME 1990} \\
+    Let $T = \{9^k : 0 \le k \le 4000\}$. Given that $9^{4000}$ has $3817$ digits and begins with $9$, how many elements of $T$ have $9$ as their leftmost digit?
+
+    \item \textbf{Even Common Friends at a Party} \probref{Andreescu \& Feng, Intro.\ \#38} \\
+    At a party of $2n$ people, every person has an even number of friends (friendship is mutual). Prove that there exist two people who have an even number of common friends.
+
+    \item \textbf{Solitaire with a ``Large'' Integer} \probref{Andreescu \& Feng, Intro.\ \#42; USAMO 1999 submission, Richard Stong} \\
+    Start with a finite list of nonnegative integers. On move $1$, designate one entry as \textit{large} and replace some other entry with a nonnegative integer strictly smaller than the large entry. On each subsequent move, designate a new \textit{large} entry and replace the previous move's large entry with a nonnegative integer strictly smaller than the new large entry. Prove the game must end in finitely many moves.
+
+    \item \textbf{Subset-Chain Length Constraint} \probref{Andreescu \& Feng, Intro.\ \#43; USAMO 2000 submission, Cecil Rousseau} \\
+    A subset $S \subseteq \{1,\dots,n\}$ may be modified by: (a) adding $1$ if $1 \notin S$; (b) deleting $n$ if $n \in S$; or (c) replacing $r$ by $r+1$ if $r \in S$ and $r+1 \notin S$ ($1 \le r \le n-1$). Suppose there is a valid sequence $\emptyset \to \{1\} \to \{2\} \to \cdots \to \{n\}$ visiting all $2^n$ subsets of $\{1,\dots,n\}$ exactly once. Prove that $n = 2^m - 1$ for some integer $m$.
+
+    \item \textbf{White Squares on a Parity Chessboard} \probref{Andreescu \& Feng, Intro.\ \#47} \\
+    Each square of a $1998 \times 2002$ chessboard contains $0$ or $1$ so that every row and every column contains an odd number of $1$'s. Prove that the number of white squares containing $1$ is even.
+
+    \item \textbf{King's Even-Touching Tour} \probref{Andreescu \& Feng, Intro.\ \#50; Baltic Way 1999} \\
+    Two squares on an $8 \times 8$ chessboard \textit{touch} if they share at least one vertex. Can a king start on some square and visit all $64$ squares exactly once so that every move after the first lands on a square touching an even number of previously visited squares?
+
+    \item \textbf{Quarrelsome Apartment Residents} \probref{Andreescu \& Feng, Intro.\ \#51; St.\ Petersburg 1988} \\
+    In a building with $120$ apartments and $119$ total residents, an apartment is \textit{overpopulated} if it houses at least $15$ residents. Each day, all residents of an overpopulated apartment quarrel and disperse to distinct apartments in the building. Prove that this process must eventually terminate.
+\end{enumerate}
+
+\end{document}

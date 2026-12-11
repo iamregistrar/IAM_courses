@@ -1,0 +1,41 @@
+course_code,department,title,credits
+MATH 101,Mathematics,Fundamentals of Mathematics,1.5
+MATH 102,Mathematics,Discrete Mathematics,3
+MATH 103,Mathematics,Fundamental Algebra,1.5
+MATH 104,Mathematics,Elementary Number Theory,1.5
+MATH 105,Mathematics,Fundamental Combinatorics,1.5
+MATH 111,Mathematics,Differential and Integral Calculus,3
+MATH 112,Mathematics,Multi-variable Calculus,3
+MATH 200,Mathematics,Problem Solving Strategies,4
+MATH 201,Mathematics,Linear Algebra,3
+MATH 202,Mathematics,Probability,3
+MATH 203,Mathematics,Statistics,1.5
+MATH 204,Mathematics,Differential Equations,3
+MATH 211,Mathematics,Complex Analysis,3
+MATH 212,Mathematics,Laplace and Fourier Analysis,3
+MATH 301,Mathematics,Graph Theory,3
+MATH 310,Mathematics,Real Analysis,3
+CS 101,Computer Science,Programming Language,3
+CS 102,Computer Science,Computational Thinking,3
+CS 110,Computer Science,Data Structures and Algorithms I,3
+CS 111,Computer Science,Competitive Programming I,3
+CS 120,Computer Science,Command Line Environment,3
+CS 201,Computer Science,Computation Structures,3
+CS 211,Computer Science,Introductory Digital System Laboratory,3
+CS 220,Computer Science,Data Structures and Algorithms II,3
+CS 221,Computer Science,Competitive Programming II,3
+PHY 101,Physics,Classical Mechanics,2
+PHY 102,Physics,Electricity and Magnetism,3
+PHY 111,Physics,Competitive Physics I: Mechanics,2
+PHY 112,Physics,Competitive Physics II: Electricity and Magnetism,2
+PHY 201,Physics,Waves and Oscillations,3
+PHY 202,Physics,Optics,3
+PHY 203,Physics,Heat and Thermodynamics,3
+PHY 211,Physics,Competitive Physics III: Waves and Oscillations,2
+PHY 220,Physics,Special Relativity,3
+PHY 301,Physics,Quantum Mechanics I,3
+PHY 302,Physics,Quantum Mechanics II,3
+PHY 303,Physics,Quantum Mechanics III,3
+PHY 401,Physics,General Relativity,4
+HUM 101,Humanities,Economics,3
+FA 101,Fine Arts,Basic Sketching,2

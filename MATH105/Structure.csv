@@ -1,0 +1,5 @@
+Category,Order,Title,Duration((hr),Grade,Category_Weight,Description,External_links
+Assignment,1,7-Day Introductory Combinatorics Problem Set,,100,0.1,"Condensed 7-day B&W worksheet covering all 51 Introductory Problems (#1-#51) from Andreescu & Feng, with detailed colored solutions",Assignment/MATH105_7Day_Assignment.pdf; Assignment/MATH105_7Day_Assignment_Solutions.pdf
+Exam,1,Comprehensive Final Examination,3,100,0.9,"Standard 3-hour comprehensive exam covering all 7 days and question types (40 pts computational, 60 pts proofs), with solutions and rubric",Exams/MATH105_Comprehensive_Exam.pdf; Exams/MATH105_Comprehensive_Exam_Solutions.pdf
+Resources,1,7-Day Academic Notes (Introductory Combinatorics),,,,"Topic-wise 7-day notes with theory, formula reference boxes, and worked examples for Chapter 1",Readings/MATH105_7Day_Notes.pdf
+Resources,2,102 Combinatorial Problems (Titu Andreescu & Zuming Feng),,,,"Primary course textbook (Chapter 1: Introductory Problems #1-#51)","[Titu_Andreescu,_Zuming_Feng,]_102_Combinatorial_P(z-lib.org).pdf"

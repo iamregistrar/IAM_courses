@@ -1,0 +1,1161 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.8in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Color palette
+\definecolor{iamnavy}{RGB}{20,48,82}
+\definecolor{iamslate}{RGB}{52,86,120}
+\definecolor{iamsoft}{RGB}{242,246,251}
+\definecolor{iamteal}{RGB}{18,108,114}
+\definecolor{iammint}{RGB}{240,249,248}
+\definecolor{iamamber}{RGB}{165,112,24}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=iamnavy,
+  urlcolor=iamslate,
+  pdftitle={MATH 103: Fundamental Algebra - 7-Day Assignment Solutions},
+  pdfauthor={Institute of Analytical Machines}
+}
+
+\newtcolorbox{probbox}[1]{
+  enhanced,
+  breakable,
+  colback=iamsoft,
+  colframe=iamnavy,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={\textbf{#1}},
+  fonttitle=\small\sffamily,
+  coltitle=white,
+  colbacktitle=iamnavy
+}
+
+\newtcolorbox{altbox}[1][Alternative Solution]{
+  enhanced,
+  breakable,
+  colback=iammint,
+  colframe=iamteal,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={\textbf{#1}},
+  fonttitle=\small\sffamily,
+  coltitle=white,
+  colbacktitle=iamteal
+}
+
+\newcommand{\solhdr}{\noindent{\color{iamnavy}\textbf{Solution.}}\ }
+\newcommand{\keyidea}[1]{\noindent{\color{iamamber}\textbf{Key Idea.}}\ \textit{#1}\par\vspace{2pt}}
+\newcommand{\remarknote}[1]{\par\noindent{\color{iamslate}\textbf{Remark.}}\ {\small #1}\par}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Title Block
+\begin{center}
+  {\small\sffamily\MakeUppercase{Institute of Analytical Machines}}\\[4pt]
+  {\LARGE\bfseries MATH 103: Fundamental Algebra}\\[5pt]
+  {\large\color{iamnavy}\bfseries 7-Day Assignment: Detailed Solutions (Introductory Problems 1--50)}\\[3pt]
+  {\small\itshape Complete step-by-step solutions and alternative methods for T.~Andreescu \& Z.~Feng, ``101 Problems in Algebra'', Section~1.}
+\end{center}
+\vspace{2pt}
+{\color{iamnavy}\hrule height 1pt}
+\vspace{8pt}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+% DAY 1 SOLUTIONS
+% ============================================================================
+\section{Day 1: Algebraic Identities, Symmetry, and Completing the Square}
+
+% Problem 1.1 -> Book Problem 8
+\begin{probbox}{Problem 1.1 \hfill [101 Problems in Algebra, Introductory Problem 8]}
+Let $a,b$, and $c$ be distinct nonzero real numbers such that
+\[
+  a + \frac{1}{b} = b + \frac{1}{c} = c + \frac{1}{a}.
+\]
+Prove that $|abc| = 1$.
+\end{probbox}
+\keyidea{Subtract pairs cyclically to isolate the distinct nonzero factors $a-b$, $b-c$, and $c-a$.}
+\solhdr
+From the three equalities $a + \frac{1}{b} = b + \frac{1}{c} = c + \frac{1}{a}$, rearrange each pair to isolate differences:
+\begin{align*}
+  a - b &= \frac{1}{c} - \frac{1}{b} = \frac{b - c}{bc}, \\
+  b - c &= \frac{1}{a} - \frac{1}{c} = \frac{c - a}{ca}, \\
+  c - a &= \frac{1}{b} - \frac{1}{a} = \frac{a - b}{ab}.
+\end{align*}
+Multiplying these three equations together yields
+\[
+  (a-b)(b-c)(c-a) = \frac{(b-c)(c-a)(a-b)}{(abc)^2}.
+\]
+Because $a, b$, and $c$ are distinct, $(a-b)(b-c)(c-a) \neq 0$, so we may cancel this product from both sides to obtain
+\[
+  (abc)^2 = 1 \implies |abc| = 1. \qquad \square
+\]
+
+\vspace{4pt}
+% Problem 1.2 -> Book Problem 26
+\begin{probbox}{Problem 1.2 \hfill [Introductory Problem 26; Korean Mathematics Competition 2000]}
+Find all real numbers $x$ satisfying the equation $2^x + 3^x - 4^x + 6^x - 9^x = 1$.
+\end{probbox}
+\keyidea{Substitute $a = 2^x, b = 3^x$, multiply by $2$, and rewrite as a sum of three squares.}
+\solhdr
+Set $a = 2^x$ and $b = 3^x$ ($a, b > 0$). Since $4^x = a^2$, $6^x = ab$, and $9^x = b^2$, the equation becomes
+\[
+  a + b - a^2 + ab - b^2 = 1 \iff 1 + a^2 + b^2 - a - b - ab = 0.
+\]
+Multiplying both sides by $2$ and completing squares yields
+\[
+  (1 - 2a + a^2) + (a^2 - 2ab + b^2) + (b^2 - 2b + 1) = 0 \iff (1 - a)^2 + (a - b)^2 + (b - 1)^2 = 0.
+\]
+Since $a,b \in \mathbb{R}$, each square is nonnegative, so all three must vanish: $a = b = 1$. Hence $2^x = 3^x = 1$, which uniquely gives $x = 0$. Checking $x=0$: $1 + 1 - 1 + 1 - 1 = 1$, valid.
+
+\vspace{4pt}
+% Problem 1.3 -> Book Problem 28
+\begin{probbox}{Problem 1.3 \hfill [Introductory Problem 28; AHSME 1999]}
+Determine the number of ordered pairs of integers $(m,n)$ for which $mn \ge 0$ and $m^3 + n^3 + 99mn = 33^3$.
+\end{probbox}
+\keyidea{Apply Euler's cubic identity $a^3+b^3+c^3-3abc$ with $a=m, b=n, c=-33$.}
+\solhdr
+Rewrite the equation as $m^3 + n^3 + (-33)^3 - 3mn(-33) = 0$. Using Euler's identity $a^3+b^3+c^3-3abc = \frac{1}{2}(a+b+c)\bigl[(a-b)^2+(b-c)^2+(c-a)^2\bigr]$ with $a=m, b=n, c=-33$, we factor:
+\[
+  \frac{1}{2}(m + n - 33)\bigl[(m-n)^2 + (m+33)^2 + (n+33)^2\bigr] = 0.
+\]
+Thus either:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $(m-n)^2 + (m+33)^2 + (n+33)^2 = 0$, which forces $m = n = -33$. Here $mn = (-33)^2 > 0$, so $(-33,-33)$ is valid ($1$ solution).
+  \item $m + n = 33$, i.e., $n = 33 - m$. Since $mn \ge 0$, we need $m(33-m) \ge 0 \iff 0 \le m \le 33$. As $m \in \mathbb{Z}$, this yields $34$ solutions: $(0,33), (1,32), \dots, (33,0)$.
+\end{enumerate}
+In total there are $34 + 1 = 35$ ordered integer pairs.
+
+\vspace{4pt}
+% Problem 1.4 -> Book Problem 29
+\begin{probbox}{Problem 1.4 \hfill [Introductory Problem 29; Korean Mathematics Competition 2001]}
+Let $a, b$, and $c$ be positive real numbers such that $a+b+c \le 4$ and $ab+bc+ca \ge 4$. Prove that at least two of the inequalities $|a-b|\le 2$, $|b-c|\le 2$, $|c-a|\le 2$ are true.
+\end{probbox}
+\keyidea{Bound $(a-b)^2+(b-c)^2+(c-a)^2$ from above using $(a+b+c)^2$ and $ab+bc+ca$.}
+\solhdr
+Squaring $a+b+c \le 4$ gives $a^2+b^2+c^2 + 2(ab+bc+ca) \le 16$. Using $ab+bc+ca \ge 4$, we obtain
+\[
+  a^2 + b^2 + c^2 \le 16 - 2(ab+bc+ca) \le 16 - 8 = 8.
+\]
+Combining this with $ab+bc+ca \ge 4$ yields
+\[
+  (a-b)^2 + (b-c)^2 + (c-a)^2 = 2(a^2+b^2+c^2) - 2(ab+bc+ca) \le 2(8) - 2(4) = 8.
+\]
+If at least two of $|a-b|, |b-c|, |c-a|$ were strictly greater than $2$, then the sum of their squares would exceed $2^2 + 2^2 = 8$, contradicting $(a-b)^2 + (b-c)^2 + (c-a)^2 \le 8$. Hence at most one of the three differences can exceed $2$, so at least two of the inequalities $|a-b|\le 2$, $|b-c|\le 2$, $|c-a|\le 2$ must hold. $\square$
+
+\vspace{4pt}
+% Problem 1.5 -> Book Problem 38
+\begin{probbox}{Problem 1.5 \hfill [Introductory Problem 38]}
+Solve the system of equations for real numbers $x_1, x_2, x_3, x_4, x_5$:
+\[
+  (x_k - x_{k+1} + x_{k+2})^2 = x_{k+1}(x_{k+3} + x_{k+4} - x_{k+1}) \qquad (k = 1,2,3,4,5,\text{ indices mod }5).
+\]
+\end{probbox}
+\keyidea{Sum all five cyclic equations and factor the resulting quadratic form into a sum of squares.}
+\solhdr
+Set $x_{k+5} = x_k$. Expand both sides of each equation and sum over $k = 1,2,3,4,5$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item On the left-hand side:
+  \begin{align*}
+    \sum_{k=1}^5 (x_k - x_{k+1} + x_{k+2})^2
+    &= \sum_{k=1}^5 \bigl(x_k^2 + x_{k+1}^2 + x_{k+2}^2 - 2x_k x_{k+1} - 2x_{k+1}x_{k+2} + 2x_k x_{k+2}\bigr) \\
+    &= \sum_{k=1}^5 \bigl(3x_k^2 - 4x_k x_{k+1} + 2x_k x_{k+2}\bigr).
+  \end{align*}
+  \item On the right-hand side (using cyclic index shifts $\sum x_{k+1}x_{k+3} = \sum x_k x_{k+2}$ and\\ $\sum x_{k+1}x_{k+4} = \sum x_{k+1}x_{k-1} = \sum x_k x_{k+2}$):
+  \[
+    \sum_{k=1}^5 x_{k+1}(x_{k+3} + x_{k+4} - x_{k+1}) = \sum_{k=1}^5 \bigl(-x_k^2 + 2x_k x_{k+2}\bigr).
+  \]
+\end{itemize}
+Equating the two sums and canceling $\sum_{k=1}^5 2x_k x_{k+2}$ gives
+\[
+  \sum_{k=1}^5 (4x_k^2 - 4x_k x_{k+1}) = 0 \implies \sum_{k=1}^5 (x_k^2 - x_k x_{k+1}) = 0.
+\]
+Multiplying by $2$ and regrouping $2\sum x_k^2 = \sum (x_k^2 + x_{k+1}^2)$ produces
+\[
+  \sum_{k=1}^5 (x_k - x_{k+1})^2 = 0.
+\]
+For real $x_k$, this forces $x_1 = x_2 = x_3 = x_4 = x_5 = a$ for some $a \in \mathbb{R}$. Substituting $(a,a,a,a,a)$ back into each original equation gives $a^2 = a(a+a-a) = a^2$, which holds for every $a \in \mathbb{R}$. Thus the solutions are $(a,a,a,a,a)$, $a \in \mathbb{R}$.
+
+\vspace{4pt}
+% Problem 1.6 -> Book Problem 39
+\begin{probbox}{Problem 1.6 \hfill [Introductory Problem 39]}
+Let $x, y$, and $z$ be complex numbers such that $x+y+z=2$, $x^2+y^2+z^2=3$, and $xyz=4$. Evaluate
+\[
+  \frac{1}{xy+z-1} + \frac{1}{yz+x-1} + \frac{1}{zx+y-1}.
+\]
+\end{probbox}
+\keyidea{Use $x+y+z=2$ to factor every denominator as a product of $(x-1), (y-1), (z-1)$.}
+\solhdr
+Substitute $z - 1 = 1 - x - y$ into the first denominator:
+\[
+  xy + z - 1 = xy + 1 - x - y = (x-1)(y-1).
+\]
+Analogously, $yz+x-1 = (y-1)(z-1)$ and $zx+y-1 = (z-1)(x-1)$. Note that from $x+y+z=2$ and $x^2+y^2+z^2=3$,
+\[
+  xy + yz + zx = \frac{(x+y+z)^2 - (x^2+y^2+z^2)}{2} = \frac{4 - 3}{2} = \frac{1}{2}.
+\]
+Thus
+\[
+  (x-1)(y-1)(z-1) = xyz - (xy+yz+zx) + (x+y+z) - 1 = 4 - \frac{1}{2} + 2 - 1 = \frac{9}{2} \neq 0,
+\]
+confirming all denominators are nonzero. Combining the three fractions over their common denominator gives
+\[
+  S = \frac{(z-1)+(x-1)+(y-1)}{(x-1)(y-1)(z-1)} = \frac{(x+y+z)-3}{9/2} = \frac{2-3}{9/2} = -\frac{2}{9}.
+\]
+
+\vspace{4pt}
+% Problem 1.7 -> Book Problem 47
+\begin{probbox}{Problem 1.7 \hfill [Introductory Problem 47]}
+Let $a,b,c$, and $d$ be real numbers such that $(a^2+b^2-1)(c^2+d^2-1) > (ac+bd-1)^2$. Prove that $a^2+b^2 > 1$ and $c^2+d^2 > 1$.
+\end{probbox}
+\keyidea{Assume the contrary and complete the square in $(a-c)^2 + (b-d)^2$ to reach $0 > (x-y)^2$.}
+\solhdr
+Suppose for contradiction that at least one of $a^2+b^2$ or $c^2+d^2$ is $\le 1$. Because $(ac+bd-1)^2 \ge 0$, the product $(a^2+b^2-1)(c^2+d^2-1)$ is strictly positive, so neither factor is $0$ and both factors have the same sign. Thus both must be negative: $a^2+b^2 < 1$ and $c^2+d^2 < 1$.
+
+Let $x = 1 - a^2 - b^2$ and $y = 1 - c^2 - d^2$; then $0 < x, y \le 1$. Multiplying the given inequality by $4$ yields
+\begin{align*}
+  4xy &> 4(ac + bd - 1)^2 = (2 - 2ac - 2bd)^2 \\
+  &= \bigl((a^2+b^2+x) + (c^2+d^2+y) - 2ac - 2bd\bigr)^2 \\
+  &= \bigl[(a-c)^2 + (b-d)^2 + x + y\bigr]^2 \\
+  &\ge (x + y)^2 = x^2 + 2xy + y^2,
+\end{align*}
+where the last inequality uses $(a-c)^2 + (b-d)^2 \ge 0$ and $x+y > 0$. Subtracting $4xy$ gives $0 > x^2 - 2xy + y^2 = (x-y)^2$, which is impossible for real $x,y$. Hence $a^2+b^2 > 1$ and $c^2+d^2 > 1$. $\square$
+
+\newpage
+
+% ============================================================================
+% DAY 2 SOLUTIONS
+% ============================================================================
+\section{Day 2: Substitutions, Radical Equations, and Algebraic Systems}
+
+% Problem 2.1 -> Book Problem 10
+\begin{probbox}{Problem 2.1 \hfill [Introductory Problem 10]}
+Find all real numbers $x$ for which $\frac{8^x + 27^x}{12^x + 18^x} = \frac{7}{6}$.
+\end{probbox}
+\solhdr
+Set $a = 2^x > 0$ and $b = 3^x > 0$. Then $8^x = a^3$, $27^x = b^3$, $12^x = a^2 b$, and $18^x = a b^2$. The equation becomes
+\[
+  \frac{a^3 + b^3}{a^2 b + a b^2} = \frac{(a+b)(a^2 - ab + b^2)}{ab(a+b)} = \frac{a^2 - ab + b^2}{ab} = \frac{7}{6},
+\]
+since $a + b > 0$. Cross-multiplying gives
+\[
+  6a^2 - 13ab + 6b^2 = 0 \implies (2a - 3b)(3a - 2b) = 0.
+\]
+Hence either $2 \cdot 2^x = 3 \cdot 3^x \implies (2/3)^{x+1} = 1 \implies x = -1$, or $3 \cdot 2^x = 2 \cdot 3^x \implies (2/3)^{x-1} = 1 \implies x = 1$. Both $x = -1$ and $x = 1$ satisfy the original equation.
+
+\vspace{4pt}
+% Problem 2.2 -> Book Problem 14
+\begin{probbox}{Problem 2.2 \hfill [Introductory Problem 14]}
+Let $x = \sqrt{a^2+a+1} - \sqrt{a^2-a+1}$, $a \in \mathbb{R}$. Find all possible values of $x$.
+\end{probbox}
+\solhdr
+First rationalize the numerator:
+\[
+  x = \frac{(a^2+a+1)-(a^2-a+1)}{\sqrt{a^2+a+1}+\sqrt{a^2-a+1}} = \frac{2a}{\sqrt{a^2+a+1}+\sqrt{a^2-a+1}}.
+\]
+Note that for $a \neq 0$, $a^2 \pm a + 1 = (|a| \pm 1/2)^2 + 3/4 > 0$; in fact, $a^2 + |a| + 1 > a^2$ gives $\sqrt{a^2 + |a| + 1} > |a|$, while $\sqrt{a^2 - |a| + 1} > 0$, so the denominator strictly exceeds $|a|$ and $|x| < |2a/a| = 2$. (At $a=0$, $x=0$.)
+
+Next, isolate one radical and square twice:
+\[
+  x + \sqrt{a^2 - a + 1} = \sqrt{a^2 + a + 1} \implies x^2 + 2x\sqrt{a^2 - a + 1} + a^2 - a + 1 = a^2 + a + 1,
+\]
+so $2x\sqrt{a^2 - a + 1} = 2a - x^2$. Squaring again gives
+\[
+  4x^2(a^2 - a + 1) = 4a^2 - 4ax^2 + x^4 \implies 4(x^2 - 1)a^2 = x^2(x^2 - 4).
+\]
+Notice $x = \pm 1$ would force $0 = -3$, impossible. Thus $x^2 \neq 1$ and
+\[
+  a^2 = \frac{x^2(x^2 - 4)}{4(x^2 - 1)} \ge 0.
+\]
+Since $|x| < 2$, we have $x^2 - 4 < 0$, which forces $x^2 - 1 < 0$, i.e., $-1 < x < 1$.
+
+Conversely, for any $x \in (-1,1)$, let $a$ have the same sign as $x$ with $a^2 = \frac{x^2(4-x^2)}{4(1-x^2)} \ge 0$. Note that $2a/x = \sqrt{\frac{4-x^2}{1-x^2}} > \sqrt{4-x^2} > x$ for $x \in [0,1)$ (and symmetrically for $x<0$), so $2a - x^2$ has the same sign as $x$ and $a$ yields the exact value $x$. Thus the set of all possible values of $x$ is the open interval $(-1, 1)$.
+
+\begin{altbox}[Alternative Geometric Solution via Triangle Inequality]
+Consider the points $A = (-1/2, \sqrt{3}/2)$, $B = (1/2, \sqrt{3}/2)$, and $P = (a, 0)$ in the coordinate plane. Then $PA = \sqrt{(a+1/2)^2 + 3/4} = \sqrt{a^2+a+1}$ and $PB = \sqrt{(a-1/2)^2 + 3/4} = \sqrt{a^2-a+1}$, so $x = PA - PB$. Because $P$ does not lie on the line $AB$ ($y = \sqrt{3}/2$), the strict triangle inequality gives $|x| = |PA - PB| < AB = 1$, i.e., $-1 < x < 1$. Moreover, as $a \to +\infty$, $x \to 1$, and as $a \to -\infty$, $x \to -1$; by continuity of $x(a)$, every value in $(-1,1)$ is attained.
+\end{altbox}
+
+\vspace{4pt}
+% Problem 2.3 -> Book Problem 24
+\begin{probbox}{Problem 2.3 \hfill [Introductory Problem 24]}
+Solve the equation $x^3 - 3x = \sqrt{x+2}$.
+\end{probbox}
+\solhdr
+For $\sqrt{x+2}$ to be real, we must have $x \ge -2$. Split into two cases:
+
+\textbf{Case 1: $-2 \le x \le 2$.} Set $x = 2\cos\alpha$ with $\alpha \in [0,\pi]$. Since $\cos 3\alpha = 4\cos^3\alpha - 3\cos\alpha$ and $1 + \cos\alpha = 2\cos^2(\alpha/2)$, the equation becomes
+\[
+  8\cos^3\alpha - 6\cos\alpha = \sqrt{2(\cos\alpha + 1)} \implies 2\cos 3\alpha = \sqrt{4\cos^2(\alpha/2)} = 2\cos\!\left(\frac{\alpha}{2}\right),
+\]
+where $\cos(\alpha/2) \ge 0$ because $\alpha/2 \in [0, \pi/2]$. Thus $\cos 3\alpha = \cos(\alpha/2)$, so either
+\[
+  3\alpha - \frac{\alpha}{2} = 2m\pi \;\text{ or }\; 3\alpha + \frac{\alpha}{2} = 2n\pi \qquad (m, n \in \mathbb{Z}).
+\]
+That is, $\alpha = \frac{4m\pi}{5}$ or $\alpha = \frac{4n\pi}{7}$. Since $\alpha \in [0,\pi]$, the valid angles are $\alpha = 0, \frac{4\pi}{5}, \frac{4\pi}{7}$, yielding
+\[
+  x = 2\cos 0 = 2, \qquad x = 2\cos\frac{4\pi}{5}, \qquad x = 2\cos\frac{4\pi}{7}.
+\]
+
+\textbf{Case 2: $x > 2$.} Note that $x^3 - 4x = x(x^2-4) > 0$, so $x^3 - 3x > x$. Also $x^2 - x - 2 = (x-2)(x+1) > 0 \implies x^2 > x+2 \implies x > \sqrt{x+2}$. Thus $x^3 - 3x > x > \sqrt{x+2}$, giving no solutions for $x > 2$.
+
+(Alternatively, for $x > 2$ write $x = t^2 + t^{-2}$ with $t > 1$; then $t^6 + t^{-6} = t + t^{-1} \iff (t^7 - 1)(t^5 - 1) = 0$, impossible for $t > 1$.)
+
+Hence the only real solutions are $x = 2$, $x = 2\cos\frac{4\pi}{5}$, and $x = 2\cos\frac{4\pi}{7}$.
+
+\vspace{4pt}
+% Problem 2.4 -> Book Problem 42
+\begin{probbox}{Problem 2.4 \hfill [Introductory Problem 42]}
+Find the real zeros of the polynomial $P_a(x) = (x^2+1)(x-1)^2 - ax^2$, where $a$ is a given real number.
+\end{probbox}
+\solhdr
+Clearly $P_a(0) = 1 \neq 0$, so $x \neq 0$. Dividing $(x^2+1)(x^2-2x+1) - ax^2 = 0$ by $x^2$ gives
+\[
+  \left(x + \frac{1}{x}\right)\!\left(x - 2 + \frac{1}{x}\right) - a = 0.
+\]
+Setting $y = x + \frac{1}{x}$ yields $y(y - 2) - a = 0 \implies y^2 - 2y - a = 0$, so
+\[
+  x + \frac{1}{x} = 1 \pm \sqrt{1 + a}.
+\]
+For real roots $x$, we first need $1 + a \ge 0$, i.e., $a \ge -1$, and furthermore we need $|x + 1/x| \ge 2$!
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Branch 1:} $x + \frac{1}{x} = 1 + \sqrt{1+a}$. Here $1 + \sqrt{1+a} \ge 2 \iff \sqrt{1+a} \ge 1 \iff a \ge 0$. Solving $x^2 - (1+\sqrt{1+a})x + 1 = 0$ gives real zeros when $a \ge 0$:
+  \[
+    x_{1,2} = \frac{1 + \sqrt{1+a} \pm \sqrt{a + 2\sqrt{1+a} - 2}}{2}.
+  \]
+  (Note that $(1+\sqrt{1+a})^2 - 4 = 1 + 2\sqrt{1+a} + 1 + a - 4 = a + 2\sqrt{1+a} - 2 \ge 0$ iff $a \ge 0$.)
+  \item \textbf{Branch 2:} $x + \frac{1}{x} = 1 - \sqrt{1+a}$. Here $|1-\sqrt{1+a}| \ge 2$ requires $1 - \sqrt{1+a} \le -2 \iff \sqrt{1+a} \ge 3 \iff a \ge 8$. Solving $x^2 - (1-\sqrt{1+a})x + 1 = 0$ gives real zeros when $a \ge 8$:
+  \[
+    x_{3,4} = \frac{1 - \sqrt{1+a} \pm \sqrt{a - 2\sqrt{1+a} - 2}}{2}.
+  \]
+\end{itemize}
+In summary: no real zeros for $a < 0$; $x_{1,2}$ for $0 \le a < 8$; and all four $x_{1,2,3,4}$ for $a \ge 8$.
+
+\vspace{4pt}
+% Problem 2.5 -> Book Problem 45
+\begin{probbox}{Problem 2.5 \hfill [Introductory Problem 45]}
+Let $m$ be a given real number. Find all complex numbers $x$ such that
+$\left(\frac{x}{x+1}\right)^2 + \left(\frac{x}{x-1}\right)^2 = m^2 + m$.
+\end{probbox}
+\solhdr
+Note $x \neq \pm 1$. Complete the square on the left-hand side by adding $2\cdot\frac{x}{x+1}\cdot\frac{x}{x-1} = \frac{2x^2}{x^2-1}$ to both sides:
+\[
+  \left(\frac{x}{x+1} + \frac{x}{x-1}\right)^2 = \frac{2x^2}{x^2-1} + m^2 + m.
+\]
+Observe that $\frac{x}{x+1} + \frac{x}{x-1} = \frac{2x^2}{x^2-1}$. Setting $y = \frac{2x^2}{x^2-1}$, the equation becomes
+\[
+  y^2 - y - (m^2 + m) = 0 \implies (y - m - 1)(y + m) = 0.
+\]
+Hence either $\frac{2x^2}{x^2-1} = m + 1$ or $\frac{2x^2}{x^2-1} = -m$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item If $\frac{2x^2}{x^2-1} = m + 1$, then $(m - 1)x^2 = m + 1$. When $m \neq 1$, this yields $x = \pm\sqrt{\frac{m+1}{m-1}}$ (valid since $x^2 \neq 1$). When $m = 1$, $0 \cdot x^2 = 2$ has no solutions.
+  \item If $\frac{2x^2}{x^2-1} = -m$, then $(m + 2)x^2 = m$. When $m \neq -2$, this yields $x = \pm\sqrt{\frac{m}{m+2}}$ (valid since $x^2 \neq 1$). When $m = -2$, $0 \cdot x^2 = -2$ has no solutions.
+\end{enumerate}
+(Here $\sqrt{w}$ denotes the two complex square roots $\pm\sqrt{w}$ of $w \in \mathbb{C}$.)
+
+\vspace{4pt}
+% Problem 2.6 -> Book Problem 48
+\begin{probbox}{Problem 2.6 \hfill [Introductory Problem 48]}
+Find all complex numbers $z$ such that $(3z+1)(4z+1)(6z+1)(12z+1) = 2$.
+\end{probbox}
+\solhdr
+Multiply both sides by $8 \cdot 6 \cdot 4 \cdot 2 = 384$:
+\[
+  8(3z+1) \cdot 6(4z+1) \cdot 4(6z+1) \cdot 2(12z+1) = 768 \iff (24z+8)(24z+6)(24z+4)(24z+2) = 768.
+\]
+Substitute $u = 24z + 5$ and $w = u^2$:
+\[
+  (u+3)(u+1)(u-1)(u-3) = 768 \iff (u^2 - 1)(u^2 - 9) = 768 \iff w^2 - 10w - 759 = 0.
+\]
+Factoring $759 = 33 \cdot 23$ gives $(w - 33)(w + 23) = 0$, so $u^2 = 33$ or $u^2 = -23$. Hence $u = \pm\sqrt{33}$ or $u = \pm i\sqrt{23}$, giving the four complex solutions
+\[
+  z = \frac{-5 \pm \sqrt{33}}{24} \qquad \text{and} \qquad z = \frac{-5 \pm i\sqrt{23}}{24}.
+\]
+
+\vspace{4pt}
+% Problem 2.7 -> Book Problem 50
+\begin{probbox}{Problem 2.7 \hfill [Introductory Problem 50]}
+Let $a$ and $b$ be given real numbers. Solve the system of equations for real numbers $x$ and $y$:
+\[
+  \frac{x - y\sqrt{x^2-y^2}}{\sqrt{1-x^2+y^2}} = a, \qquad
+  \frac{y - x\sqrt{x^2-y^2}}{\sqrt{1-x^2+y^2}} = b.
+\]
+\end{probbox}
+\solhdr
+For the square roots and denominators to be real and defined, we require $0 \le x^2 - y^2 < 1$. Set $u = x + y$ and $v = x - y$, so that $uv = x^2 - y^2 \in [0, 1)$, $x = \frac{u+v}{2}$, and $y = \frac{u-v}{2}$. Adding and subtracting the two given equations transforms the system into
+\begin{align*}
+  u - u\sqrt{uv} &= (a+b)\sqrt{1-uv}, \\
+  v + v\sqrt{uv} &= (a-b)\sqrt{1-uv}.
+\end{align*}
+Multiplying these two equations yields
+\[
+  uv(1 - uv) = (a^2 - b^2)(1 - uv).
+\]
+Since $1 - uv > 0$, we must have $uv = a^2 - b^2$. Consequently, real solutions can exist only if $0 \le a^2 - b^2 < 1$. Under this condition, substituting $uv = a^2 - b^2$ back into the linear equations for $u$ and $v$ gives
+\begin{align*}
+  u &= \frac{(a+b)\sqrt{1 - a^2 + b^2}}{1 - \sqrt{a^2 - b^2}} = \frac{(a+b)\bigl(1+\sqrt{a^2-b^2}\bigr)}{\sqrt{1-a^2+b^2}}, \\
+  v &= \frac{(a-b)\sqrt{1 - a^2 + b^2}}{1 + \sqrt{a^2 - b^2}} = \frac{(a-b)\bigl(1-\sqrt{a^2-b^2}\bigr)}{\sqrt{1-a^2+b^2}}.
+\end{align*}
+Recovering $x = \frac{u+v}{2}$ and $y = \frac{u-v}{2}$ yields the unique solution
+\[
+  (x, y) = \left(\frac{a + b\sqrt{a^2-b^2}}{\sqrt{1-a^2+b^2}},\; \frac{b + a\sqrt{a^2-b^2}}{\sqrt{1-a^2+b^2}}\right)
+\]
+whenever $0 \le a^2 - b^2 < 1$, and no real solutions otherwise.
+
+\newpage
+
+% ============================================================================
+% DAY 3 SOLUTIONS
+% ============================================================================
+\section{Day 3: Functions, Monotonicity, and Functional Equations}
+
+% Problem 3.1 -> Book Problem 1
+\begin{probbox}{Problem 3.1 \hfill [Introductory Problem 1; Romania 1974]}
+Let $a,b$, and $c$ be real and positive parameters. Solve the equation
+$\sqrt{a+bx} + \sqrt{b+cx} + \sqrt{c+ax} = \sqrt{b-ax} + \sqrt{c-bx} + \sqrt{a-cx}$.
+\end{probbox}
+\solhdr
+Define $L(x) = \sqrt{a+bx} + \sqrt{b+cx} + \sqrt{c+ax}$ and $R(x) = \sqrt{b-ax} + \sqrt{c-bx} + \sqrt{a-cx}$ on their common domain $D = [-\min(a/b, b/c, c/a),\; \min(b/a, c/b, a/c)]$. Since $a,b,c > 0$, $0 \in D$ and $L(0) = \sqrt{a}+\sqrt{b}+\sqrt{c} = R(0)$, so $x = 0$ is a solution.
+
+Because $a,b,c > 0$, $L(x)$ is strictly increasing on $D$ and $R(x)$ is strictly decreasing on $D$. Therefore $L(x) = R(x)$ can hold for at most one value of $x$, so $x = 0$ is the unique real solution.
+
+\vspace{4pt}
+% Problem 3.2 -> Book Problem 4
+\begin{probbox}{Problem 3.2 \hfill [Introductory Problem 4; AIME 1997]}
+The function $f$, defined by $f(x)=\frac{ax+b}{cx+d}$, where $a,b,c$, and $d$ are nonzero real numbers, has the properties $f(19)=19$, $f(97)=97$, and $f(f(x))=x$, for all values of $x$, except $-\frac{d}{c}$. Find the range of $f$.
+\end{probbox}
+\solhdr
+From $f(f(x)) = x$, we have
+\[
+  \frac{a\left(\frac{ax+b}{cx+d}\right)+b}{c\left(\frac{ax+b}{cx+d}\right)+d} = x \implies \frac{(a^2+bc)x + b(a+d)}{c(a+d)x + (bc+d^2)} = x,
+\]
+so $c(a+d)x^2 + (d^2-a^2)x - b(a+d) = 0$ for all $x \neq -d/c$. Since $c \neq 0$, the quadratic coefficient must vanish: $a + d = 0$, i.e., $d = -a$. (Equivalently, $f^{-1}(x) = \frac{dx-b}{-cx+a}$ equals $f(x)$, forcing $d = -a$.)
+
+Now $f(x) = \frac{ax+b}{cx-a}$. The fixed-point condition $f(x) = x$ gives $cx^2 - 2ax - b = 0$, which has roots $19$ and $97$. By Vieta's formulas,
+\[
+  \frac{2a}{c} = 19 + 97 = 116 \implies \frac{a}{c} = 58, \qquad -\frac{b}{c} = 19 \cdot 97 = 1843 \implies \frac{b}{c} = -1843.
+\]
+Dividing numerator and denominator by $c \neq 0$, we obtain
+\[
+  f(x) = \frac{58x - 1843}{x - 58} = 58 + \frac{1521}{x - 58} \qquad (x \neq 58).
+\]
+As $x$ varies over $\mathbb{R} \setminus \{58\}$, $\frac{1521}{x-58}$ takes every nonzero real value. Thus the range of $f$ is $\mathbb{R} \setminus \{58\}$.
+
+\vspace{4pt}
+% Problem 3.3 -> Book Problem 9
+\begin{probbox}{Problem 3.3 \hfill [Introductory Problem 9; Putnam 1999]}
+Find polynomials $f(x), g(x)$, and $h(x)$, if they exist, such that for all $x$,
+\[
+  |f(x)| - |g(x)| + h(x) =
+  \begin{cases}
+    -1 & \text{if } x < -1, \\
+    3x+2 & \text{if } -1 \le x \le 0, \\
+    -2x+2 & \text{if } x > 0.
+  \end{cases}
+\]
+\end{probbox}
+\solhdr
+Let $F(x)$ denote the given piecewise linear function, which is continuous with breakpoints at $x = -1$ and $x = 0$. Try linear polynomials of the form $F(x) = a|x+1| + b|x| + cx + d$:
+\[
+  F(x) =
+  \begin{cases}
+    (c - a - b)x + (d - a) & \text{if } x < -1, \\
+    (a + c - b)x + (a + d) & \text{if } -1 \le x \le 0, \\
+    (a + b + c)x + (a + d) & \text{if } x > 0.
+  \end{cases}
+\]
+Matching coefficients with the three branches gives
+\[
+  c - a - b = 0, \quad d - a = -1, \quad a + c - b = 3, \quad a + d = 2, \quad a + b + c = -2.
+\]
+Adding $d-a=-1$ and $a+d=2$ gives $d = \frac{1}{2}$ and $a = \frac{3}{2}$. Subtracting $c-a-b=0$ from $a+c-b=3$ confirms $2a = 3$. Subtracting $a+c-b=3$ from $a+b+c=-2$ gives $2b = -5 \implies b = -\frac{5}{2}$, and hence $c = a+b = -1$.
+
+Since $a > 0$ and $b < 0$, we have $a|x+1| = \left|\frac{3x+3}{2}\right|$ and $b|x| = -\left|\frac{5x}{2}\right|$. Thus
+\[
+  f(x) = \frac{3x+3}{2}, \qquad g(x) = \frac{5x}{2}, \qquad h(x) = -x + \frac{1}{2}
+\]
+(or using $\max(r,s) = \frac{r+s+|r-s|}{2}$, $F(x) = \max(-3x-3, 0) - \max(5x, 0) + 3x + 2$, yielding the same polynomials).
+
+\vspace{4pt}
+% Problem 3.4 -> Book Problem 15
+\begin{probbox}{Problem 3.4 \hfill [Introductory Problem 15]}
+Find all real numbers $x$ for which $10^x + 11^x + 12^x = 13^x + 14^x$.
+\end{probbox}
+\solhdr
+By inspection, $x = 2$ is a solution since $10^2 + 11^2 + 12^2 = 100 + 121 + 144 = 365 = 169 + 196 = 13^2 + 14^2$. Dividing both sides by $13^x > 0$ yields
+\[
+  \left(\frac{10}{13}\right)^x + \left(\frac{11}{13}\right)^x + \left(\frac{12}{13}\right)^x = 1 + \left(\frac{14}{13}\right)^x.
+\]
+Because $10/13, 11/13, 12/13 \in (0,1)$, the left-hand side is strictly decreasing on $\mathbb{R}$. Because $14/13 > 1$, the right-hand side is strictly increasing on $\mathbb{R}$. Thus their graphs intersect at most once, so $x = 2$ is the unique real solution.
+
+\vspace{4pt}
+% Problem 3.5 -> Book Problem 17
+\begin{probbox}{Problem 3.5 \hfill [Introductory Problem 17; China 1983]}
+Let $f$ be a function defined on $[0,1]$ such that $f(0)=f(1)=1$ and $|f(a)-f(b)| < |a-b|$, for all $a \neq b$ in the interval $[0,1]$. Prove that $|f(a)-f(b)| < \frac{1}{2}$.
+\end{probbox}
+\solhdr
+Let $a, b \in [0,1]$. If $a = b$, then $|f(a)-f(b)| = 0 < \frac{1}{2}$. Assume $a \neq b$, and consider two cases:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item $|a - b| \le \frac{1}{2}$. Directly from the hypothesis, $|f(a) - f(b)| < |a - b| \le \frac{1}{2}$.
+  \item $|a - b| > \frac{1}{2}$. Without loss of generality, suppose $a > b$ (so $0 \le b < a \le 1$ and $a - b > \frac{1}{2}$). If $a = 1$, then $b < \frac{1}{2}$ and $|f(1) - f(b)| = |f(0) - f(b)| < b < \frac{1}{2}$. Similarly, if $b = 0$, then $a > \frac{1}{2}$ and $|f(a) - f(0)| = |f(a) - f(1)| < 1 - a < \frac{1}{2}$. Finally, if $0 < b < a < 1$, then $a \neq 1$ and $b \neq 0$, so applying the triangle inequality gives
+  \begin{align*}
+    |f(a) - f(b)| &= |f(a) - f(1) + f(0) - f(b)| \\
+    &\le |f(a) - f(1)| + |f(0) - f(b)| \\
+    &< |a - 1| + |0 - b| = (1 - a) + b = 1 - (a - b) < \frac{1}{2}.
+  \end{align*}
+\end{enumerate}
+In all cases, $|f(a) - f(b)| < \frac{1}{2}$. $\square$
+
+\vspace{4pt}
+% Problem 3.6 -> Book Problem 19
+\begin{probbox}{Problem 3.6 \hfill [Introductory Problem 19; Korean Mathematics Competition 2001]}
+Let $f(x) = \frac{2}{4^x+2}$ for real numbers $x$. Evaluate
+$f\!\left(\frac{1}{2001}\right) + f\!\left(\frac{2}{2001}\right) + \cdots + f\!\left(\frac{2000}{2001}\right)$.
+\end{probbox}
+\solhdr
+For any $x \in \mathbb{R}$,
+\[
+  f(1-x) = \frac{2}{4^{1-x} + 2} = \frac{2 \cdot 4^x}{4 + 2 \cdot 4^x} = \frac{4^x}{4^x + 2}.
+\]
+Therefore $f(x) + f(1-x) = \frac{2 + 4^x}{4^x + 2} = 1$. Pairing the $k$-th term with the $(2001-k)$-th term for $k = 1, 2, \dots, 1000$ gives $1000$ pairs each summing to $1$, so the total sum is $1000$.
+
+\vspace{4pt}
+% Problem 3.7 -> Book Problem 31
+\begin{probbox}{Problem 3.7 \hfill [Introductory Problem 31; Romania 1983]}
+Let $0 < a < 1$. Solve $x^{a^x} = a^{x^a}$ for positive numbers $x$.
+\end{probbox}
+\solhdr
+Taking $\log_a$ of both sides (valid since $x > 0$ and $0 < a < 1$) gives
+\[
+  a^x \log_a x = x^a.
+\]
+Clearly $x = a$ is a solution, since $a^a \log_a a = a^a$. Notice that for $x > 0$ and $0 < a < 1$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $x > 1$, then $\log_a x < 0$ while $x^a > 0$, so the equation cannot hold.
+  \item On $(0, 1]$, both $f(x) = a^x > 0$ and $g(x) = \log_a x \ge 0$ are positive and strictly decreasing functions of $x$, so their product $a^x \log_a x$ is strictly decreasing on $(0,1]$. Meanwhile, $h(x) = x^a$ is strictly increasing on $(0,1]$.
+\end{itemize}
+Therefore the equation has at most one solution on $(0,\infty)$, so $x = a$ is the unique positive solution.
+
+\vspace{4pt}
+% Problem 3.8 -> Book Problem 36
+\begin{probbox}{Problem 3.8 \hfill [Introductory Problem 36]}
+Solve the equation $2(2^x - 1)x^2 + (2^{x^2} - 2)x = 2^{x+1} - 2$ for real numbers $x$.
+\end{probbox}
+\solhdr
+Bring all terms to the left-hand side and group by powers of $2$:
+\[
+  2(2^x - 1)(x^2 - 1) + (2^{x^2} - 2)x = 0 \iff 2^{x+1}(x^2 - 1) + 2^{x^2}x - 2(x^2 + x - 1) = 0.
+\]
+Set $y = x^2 - 1$ and divide by $2$:
+\[
+  2^x y + 2^y x - (x + y) = 0 \iff x(2^y - 1) + y(2^x - 1) = 0.
+\]
+Observe that for every $t \in \mathbb{R}$, $t$ and $2^t - 1$ have the same sign (both positive if $t>0$, both negative if $t<0$, and both zero if $t=0$). Hence $x(2^y - 1)$ and $y(2^x - 1)$ have the same sign whenever both are nonzero, because
+\[
+  \bigl[x(2^y - 1)\bigr] \cdot \bigl[y(2^x - 1)\bigr] = \bigl[x(2^x - 1)\bigr]\bigl[y(2^y - 1)\bigr] \ge 0.
+\]
+Thus their sum can be zero if and only if both terms are zero, i.e., $x = 0$ or $y = 0$. Since $y = x^2 - 1$, this yields $x \in \{-1, 0, 1\}$, and direct substitution confirms all three satisfy the original equation.
+
+\newpage
+
+% ============================================================================
+% DAY 4 SOLUTIONS
+% ============================================================================
+\section{Day 4: Polynomials, Roots, Vieta's Theorem, and Irreducibility}
+
+% Problem 4.1 -> Book Problem 7
+\begin{probbox}{Problem 4.1 \hfill [Introductory Problem 7; AIME 1986]}
+The polynomial $1 - x + x^2 - x^3 + \cdots + x^{16} - x^{17}$ may be written in the form
+$a_0 + a_1 y + a_2 y^2 + \cdots + a_{16}y^{16} + a_{17}y^{17}$,
+where $y = x+1$ and $a_i$s are constants. Find $a_2$.
+\end{probbox}
+\solhdr
+Let $f(x) = 1 - x + x^2 - \cdots - x^{17}$. Multiplying by $1 + x$ collapses the alternating geometric sum:
+\[
+  (1 + x)f(x) = 1 - x^{18}.
+\]
+Substituting $x = y - 1$ (so $1 + x = y$) gives
+\[
+  f(y - 1) = \frac{1 - (y - 1)^{18}}{y}.
+\]
+Therefore $a_2$, the coefficient of $y^2$ in $f(y-1)$, equals the coefficient of $y^3$ in $1 - (y-1)^{18} = 1 - (1-y)^{18}$:
+\[
+  a_2 = -\left(-\binom{18}{3}\right) = \binom{18}{3} = \frac{18 \cdot 17 \cdot 16}{6} = 816.
+\]
+\begin{altbox}
+Directly expand $f(y-1) = \sum_{k=0}^{17} (-1)^k (y-1)^k = \sum_{k=0}^{17} (1-y)^k$. The coefficient of $y^2$ is $\sum_{k=2}^{17} \binom{k}{2} = \binom{18}{3} = 816$ by the Hockey-Stick identity.
+\end{altbox}
+
+\vspace{4pt}
+% Problem 4.2 -> Book Problem 21
+\begin{probbox}{Problem 4.2 \hfill [Introductory Problem 21; AIME 1988]}
+Find all pairs of integers $(a,b)$ such that the polynomial $ax^{17} + bx^{16} + 1$ is divisible by $x^2 - x - 1$.
+\end{probbox}
+\solhdr
+Let $p, q$ be the roots of $x^2 - x - 1 = 0$, so $p + q = 1$ and $pq = -1$. Since $x^2 - x - 1$ divides $ax^{17} + bx^{16} + 1$, both $p$ and $q$ are roots of $ax^{17} + bx^{16} + 1 = 0$:
+\[
+  ap^{17} + bp^{16} = -1 \qquad \text{and} \qquad aq^{17} + bq^{16} = -1.
+\]
+Multiply the first equation by $q^{16}$ and the second by $p^{16}$, noting $(pq)^{16} = (-1)^{16} = 1$:
+\[
+  ap + b = -q^{16} \qquad \text{and} \qquad aq + b = -p^{16}.
+\]
+Subtracting yields
+\[
+  a = \frac{p^{16} - q^{16}}{p - q} = (p^8 + q^8)(p^4 + q^4)(p^2 + q^2)(p + q).
+\]
+Computing recursively via $p^{2m} + q^{2m} = (p^m + q^m)^2 - 2(pq)^m$:
+\[
+  p + q = 1, \quad p^2 + q^2 = 1^2 - 2(-1) = 3, \quad p^4 + q^4 = 3^2 - 2(1) = 7, \quad p^8 + q^8 = 7^2 - 2(1) = 47.
+\]
+Thus $a = 1 \cdot 3 \cdot 7 \cdot 47 = 987$. Eliminating $a$ from $ap+b=-q^{16}$ and $aq+b=-p^{16}$ (multiply by $q$ and $p$ and subtract, using $pq=-1$) gives
+\[
+  -b = \frac{p^{17} - q^{17}}{p - q} = \sum_{j=0}^{16} p^{16-j}q^j = \sum_{m=1}^{8} (pq)^{8-m}(p^{2m}+q^{2m}) + (pq)^8 = \sum_{m=1}^8 (-1)^{8-m}(p^{2m}+q^{2m}) + 1.
+\]
+Using $k_{2m} = p^{2m}+q^{2m}$ with $k_2 = 3, k_4 = 7$ and $k_{2m+4} = (p^2+q^2)k_{2m+2} - p^2q^2 k_{2m} = 3k_{2m+2} - k_{2m}$, we obtain $k_6 = 18$, $k_8 = 47$, $k_{10} = 123$, $k_{12} = 322$, $k_{14} = 843$, $k_{16} = 2207$. Hence
+\[
+  -b = 2207 - 843 + 322 - 123 + 47 - 18 + 7 - 3 + 1 = 1597 \implies b = -1597.
+\]
+Therefore the unique pair is $(a,b) = (987, -1597)$. (Alternatively, writing $(c_{15}x^{15}-c_{14}x^{14}+\cdots+c_1x-c_0)(x^2-x-1) = ax^{17}+bx^{16}+1$ immediately gives $c_k = F_{k+1}$, the Fibonacci numbers, so $a = F_{16} = 987$ and $b = -F_{17} = -1597$.)
+
+\vspace{4pt}
+% Problem 4.3 -> Book Problem 32
+\begin{probbox}{Problem 4.3 \hfill [Introductory Problem 32]}
+What is the coefficient of $x^2$ when $(1+x)(1+2x)(1+4x)\cdots(1+2^n x)$ is expanded?
+\end{probbox}
+\solhdr
+In the product $\prod_{k=0}^n (1 + 2^k x)$, choosing $2^i x$ from one factor and $2^j x$ from another ($0 \le i < j \le n$) contributes $2^i \cdot 2^j x^2$. Thus the coefficient $a_{n,2}$ of $x^2$ equals
+\[
+  a_{n,2} = \sum_{0 \le i < j \le n} 2^i 2^j = \frac{1}{2}\!\left[\left(\sum_{k=0}^n 2^k\right)^2 - \sum_{k=0}^n 2^{2k}\right].
+\]
+Evaluating the two geometric sums:
+\[
+  \sum_{k=0}^n 2^k = 2^{n+1} - 1, \qquad \sum_{k=0}^n 4^k = \frac{4^{n+1} - 1}{3} = \frac{(2^{n+1}-1)(2^{n+1}+1)}{3}.
+\]
+Hence
+\begin{align*}
+  a_{n,2} &= \frac{1}{2}\left[(2^{n+1}-1)^2 - \frac{(2^{n+1}-1)(2^{n+1}+1)}{3}\right] \\
+  &= \frac{(2^{n+1}-1)\bigl(3(2^{n+1}-1)-(2^{n+1}+1)\bigr)}{6} = \frac{(2^{n+1}-1)(2^{n+1}-2)}{3}.
+\end{align*}
+(Notice this also holds for $n=0$, giving $0$, and $n=1$, giving $2$; equivalently $a_{n,2} = \frac{2(2^{n+1}-1)(2^n-1)}{3}$.)
+
+\vspace{4pt}
+% Problem 4.4 -> Book Problem 34
+\begin{probbox}{Problem 4.4 \hfill [Introductory Problem 34]}
+Prove that the polynomial $(x-a_1)(x-a_2)\cdots(x-a_n)-1$, where $a_1, a_2, \dots, a_n$ are distinct integers, cannot be written as the product of two non-constant polynomials with integer coefficients, i.e., it is irreducible.
+\end{probbox}
+\solhdr
+Suppose for contradiction that $f(x) = (x-a_1)(x-a_2)\cdots(x-a_n) - 1 = p(x)q(x)$ for some non-constant polynomials $p(x), q(x) \in \mathbb{Z}[x]$. Then $\deg p < n$ and $\deg q < n$, so $g(x) = p(x) + q(x)$ is a polynomial with integer coefficients of degree strictly less than $n$.
+
+For each $i \in \{1,2,\dots,n\}$, we have $p(a_i)q(a_i) = f(a_i) = -1$. Since $p(a_i), q(a_i) \in \mathbb{Z}$, the only factorizations of $-1$ over $\mathbb{Z}$ are $1 \cdot (-1)$ and $(-1) \cdot 1$, which implies
+\[
+  p(a_i) + q(a_i) = 0 \qquad \text{for all } i = 1, 2, \dots, n.
+\]
+Thus $g(x)$ has at least $n$ distinct roots $a_1, \dots, a_n$ while $\deg g < n$, forcing $g(x) \equiv 0$, i.e., $q(x) = -p(x)$. Consequently $f(x) = -p(x)^2$. However, the leading coefficient of $f(x)$ is $+1$, whereas the leading coefficient of $-p(x)^2$ is $-c^2 < 0$ (where $c \in \mathbb{Z}\setminus\{0\}$ is the leading coefficient of $p$), a contradiction. Therefore $f(x)$ is irreducible over $\mathbb{Z}[x]$. $\square$
+
+\vspace{4pt}
+% Problem 4.5 -> Book Problem 40
+\begin{probbox}{Problem 4.5 \hfill [Introductory Problem 40; USSR 1990]}
+Mr.~Fat is going to pick three non-zero real numbers and Mr.~Taf is going to arrange the three numbers as the coefficients of a quadratic equation $\underline{\hphantom{a}}x^2 + \underline{\hphantom{a}}x + \underline{\hphantom{a}} = 0$. Mr.~Fat wins the game if and only if the resulting equation has two distinct rational solutions. Who has a winning strategy?
+\end{probbox}
+\solhdr
+\textbf{Mr.~Fat has a winning strategy.} Mr.~Fat simply chooses any three distinct nonzero \emph{rational} numbers $a, b, c$ satisfying $a + b + c = 0$ (for example, $1, 2, -3$).
+
+Regardless of how Mr.~Taf orders them as $Ax^2 + Bx + C = 0$ (with $\{A,B,C\} = \{a,b,c\}$), the sum of coefficients is $A + B + C = 0$, so $x = 1$ is automatically a root. By Vieta's formula, the product of the two roots is $C/A$, so the other root is $C/A \in \mathbb{Q}$. Because $a, b, c$ are distinct, $C \neq A$, so $C/A \neq 1$. Thus the quadratic equation always has two distinct rational roots $1$ and $C/A$, guaranteeing Mr.~Fat's victory.
+
+\vspace{4pt}
+% Problem 4.6 -> Book Problem 44
+\begin{probbox}{Problem 4.6 \hfill [Introductory Problem 44; USAMO Proposal, Gerald Heuer]}
+Let $P(x) = a_0 x^n + a_1 x^{n-1} + \cdots + a_n$ be a nonzero polynomial with integer coefficients such that $P(r) = P(s) = 0$ for some integers $r$ and $s$, with $0 < r < s$. Prove that $a_k \le -s$ for some $k$.
+\end{probbox}
+\solhdr
+Factor out $(x-s)$ and any power $x^c$ ($c \ge 0$) dividing $P(x)$:
+\[
+  P(x) = (x - s)x^c Q(x), \qquad Q(x) = b_0 x^m + b_1 x^{m-1} + \cdots + b_m,
+\]
+where $b_0, \dots, b_m \in \mathbb{Z}$ and $b_m \neq 0$. Expanding $P(x)$ gives
+\[
+  P(x) = b_0 x^{m+c+1} + (-sb_0 + b_1)x^{m+c} + \cdots + (-sb_{m-1} + b_m)x^{c+1} + (-sb_m)x^c.
+\]
+In particular, the coefficient of $x^{m+c-k}$ (which equals $a_{k+1}$ in the book's indexing) is $-sb_k + b_{k+1}$ for $0 \le k \le m-1$, and the coefficient of $x^c$ is $-sb_m$.
+
+Because $P(r) = 0$ with $0 < r < s$, we must have $Q(r) = 0$, so $Q$ has a positive real root. We claim that either $b_m > 0$, or there exists an index $k \in \{0, \dots, m-1\}$ such that $b_k > 0 \ge b_{k+1}$. Indeed, if $b_m < 0$ and no such $k$ existed, then $b_{m-1} \le 0$ (since $b_m \le 0$), and working backwards $b_{m-2} \le 0, \dots, b_0 \le 0$, so $Q(r) = \sum_{j=0}^m b_j r^{m-j} \le b_m < 0$, contradicting $Q(r) = 0$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $b_m > 0$, then since $b_m \in \mathbb{Z}$, $b_m \ge 1$, so the coefficient of $x^c$ in $P(x)$ is $-sb_m \le -s$.
+  \item If $b_k > 0 \ge b_{k+1}$ for some $k$, then $b_k \ge 1$ and $b_{k+1} \le 0$, so the coefficient $-sb_k + b_{k+1}$ in $P(x)$ satisfies $-sb_k + b_{k+1} \le -s(1) + 0 = -s$.
+\end{itemize}
+In either case, some coefficient $a_j$ of $P(x)$ satisfies $a_j \le -s$. $\square$
+
+\vspace{4pt}
+% Problem 4.7 -> Book Problem 49
+\begin{probbox}{Problem 4.7 \hfill [Introductory Problem 49]}
+Let $x_1, x_2, \dots, x_{n-1}$ be the zeros different from $1$ of the polynomial $P(x) = x^n - 1$, $n \ge 2$. Prove that
+$\frac{1}{1-x_1} + \frac{1}{1-x_2} + \cdots + \frac{1}{1-x_{n-1}} = \frac{n-1}{2}$.
+\end{probbox}
+\solhdr
+Let $R(x) = \frac{x^n - 1}{x - 1} = x^{n-1} + x^{n-2} + \cdots + x + 1 = \prod_{k=1}^{n-1} (x - x_k)$. Taking the logarithmic derivative (or differentiating $\ln R(x)$ algebraically via product rule) gives
+\[
+  \frac{R'(x)}{R(x)} = \sum_{k=1}^{n-1} \frac{1}{x - x_k}.
+\]
+Evaluating at $x = 1$ (since $R(1) = n \neq 0$ and $R'(1) = (n-1) + (n-2) + \cdots + 1 = \frac{n(n-1)}{2}$):
+\[
+  \sum_{k=1}^{n-1} \frac{1}{1 - x_k} = \frac{R'(1)}{R(1)} = \frac{n(n-1)/2}{n} = \frac{n-1}{2}. \qquad \square
+\]
+\begin{altbox}[Alternative Solution via Shifted Polynomial and Vieta's Theorem]
+Set $a_k = 1 - x_k$ and define $Q(x) = \frac{P(1-x)}{x} = \frac{(1-x)^n - 1}{x} = (-1)^n x^{n-1} + \cdots + \binom{n}{2}x - \binom{n}{1}$. Its roots are precisely $a_1, \dots, a_{n-1}$. By Vieta's formulas,
+\[
+  \sum_{k=1}^{n-1} \frac{1}{a_k} = \frac{\sum_{k=1}^{n-1} \prod_{j\neq k} a_j}{\prod_{k=1}^{n-1} a_k} = -\frac{\text{coeff.\ of } x}{\text{constant term}} = -\frac{\binom{n}{2}}{-\binom{n}{1}} = \frac{n-1}{2}.
+\]
+\end{altbox}
+
+\newpage
+
+% ============================================================================
+% DAY 5 SOLUTIONS
+% ============================================================================
+\section{Day 5: Sequences, Recurrences, and Mathematical Induction}
+
+% Problem 5.1 -> Book Problem 2
+\begin{probbox}{Problem 5.1 \hfill [Introductory Problem 2]}
+Find the general term of the sequence defined by $x_0 = 3$, $x_1 = 4$ and $x_{n+1} = x_{n-1}^2 - n x_n$ for all $n \in \mathbb{N}$.
+\end{probbox}
+\solhdr
+Computing the first few terms: $x_0 = 3$, $x_1 = 4$, $x_2 = 3^2 - 1(4) = 5$, $x_3 = 4^2 - 2(5) = 6$. We prove by two-step mathematical induction that $x_n = n + 3$ for all $n \in \mathbb{N}_0$.
+
+The base cases $n=0$ ($x_0 = 3$) and $n=1$ ($x_1 = 4$) hold. Suppose $k \ge 1$ and $x_{k-1} = (k-1)+3 = k+2$, $x_k = k+3$. Then
+\[
+  x_{k+1} = x_{k-1}^2 - k x_k = (k+2)^2 - k(k+3) = k^2 + 4k + 4 - k^2 - 3k = k + 4 = (k+1) + 3.
+\]
+This completes the induction, so $x_n = n + 3$ for all $n \ge 0$.
+
+\vspace{4pt}
+% Problem 5.2 -> Book Problem 6
+\begin{probbox}{Problem 5.2 \hfill [Introductory Problem 6; St.~Petersburg 1989]}
+Several (at least two) nonzero numbers are written on a board. One may erase any two numbers, say $a$ and $b$, and then write the numbers $a + \frac{b}{2}$ and $b - \frac{a}{2}$ instead. Prove that the set of numbers on the board, after any number of the preceding operations, cannot coincide with the initial set.
+\end{probbox}
+\solhdr
+Let $S$ denote the sum of the squares of all numbers on the board. When two numbers $a$ and $b$ are replaced by $a + \frac{b}{2}$ and $b - \frac{a}{2}$, the contribution to $S$ changes from $a^2 + b^2$ to
+\[
+  \left(a + \frac{b}{2}\right)^2 + \left(b - \frac{a}{2}\right)^2 = a^2 + ab + \frac{b^2}{4} + b^2 - ab + \frac{a^2}{4} = \frac{5}{4}(a^2 + b^2) \ge a^2 + b^2,
+\]
+with equality if and only if $a = b = 0$. Because all numbers initially on the board are nonzero, the very first operation strictly increases $S$. In every subsequent operation, $S$ is nondecreasing (in fact, strictly increasing unless two zeros were erased). Thus after $k \ge 1$ operations, the sum of squares $S_k > S_0$, so the set (or multiset) of numbers can never coincide with the initial set. $\square$
+
+\vspace{4pt}
+% Problem 5.3 -> Book Problem 16
+\begin{probbox}{Problem 5.3 \hfill [Introductory Problem 16; Korean Mathematics Competition 2001]}
+Let $f: \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ be a function such that $f(1,1) = 2$, $f(m+1,n) = f(m,n) + m$ and $f(m,n+1) = f(m,n) - n$ for all $m,n \in \mathbb{N}$. Find all pairs $(p,q)$ such that $f(p,q) = 2001$.
+\end{probbox}
+\solhdr
+Repeatedly applying the two recurrence rules yields
+\begin{align*}
+  f(p,q) &= f(p-1, q) + (p-1) = \cdots = f(1,q) + \sum_{m=1}^{p-1} m = f(1,q) + \frac{p(p-1)}{2} \\
+  &= f(1,1) - \sum_{n=1}^{q-1} n + \frac{p(p-1)}{2} = 2 + \frac{p(p-1)}{2} - \frac{q(q-1)}{2}.
+\end{align*}
+Setting $f(p,q) = 2001$ gives
+\[
+  \frac{p(p-1) - q(q-1)}{2} = 1999 \iff (p - q)(p + q - 1) = 2 \cdot 1999.
+\]
+Note that $1999$ is prime, $p - q$ and $p + q - 1$ have opposite parities (their difference is $2q - 1$, odd), and since $p,q \in \mathbb{N}$, $p + q - 1 > p - q > 0$. Thus the only valid factorizations of $2 \cdot 1999$ are:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $p - q = 1$ and $p + q - 1 = 3998 \implies 2p = 4000 \implies (p, q) = (2000, 1999)$.
+  \item $p - q = 2$ and $p + q - 1 = 1999 \implies 2p = 2002 \implies (p, q) = (1001, 999)$.
+\end{enumerate}
+Hence $(p,q) = (2000, 1999)$ or $(1001, 999)$.
+
+\vspace{4pt}
+% Problem 5.4 -> Book Problem 20
+\begin{probbox}{Problem 5.4 \hfill [Introductory Problem 20]}
+Prove that for $n \ge 6$ the equation $\frac{1}{x_1^2} + \frac{1}{x_2^2} + \cdots + \frac{1}{x_n^2} = 1$ has integer solutions.
+\end{probbox}
+\solhdr
+Observe the splitting identity $\frac{1}{a^2} = \frac{1}{(2a)^2} + \frac{1}{(2a)^2} + \frac{1}{(2a)^2} + \frac{1}{(2a)^2}$. Therefore, if $(a_1, \dots, a_n)$ is an integer solution for $n$ terms, then
+\[
+  (a_1, \dots, a_{n-1}, 2a_n, 2a_n, 2a_n, 2a_n)
+\]
+is an integer solution for $n+3$ terms. By induction modulo $3$, it suffices to exhibit solutions for $n = 6, 7, 8$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $n = 6$: $(2, 2, 2, 3, 3, 6)$, since $\frac{3}{4} + \frac{2}{9} + \frac{1}{36} = \frac{27+8+1}{36} = 1$.
+  \item $n = 7$: $(2, 2, 2, 4, 4, 4, 4)$, since $\frac{3}{4} + \frac{4}{16} = 1$.
+  \item $n = 8$: $(2, 2, 2, 3, 4, 4, 12, 12)$, since $\frac{3}{4} + \frac{1}{9} + \frac{2}{16} + \frac{2}{144} = \frac{54+8+9+1}{72} = 1$.
+\end{itemize}
+By induction, integer solutions exist for all $n \ge 6$. $\square$
+
+\vspace{4pt}
+% Problem 5.5 -> Book Problem 23
+\begin{probbox}{Problem 5.5 \hfill [Introductory Problem 23; Putnam 1979]}
+Let $x_n$ be a sequence of nonzero real numbers such that $x_n = \frac{x_{n-2}x_{n-1}}{2x_{n-2}-x_{n-1}}$ for $n = 3, 4, \dots$. Establish necessary and sufficient conditions on $x_1$ and $x_2$ for $x_n$ to be an integer for infinitely many values of $n$.
+\end{probbox}
+\solhdr
+Taking reciprocals (valid since $x_n \neq 0$ for all $n$):
+\[
+  \frac{1}{x_n} = \frac{2x_{n-2} - x_{n-1}}{x_{n-2}x_{n-1}} = \frac{2}{x_{n-1}} - \frac{1}{x_{n-2}}.
+\]
+Let $y_n = \frac{1}{x_n}$. Then $y_n - y_{n-1} = y_{n-1} - y_{n-2}$, so $\{y_n\}$ is an arithmetic sequence with common difference $d = y_2 - y_1$.
+
+If $x_n$ is a nonzero integer for infinitely many values of $n$, then $|y_n| = 1/|x_n| \le 1$ for infinitely many $n$. Because an arithmetic progression with $d \neq 0$ satisfies $|y_n| \to \infty$ as $n \to \infty$, we must have $d = 0$. Thus $y_1 = y_2 = y_n$ for all $n$, forcing $x_1 = x_2 = m$ for some nonzero integer $m$.
+
+Conversely, if $x_1 = x_2 = m \in \mathbb{Z}\setminus\{0\}$, then $x_n = m$ for all $n \ge 1$, so $x_n$ is an integer for all (hence infinitely many) $n$. Thus the necessary and sufficient condition is $x_1 = x_2 = m$ for some nonzero integer $m$.
+
+\vspace{4pt}
+% Problem 5.6 -> Book Problem 25
+\begin{probbox}{Problem 5.6 \hfill [Introductory Problem 25; AIME 1992]}
+For any sequence of real numbers $A = \{a_1, a_2, a_3, \dots\}$, define $\Delta A$ to be the sequence $\{a_2-a_1, a_3-a_2, a_4-a_3, \dots\}$. Suppose that all of the terms of the sequence $\Delta(\Delta A)$ are $1$, and that $a_{19} = a_{92} = 0$. Find $a_1$.
+\end{probbox}
+\solhdr
+Let $d = a_2 - a_1$ be the first term of $\Delta A$. Because $\Delta(\Delta A) = \{1, 1, 1, \dots\}$, the $k$-th term of $\Delta A$ is $a_{k+1} - a_k = d + (k-1)$. Summing differences from $k=1$ to $n-1$ gives
+\[
+  a_n = a_1 + \sum_{k=1}^{n-1} (d + k - 1) = a_1 + (n-1)d + \frac{(n-1)(n-2)}{2}.
+\]
+This is a quadratic polynomial in $n$ with leading coefficient $\frac{1}{2}$. Because $a_{19} = a_{92} = 0$, $19$ and $92$ are the roots of this quadratic, so
+\[
+  a_n = \frac{1}{2}(n - 19)(n - 92).
+\]
+Setting $n = 1$ gives $a_1 = \frac{1}{2}(1 - 19)(1 - 92) = \frac{1}{2}(-18)(-91) = 9 \cdot 91 = 819$.
+
+\vspace{4pt}
+% Problem 5.7 -> Book Problem 46
+\begin{probbox}{Problem 5.7 \hfill [Introductory Problem 46]}
+The sequence given by $x_0 = a$, $x_1 = b$, and $x_{n+1} = \frac{1}{2}\!\left(x_{n-1} + \frac{1}{x_n}\right)$ is periodic. Prove that $ab = 1$.
+\end{probbox}
+\solhdr
+(Note $x_n \neq 0$ for all $n$ so the recurrence is well-defined.) Multiply both sides by $2x_n$:
+\[
+  2x_n x_{n+1} = x_{n-1}x_n + 1 \implies 2(x_n x_{n+1} - 1) = x_{n-1}x_n - 1.
+\]
+Define $y_n = x_{n-1}x_n - 1$ for $n \in \mathbb{N}$. The relation above becomes $y_{n+1} = \frac{1}{2}y_n$, so $\{y_n\}$ is a geometric sequence with ratio $\frac{1}{2}$: $y_{n+k} = 2^{-k} y_n$. Since $\{x_n\}$ is periodic with some period $T \ge 1$, $\{y_n\}$ is also periodic with period $T$, meaning $y_1 = y_{1+T} = 2^{-T} y_1$. Since $2^{-T} \neq 1$, we must have $y_1 = 0$. Therefore $ab = x_0 x_1 = y_1 + 1 = 1$. $\square$
+
+\newpage
+
+% ============================================================================
+% DAY 6 SOLUTIONS
+% ============================================================================
+\section{Day 6: Classical Inequalities and Algebraic Optimization}
+
+% Problem 6.1 -> Book Problem 5
+\begin{probbox}{Problem 6.1 \hfill [Introductory Problem 5]}
+Prove that $\frac{(a-b)^2}{8a} \le \frac{a+b}{2} - \sqrt{ab} \le \frac{(a-b)^2}{8b}$ for all $a \ge b > 0$.
+\end{probbox}
+\solhdr
+Since $a \ge b > 0$, we have $\frac{a+b}{2} - \sqrt{ab} = \frac{(\sqrt{a}-\sqrt{b})^2}{2}$. Moreover, because $0 < \sqrt{b} \le \sqrt{a}$,
+\[
+  2\sqrt{b} \le \sqrt{a} + \sqrt{b} \le 2\sqrt{a} \implies \frac{\sqrt{a}+\sqrt{b}}{2\sqrt{a}} \le 1 \le \frac{\sqrt{a}+\sqrt{b}}{2\sqrt{b}}.
+\]
+Squaring all three parts (all positive) and multiplying by $\frac{(\sqrt{a}-\sqrt{b})^2}{2} \ge 0$ gives
+\[
+  \frac{(\sqrt{a}+\sqrt{b})^2(\sqrt{a}-\sqrt{b})^2}{8a} \le \frac{(\sqrt{a}-\sqrt{b})^2}{2} \le \frac{(\sqrt{a}+\sqrt{b})^2(\sqrt{a}-\sqrt{b})^2}{8b},
+\]
+which simplifies via $(\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b}) = a - b$ to
+\[
+  \frac{(a-b)^2}{8a} \le \frac{a+b}{2} - \sqrt{ab} \le \frac{(a-b)^2}{8b}. \qquad \square
+\]
+\begin{altbox}
+Notice $\frac{a+b}{2} - \sqrt{ab} = \frac{\left(\frac{a+b}{2}\right)^2 - ab}{\frac{a+b}{2}+\sqrt{ab}} = \frac{(a-b)^2}{2(a+b+2\sqrt{ab})}$. Because $a \ge \sqrt{ab} \ge b$, we immediately have $4b \le a + b + 2\sqrt{ab} \le 4a$, and taking reciprocals yields the desired double inequality.
+\end{altbox}
+
+\vspace{4pt}
+% Problem 6.2 -> Book Problem 11
+\begin{probbox}{Problem 6.2 \hfill [Introductory Problem 11; Romania 1990]}
+Find the least positive integer $m$ such that $\binom{2n}{n}^{\frac{1}{n}} < m$ for all positive integers $n$.
+\end{probbox}
+\solhdr
+For every $n \ge 1$, $\binom{2n}{n}$ is one term in the binomial expansion of $(1+1)^{2n} = 4^n$, and since $2n \ge 2$, there are other positive terms (such as $\binom{2n}{0} = 1$), so
+\[
+  \binom{2n}{n} < \sum_{k=0}^{2n} \binom{2n}{k} = (1+1)^{2n} = 4^n \implies \binom{2n}{n}^{1/n} < 4.
+\]
+Hence $m = 4$ works. To see that no smaller integer works, test $n = 5$:
+\[
+  \binom{10}{5} = \frac{10\cdot 9\cdot 8\cdot 7\cdot 6}{120} = 252 > 243 = 3^5 \implies \binom{10}{5}^{1/5} > 3.
+\]
+Thus $m > 3$, so the least such positive integer is $m = 4$.
+
+\vspace{4pt}
+% Problem 6.3 -> Book Problem 27
+\begin{probbox}{Problem 6.3 \hfill [Introductory Problem 27; China 1992]}
+Prove that $16 < \sum_{k=1}^{80} \frac{1}{\sqrt{k}} < 17$.
+\end{probbox}
+\solhdr
+For every integer $k \ge 1$,
+\[
+  2\bigl(\sqrt{k+1} - \sqrt{k}\bigr) = \frac{2}{\sqrt{k+1} + \sqrt{k}} < \frac{2}{\sqrt{k} + \sqrt{k}} = \frac{1}{\sqrt{k}}.
+\]
+Summing from $k = 1$ to $80$ yields the lower bound via telescoping:
+\[
+  \sum_{k=1}^{80} \frac{1}{\sqrt{k}} > 2\sum_{k=1}^{80} \bigl(\sqrt{k+1}-\sqrt{k}\bigr) = 2\bigl(\sqrt{81} - 1\bigr) = 2(9 - 1) = 16.
+\]
+For $k \ge 2$, similarly
+\[
+  \frac{1}{\sqrt{k}} = \frac{2}{\sqrt{k} + \sqrt{k}} < \frac{2}{\sqrt{k} + \sqrt{k-1}} = 2\bigl(\sqrt{k} - \sqrt{k-1}\bigr).
+\]
+Keeping $k=1$ separate and summing $k = 2, \dots, 80$ gives
+\[
+  \sum_{k=1}^{80} \frac{1}{\sqrt{k}} < 1 + 2\sum_{k=2}^{80}\bigl(\sqrt{k}-\sqrt{k-1}\bigr) = 1 + 2\bigl(\sqrt{80} - 1\bigr) = 2\sqrt{80} - 1 < 2(9) - 1 = 17. \qquad \square
+\]
+
+\vspace{4pt}
+% Problem 6.4 -> Book Problem 33
+\begin{probbox}{Problem 6.4 \hfill [Introductory Problem 33]}
+Let $m$ and $n$ be distinct positive integers. Find the maximum value of $|x^m - x^n|$, where $x$ is a real number in the interval $(0,1)$.
+\end{probbox}
+\solhdr
+By symmetry between $m$ and $n$, assume $m > n \ge 1$. For $x \in (0,1)$, $x^m < x^n$, so $|x^m - x^n| = x^n - x^m = x^n(1 - x^{m-n})$. Setting $y = x^{m-n} \in (0,1)$, we write
+\[
+  \bigl(x^n(1 - x^{m-n})\bigr)^{m-n} = y^n (1 - y)^{m-n} = \left(\frac{n}{m-n}\right)^n \left(\frac{(m-n)y}{n}\right)^n (1 - y)^{m-n}.
+\]
+Applying AM--GM to the $m$ positive numbers consisting of $n$ copies of $\frac{(m-n)y}{n}$ and $m-n$ copies of $1 - y$:
+\[
+  \left(\frac{(m-n)y}{n}\right)^n (1-y)^{m-n} \le \left(\frac{n \cdot \frac{(m-n)y}{n} + (m-n)(1-y)}{m}\right)^m = \left(\frac{m-n}{m}\right)^m.
+\]
+Hence
+\[
+  y^n(1-y)^{m-n} \le \frac{n^n(m-n)^{m-n}}{m^m} \implies |x^m - x^n| \le (m-n)\left(\frac{n^n}{m^m}\right)^{\frac{1}{m-n}}.
+\]
+Equality holds when $\frac{(m-n)y}{n} = 1 - y \iff y = \frac{n}{m}$, i.e., $x = \left(\frac{n}{m}\right)^{\frac{1}{m-n}} \in (0,1)$. Without assuming $m > n$, the maximum value is $|m-n|\cdot\left(\frac{\min(m,n)^{\min(m,n)}}{\max(m,n)^{\max(m,n)}}\right)^{\frac{1}{|m-n|}}$ (or simply $(m-n)(n^n/m^m)^{1/(m-n)}$ for $m>n$).
+
+\vspace{4pt}
+% Problem 6.5 -> Book Problem 35
+\begin{probbox}{Problem 6.5 \hfill [Introductory Problem 35]}
+Find all ordered pairs of real numbers $(x,y)$ for which
+$(1+x)(1+x^2)(1+x^4) = 1+y^7$ and $(1+y)(1+y^2)(1+y^4) = 1+x^7$.
+\end{probbox}
+\solhdr
+Notice that $(1+t)(1+t^2)(1+t^4) = 1 + t + t^2 + \cdots + t^7$. Analyze by cases:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item $xy = 0$: If $x = 0$, the first equation gives $1 = 1 + y^7 \implies y = 0$ (and similarly $y=0 \implies x=0$). So $(0,0)$ is a solution.
+  \item $xy < 0$: By symmetry, assume $x > 0 > y$. Then $(1+x)(1+x^2)(1+x^4) > 1 > 1 + y^7$, impossible.
+  \item $x, y > 0$ and $x \neq y$: By symmetry, assume $x > y > 0$. Then $(1+x)(1+x^2)(1+x^4) = 1 + x + \cdots + x^7 > 1 + x^7 > 1 + y^7$, impossible.
+  \item $x, y < 0$ and $x \neq y$: By symmetry, assume $x < y < 0$. Multiplying the first equation by $1 - x > 1$ and the second by $1 - y > 1$ gives
+  \[
+    1 - x^8 = (1+y^7)(1-x) = 1 - x + y^7 - xy^7, \qquad 1 - y^8 = (1+x^7)(1-y) = 1 - y + x^7 - x^7y.
+  \]
+  Subtracting the first from the second yields
+  \[
+    x^8 - y^8 = (x - y) + (x^7 - y^7) - xy(x^6 - y^6).
+  \]
+  Since $x < y < 0$, we have $|x| > |y| > 0$, so $x^8 - y^8 > 0$ and $x^6 - y^6 > 0$, while $x - y < 0$, $x^7 - y^7 < 0$, and $-xy < 0$. Thus the left-hand side is strictly positive while the right-hand side is strictly negative, impossible.
+  \item $x = y$: Substituting $y = x$ into $1 - x^8 = 1 - x + y^7 - xy^7$ gives $1 - x^8 = 1 - x + x^7 - x^8 \iff x^7 - x = 0 \iff x(x^6 - 1) = 0$, so $x \in \{0, 1, -1\}$. Checking $(1,1)$ in the original equation gives $2\cdot 2\cdot 2 = 8 \neq 2$, so $(1,1)$ is extraneous (introduced by multiplying by $1-x=0$). Checking $(-1,-1)$ gives $0\cdot 2\cdot 2 = 0 = 1+(-1)^7$, valid.
+\end{enumerate}
+Thus the only real solutions are $(0,0)$ and $(-1,-1)$.
+
+\vspace{4pt}
+% Problem 6.6 -> Book Problem 41
+\begin{probbox}{Problem 6.6 \hfill [Introductory Problem 41; USAMO 1978]}
+Given that the real numbers $a,b,c,d$, and $e$ satisfy simultaneously the relations $a+b+c+d+e=8$ and $a^2+b^2+c^2+d^2+e^2=16$, determine the maximum and the minimum value of $a$.
+\end{probbox}
+\solhdr
+Isolate $a$ and apply the RMS--AM (or Cauchy--Schwarz) inequality to $b, c, d, e$:
+\[
+  16 - a^2 = b^2 + c^2 + d^2 + e^2 \ge \frac{(b+c+d+e)^2}{4} = \frac{(8-a)^2}{4}.
+\]
+Multiplying by $4$ gives
+\[
+  64 - 4a^2 \ge 64 - 16a + a^2 \implies 5a^2 - 16a \le 0 \implies a(5a - 16) \le 0,
+\]
+so $0 \le a \le \frac{16}{5}$. Equality holds on the lower bound $a = 0$ when $b = c = d = e = \frac{8-0}{4} = 2$ (check: $0+2+2+2+2=8$, $0+4+4+4+4=16$), and on the upper bound $a = \frac{16}{5}$ when $b = c = d = e = \frac{8 - 16/5}{4} = \frac{6}{5}$ (check: $\frac{16}{5} + 4\cdot\frac{6}{5} = 8$, $\frac{256}{25} + 4\cdot\frac{36}{25} = \frac{400}{25} = 16$). Thus $\min a = 0$ and $\max a = \frac{16}{5}$.
+
+\vspace{4pt}
+% Problem 6.7 -> Book Problem 43
+\begin{probbox}{Problem 6.7 \hfill [Introductory Problem 43]}
+Prove that $\frac{1}{2}\cdot\frac{3}{4}\cdots\frac{2n-1}{2n} < \frac{1}{\sqrt{3n}}$ for all positive integers $n$.
+\end{probbox}
+\solhdr
+We prove the stronger inequality
+\[
+  \frac{1}{2}\cdot\frac{3}{4}\cdots\frac{2n-1}{2n} \le \frac{1}{\sqrt{3n+1}}
+\]
+(in fact strictly less for $n \ge 2$, and equal for $n=1$: $\frac{1}{2} = \frac{1}{\sqrt{4}}$) by induction on $n \ge 1$.
+
+For $n = 1$, $\frac{1}{2} = \frac{1}{\sqrt{3(1)+1}} < \frac{1}{\sqrt{3}}$, true. Suppose the stronger inequality holds for $n = k \ge 1$:
+\[
+  \frac{1}{2}\cdot\frac{3}{4}\cdots\frac{2k-1}{2k} \le \frac{1}{\sqrt{3k+1}}.
+\]
+Multiplying both sides by $\frac{2k+1}{2k+2}$, it suffices to prove that
+\[
+  \frac{1}{\sqrt{3k+1}}\cdot\frac{2k+1}{2k+2} < \frac{1}{\sqrt{3k+4}}.
+\]
+Squaring both sides (all quantities positive) and rearranging, this is equivalent to
+\[
+  (2k+1)^2 (3k+4) < (2k+2)^2 (3k+1) \iff (4k^2+4k+1)(3k+4) < (4k^2+8k+4)(3k+1).
+\]
+Expanding both sides:
+\[
+  12k^3 + 28k^2 + 19k + 4 < 12k^3 + 28k^2 + 20k + 4 \iff 0 < k,
+\]
+which holds for all $k \ge 1$. Hence by induction $\prod_{j=1}^n \frac{2j-1}{2j} \le \frac{1}{\sqrt{3n+1}} < \frac{1}{\sqrt{3n}}$ for all $n \ge 1$. $\square$
+
+\newpage
+
+% ============================================================================
+% DAY 7 SOLUTIONS
+% ============================================================================
+\section{Day 7: Telescoping Sums, Binomial Identities, and Diophantine Equations}
+
+% Problem 7.1 -> Book Problem 3
+\begin{probbox}{Problem 7.1 \hfill [Introductory Problem 3; AHSME 1999]}
+Let $x_1, x_2, \dots, x_n$ be a sequence of integers such that (i) $-1 \le x_i \le 2$, for $i=1,2,\dots,n$; (ii) $x_1+x_2+\cdots+x_n=19$; (iii) $x_1^2+x_2^2+\cdots+x_n^2=99$. Determine the minimum and maximum possible values of $x_1^3+x_2^3+\cdots+x_n^3$.
+\end{probbox}
+\solhdr
+Each integer $x_i$ lies in $\{-1, 0, 1, 2\}$. Let $a, b$, and $c$ be the counts of $-1$'s, $1$'s, and $2$'s in the sequence, respectively (zeros contribute nothing to any power sum). Then $a, b, c \in \mathbb{N}_0$ satisfy
+\[
+  -a + b + 2c = 19 \qquad \text{and} \qquad a + b + 4c = 99.
+\]
+Adding the two equations gives $2b + 6c = 118 \implies b = 59 - 3c$, and subtracting gives $2a + 2c = 80 \implies a = 40 - c$. Since $a,b,c \ge 0$, we need $0 \le c \le \lfloor 59/3 \rfloor = 19$.
+
+Now express the sum of cubes in terms of $c$:
+\[
+  x_1^3 + \cdots + x_n^3 = -a + b + 8c = -(40 - c) + (59 - 3c) + 8c = 19 + 6c.
+\]
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Minimum occurs at $c = 0$ ($a = 40, b = 59$), giving $19$.
+  \item Maximum occurs at $c = 19$ ($a = 21, b = 2$), giving $19 + 6(19) = 133$.
+\end{itemize}
+Thus the minimum and maximum possible values are $19$ and $133$, respectively.
+
+\vspace{4pt}
+% Problem 7.2 -> Book Problem 12
+\begin{probbox}{Problem 7.2 \hfill [Introductory Problem 12]}
+Let $a,b,c,d$, and $e$ be positive integers such that $abcde = a+b+c+d+e$. Find the maximum possible value of $\max\{a,b,c,d,e\}$.
+\end{probbox}
+\solhdr
+Without loss of generality, order the positive integers so that $1 \le a \le b \le c \le d \le e$; we seek the maximum value of $e$. Since $a,b,c,d \ge 1$,
+\[
+  e < a + b + c + d + e \le 5e \implies e < abcde \le 5e \implies 1 < abcd \le 5.
+\]
+Hence $(a,b,c,d)$ can only be $(1,1,1,2)$, $(1,1,1,3)$, $(1,1,1,4)$, $(1,1,2,2)$, or $(1,1,1,5)$. Testing the resulting linear equations $abcd \cdot e = a+b+c+d+e$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $(1,1,1,2) \implies 2e = 5 + e \implies e = 5$ (valid: $1\cdot 1\cdot 1\cdot 2\cdot 5 = 10 = 1+1+1+2+5$).
+  \item $(1,1,1,3) \implies 3e = 6 + e \implies e = 3$.
+  \item $(1,1,1,4) \implies 4e = 7 + e \implies 3e = 7$ (no integer).
+  \item $(1,1,2,2) \implies 4e = 6 + e \implies e = 2$.
+  \item $(1,1,1,5) \implies 5e = 8 + e \implies e = 2 < 5$ (violates ordering).
+\end{itemize}
+Thus the maximum possible value of $\max\{a,b,c,d,e\}$ is $5$.
+
+\vspace{4pt}
+% Problem 7.3 -> Book Problem 13
+\begin{probbox}{Problem 7.3 \hfill [Introductory Problem 13]}
+Evaluate $\frac{3}{1!+2!+3!} + \frac{4}{2!+3!+4!} + \cdots + \frac{2001}{1999!+2000!+2001!}$.
+\end{probbox}
+\solhdr
+Rewrite the general $k$-th term ($k = 1, 2, \dots, 1999$):
+\begin{align*}
+  \frac{k+2}{k! + (k+1)! + (k+2)!}
+  &= \frac{k+2}{k!\bigl[1 + (k+1) + (k+1)(k+2)\bigr]} \\
+  &= \frac{k+2}{k!\bigl[(k+2) + (k+1)(k+2)\bigr]} \\
+  &= \frac{k+2}{k!(k+2)^2} = \frac{1}{k!(k+2)} = \frac{k+1}{(k+2)!} = \frac{(k+2)-1}{(k+2)!} = \frac{1}{(k+1)!} - \frac{1}{(k+2)!}.
+\end{align*}
+Summing from $k = 1$ to $1999$ telescopes cleanly:
+\[
+  \sum_{k=1}^{1999} \left(\frac{1}{(k+1)!} - \frac{1}{(k+2)!}\right) = \frac{1}{2!} - \frac{1}{2001!} = \frac{1}{2} - \frac{1}{2001!}.
+\]
+
+\vspace{4pt}
+% Problem 7.4 -> Book Problem 18
+\begin{probbox}{Problem 7.4 \hfill [Introductory Problem 18]}
+Find all pairs of integers $(x,y)$ such that $x^3+y^3=(x+y)^2$.
+\end{probbox}
+\solhdr
+Factor $x^3 + y^3 = (x+y)(x^2 - xy + y^2)$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item If $x + y = 0$, both sides equal $0$, so all pairs $(n, -n)$ for $n \in \mathbb{Z}$ are solutions.
+  \item If $x + y \neq 0$, divide both sides by $x+y$ to get $x^2 - xy + y^2 = x + y$, or as a quadratic in $x$:
+  \[
+    x^2 - (y+1)x + (y^2 - y) = 0.
+  \]
+  For $x$ to be real, the discriminant must be nonnegative:
+  \[
+    \Delta = (y+1)^2 - 4(y^2 - y) = -3y^2 + 6y + 1 \ge 0 \implies \frac{3 - 2\sqrt{3}}{3} \le y \le \frac{3 + 2\sqrt{3}}{3}.
+  \]
+  Since $3 < 2\sqrt{3} < 4$, we have $-1 < \frac{3-2\sqrt{3}}{3} < 0$ and $2 < \frac{3+2\sqrt{3}}{3} < 3$, so the only integer candidates are $y \in \{0, 1, 2\}$:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $y = 0$: $x^2 - x = 0 \implies x = 1$ (since $x+y \neq 0$), giving $(1,0)$.
+    \item $y = 1$: $x^2 - 2x = 0 \implies x \in \{0, 2\}$, giving $(0,1)$ and $(2,1)$.
+    \item $y = 2$: $x^2 - 3x + 2 = 0 \implies x \in \{1, 2\}$, giving $(1,2)$ and $(2,2)$.
+  \end{itemize}
+\end{itemize}
+All integer solutions are $(1,0), (0,1), (1,2), (2,1), (2,2)$, and $(n,-n)$ for all $n \in \mathbb{Z}$.
+
+\vspace{4pt}
+% Problem 7.5 -> Book Problem 22
+\begin{probbox}{Problem 7.5 \hfill [Introductory Problem 22; AIME 1994]}
+Given a positive integer $n$, let $p(n)$ be the product of the non-zero digits of $n$. (If $n$ has only one digit, then $p(n)$ is equal to that digit.) Let $S = p(1) + p(2) + \cdots + p(999)$. What is the largest prime factor of $S$?
+\end{probbox}
+\solhdr
+Pad every integer $n \in \{0, 1, \dots, 999\}$ with leading zeros to form a three-digit string $d_1 d_2 d_3 \in \{0,\dots,9\}^3$. Defining a modified digit weight $w(0) = 1$ and $w(d) = d$ for $1 \le d \le 9$, we see that $p(n) = w(d_1)w(d_2)w(d_3)$ for every $1 \le n \le 999$ (ignoring a $0$ digit in a product is identical to multiplying by $1$, and leading zeros also contribute a factor of $1$). For $n = 000$, $w(0)^3 = 1$, which must be subtracted. Therefore
+\[
+  S = \sum_{d_1=0}^9 \sum_{d_2=0}^9 \sum_{d_3=0}^9 w(d_1)w(d_2)w(d_3) - 1 = (1 + 1 + 2 + \cdots + 9)^3 - 1 = 46^3 - 1.
+\]
+Factoring $46^3 - 1$ gives
+\[
+  S = (46 - 1)(46^2 + 46 + 1) = 45 \cdot (2116 + 46 + 1) = 45 \cdot 2163 = (3^2 \cdot 5) \cdot (3 \cdot 7 \cdot 103) = 3^3 \cdot 5 \cdot 7 \cdot 103.
+\]
+Since $103$ is prime, the largest prime factor of $S$ is $103$.
+
+\vspace{4pt}
+% Problem 7.6 -> Book Problem 30
+\begin{probbox}{Problem 7.6 \hfill [Introductory Problem 30]}
+Evaluate $\sum_{k=0}^{n} \frac{1}{(n-k)!(n+k)!}$.
+\end{probbox}
+\solhdr
+Multiply and divide by $(2n)!$ to recognize binomial coefficients:
+\[
+  S_n = \frac{1}{(2n)!} \sum_{k=0}^{n} \frac{(2n)!}{(n-k)!(n+k)!} = \frac{1}{(2n)!} \sum_{k=0}^{n} \binom{2n}{n-k}.
+\]
+Setting $j = n - k$, the sum runs over $j = 0, 1, \dots, n$, and by symmetry $\binom{2n}{j} = \binom{2n}{2n-j}$:
+\[
+  2\sum_{j=0}^{n} \binom{2n}{j} = \sum_{j=0}^{n} \binom{2n}{j} + \sum_{j=n}^{2n} \binom{2n}{j} = \sum_{j=0}^{2n} \binom{2n}{j} + \binom{2n}{n} = 2^{2n} + \binom{2n}{n}.
+\]
+Therefore
+\[
+  S_n = \frac{1}{2(2n)!}\left[2^{2n} + \frac{(2n)!}{(n!)^2}\right] = \frac{2^{2n-1}}{(2n)!} + \frac{1}{2(n!)^2}.
+\]
+
+\vspace{4pt}
+% Problem 7.7 -> Book Problem 37
+\begin{probbox}{Problem 7.7 \hfill [Introductory Problem 37]}
+Let $a$ be an irrational number and let $n$ be an integer greater than $1$. Prove that
+$\left(a + \sqrt{a^2-1}\right)^{\frac{1}{n}} + \left(a - \sqrt{a^2-1}\right)^{\frac{1}{n}}$
+is an irrational number.
+\end{probbox}
+\solhdr
+Let $b = \bigl(a + \sqrt{a^2 - 1}\bigr)^{1/n}$. Since $\bigl(a + \sqrt{a^2-1}\bigr)\bigl(a - \sqrt{a^2-1}\bigr) = a^2 - (a^2 - 1) = 1$, taking compatible $n$-th roots gives $\bigl(a - \sqrt{a^2-1}\bigr)^{1/n} = \frac{1}{b}$, so the given number is $N = b + \frac{1}{b}$.
+
+Suppose for contradiction that $N \in \mathbb{Q}$. Define $S_m = b^m + \frac{1}{b^m}$ for $m \in \mathbb{N}_0$. Observe that $S_0 = 2 \in \mathbb{Q}$, $S_1 = N \in \mathbb{Q}$, and for every $m \ge 1$,
+\[
+  \left(b + \frac{1}{b}\right)\left(b^m + \frac{1}{b^m}\right) = \left(b^{m+1} + \frac{1}{b^{m+1}}\right) + \left(b^{m-1} + \frac{1}{b^{m-1}}\right),
+\]
+so $S_{m+1} = N \cdot S_m - S_{m-1}$. By induction on $m$, $S_m \in \mathbb{Q}$ for every $m \in \mathbb{N}$. In particular, at $m = n$,
+\[
+  S_n = b^n + \frac{1}{b^n} = \bigl(a + \sqrt{a^2 - 1}\bigr) + \bigl(a - \sqrt{a^2 - 1}\bigr) = 2a \in \mathbb{Q},
+\]
+which implies $a \in \mathbb{Q}$, contradicting the hypothesis that $a$ is irrational. Therefore $N$ is irrational. $\square$
+
+\end{document}

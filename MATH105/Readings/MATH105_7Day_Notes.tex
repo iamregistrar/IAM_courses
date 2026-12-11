@@ -1,0 +1,854 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in, top=0.85in, bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% Minimal Palette
+\definecolor{iamnavy}{RGB}{22,48,84}
+\definecolor{iamteal}{RGB}{28,104,116}
+\definecolor{iamcrimson}{RGB}{138,38,53}
+\definecolor{iamtint}{RGB}{244,247,251}
+\definecolor{iamwarm}{RGB}{252,248,243}
+\definecolor{iamgray}{RGB}{90,96,105}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iamnavy,
+    urlcolor=iamteal,
+    pdftitle={MATH 105: Fundamental Combinatorics -- 7-Day Academic Notes},
+    pdfauthor={Institute of Analytical Machines}
+}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{iamgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{iamgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Section styling
+\titleformat{\section}{\Large\bfseries\color{iamnavy}}{\thesection}{0.75em}{}[\vspace{2pt}{\color{iamnavy!30}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{iamteal}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{iamnavy!85}}{\thesubsubsection}{0.5em}{}
+
+% Theorem & Box Environments
+\newtheoremstyle{iamthm}{6pt}{6pt}{\itshape}{}{\bfseries\color{iamnavy}}{.}{0.5em}{}
+\newtheoremstyle{iamdef}{6pt}{6pt}{\normalfont}{}{\bfseries\color{iamteal}}{.}{0.5em}{}
+
+\theoremstyle{iamthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{iamdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{formulabox}[1][Formula \& Strategy Reference]{
+    enhanced, breakable,
+    colback=iamtint,
+    colframe=iamnavy,
+    coltitle=white,
+    fonttitle=\bfseries\small,
+    title={#1},
+    boxrule=0.8pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+
+\newtcolorbox{examplebox}[1]{
+    enhanced, breakable,
+    colback=iamwarm,
+    colframe=iamcrimson!70!black,
+    coltitle=white,
+    fonttitle=\bfseries\small,
+    title={#1},
+    boxrule=0.7pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt
+}
+
+\newtcolorbox{keyidea}[1][Key Insight]{
+    enhanced, breakable,
+    colback=white,
+    colframe=iamteal,
+    borderline west={3pt}{0pt}{iamteal},
+    boxrule=0.4pt,
+    arc=2pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    fonttitle=\bfseries\small\color{iamteal},
+    title={#1}
+}
+
+\setlist[itemize]{itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{itemsep=3pt, topsep=4pt}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{\color{iamgray}Institute of Analytical Machines}}\\[4pt]
+    {\LARGE\bfseries\color{iamnavy} MATH 105: Fundamental Combinatorics}\\[6pt]
+    {\large\color{iamteal} 7-Day Comprehensive Academic Notes}\\[4pt]
+    {\small\color{iamgray} Introductory Combinatorics Curriculum (Source: Andreescu \& Feng, \textit{102 Combinatorial Problems}, Chapter 1)}
+\end{center}
+\vspace{4pt}
+{\color{iamnavy!40}\hrule height 1pt}
+\vspace{8pt}
+
+\noindent These notes develop the foundational theory, core identities, and proof strategies required for all 51 Introductory Problems (Problems 1--51) of Titu Andreescu and Zuming Feng's \textit{102 Combinatorial Problems}. Each day pairs theoretical exposition and a dedicated formula reference with completely worked examples, followed by the exact cross-reference to that day's assignment problems.
+
+\tableofcontents
+\vspace{8pt}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllc@{}}
+\toprule
+\textbf{Day} & \textbf{Core Topic} & \textbf{Book Problems} & \textbf{Count} \\
+\midrule
+1 & Counting Principles, Permutations \& Place-Value Enumeration & 1, 2, 5, 7, 8, 15, 18 & 7 \\
+2 & Combinations, Stars \& Bars, Inclusion--Exclusion \& Parity & 3, 4, 10, 11, 13, 16, 19 & 7 \\
+3 & Bijections, Double Counting, Symmetry \& Expectation & 20, 22, 25, 26, 28, 30, 45, 49 & 8 \\
+4 & Recurrences, Generating Polynomials \& Grid Combinatorics & 21, 29, 33, 37, 39, 40, 46 & 7 \\
+5 & Pigeonhole Principle \& Extremal Combinatorics & 6, 9, 17, 23, 24, 31, 34, 48 & 8 \\
+6 & Induction, Constructive Algorithms \& Combinatorial Graphs & 12, 14, 27, 35, 36, 41, 44 & 7 \\
+7 & Parity Arguments, Invariants \& Monovariants & 32, 38, 42, 43, 47, 50, 51 & 7 \\
+\midrule
+\multicolumn{3}{r}{\textbf{Total Introductory Problems Covered:}} & \textbf{51} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================================================================
+\section{Day 1: Fundamental Counting Principles, Permutations \& Place-Value Enumeration}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Apply the Addition (Sum) and Multiplication (Product) Rules cleanly without double-counting or omitting cases.
+    \item Count linear arrangements with repetition, without repetition, and under relative-order (precedence) constraints.
+    \item Analyze positional base-10 representations, digit-length blocks, and carry-free arithmetic conditions.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{definition}[Fundamental Counting Principles]
+Let $A$ and $B$ be finite sets.
+\begin{enumerate}
+    \item \textbf{Addition Principle (Rule of Sum):} If a task can be partitioned into $k$ mutually exclusive cases $C_1, C_2, \dots, C_k$ with $|C_i| = n_i$ outcomes, the total number of outcomes is $n_1 + n_2 + \cdots + n_k$.
+    \item \textbf{Multiplication Principle (Rule of Product):} If a procedure decomposes into $k$ sequential stages where stage $i$ has $n_i$ choices \emph{regardless} of the choices made in stages $1,\dots,i-1$, then there are $n_1 n_2 \cdots n_k$ total outcomes.
+\end{enumerate}
+\end{definition}
+
+When the number of choices at a later stage depends on an earlier choice, the naive Product Rule fails. Two standard remedies are \textbf{reordering the stages} (making the most constrained choices first) or \textbf{casework partitioning}.
+
+\begin{theorem}[Permutations and Symmetry Reduction]
+The number of $k$-permutations of $n$ distinct objects is $P(n,k) = \frac{n!}{(n-k)!}$, and the number of full permutations of $n$ objects is $n!$. If a collection of $n$ objects consists of $k$ types with multiplicities $m_1, \dots, m_k$ ($\sum m_i = n$), the number of distinct linear orderings is the multinomial coefficient
+\[
+    \binom{n}{m_1, m_2, \dots, m_k} = \frac{n!}{m_1! m_2! \cdots m_k!}.
+\]
+More generally, if $n$ distinct objects are arranged in a line and we impose $r$ \emph{disjoint} relative-order conditions on subsets of sizes $s_1, s_2, \dots, s_r$ (requiring the elements of subset $j$ to appear in one prescribed internal order), then exactly $\frac{1}{s_1! s_2! \cdots s_r!}$ of all $n!$ permutations satisfy the constraints, yielding $\frac{n!}{s_1! s_2! \cdots s_r!}$.
+\end{theorem}
+\begin{proof}
+Partition the $n!$ permutations into equivalence classes by forgetting the internal order within each of the $r$ disjoint subsets while fixing the set of positions each subset occupies. Each equivalence class has size $s_1! s_2! \cdots s_r!$, and within each class exactly one permutation realizes the prescribed internal orderings.
+\end{proof}
+
+\begin{proposition}[Place-Value Digit Blocks]
+In base $b \ge 2$, the $d$-digit positive integers occupy the interval $[b^{d-1}, b^d - 1]$, which contains $(b-1)b^{d-1}$ integers and contributes $d(b-1)b^{d-1}$ digits when concatenated. In base $10$:
+\begin{itemize}
+    \item $1$-digit integers ($1$--$9$): $9$ numbers, $9$ digits.
+    \item $2$-digit integers ($10$--$99$): $90$ numbers, $180$ digits (cumulative: $189$ digits).
+    \item $3$-digit integers ($100$--$999$): $900$ numbers, $2700$ digits (cumulative: $2889$ digits).
+    \item $4$-digit integers ($1000$--$9999$): $9000$ numbers, $36000$ digits.
+\end{itemize}
+\end{proposition}
+
+\begin{keyidea}[Addition Without Carrying]
+Two nonnegative integers $m$ and $n$ written in base $10$ add without carrying if and only if $d_i(m) + d_i(n) \le 9$ at every digit position $i$. For consecutive integers $m$ and $m+1$, carrying occurs in adding $1$ to $m$ except when the trailing digits of $m$ are $9$s that turn into $0$s; wait: adding $m + (m+1)$ carries at position $i$ when $d_i(m) + d_i(m+1) \ge 10$ (plus any incoming carry)! Thus, when adding $m$ and $m+1$:
+\begin{itemize}
+    \item Every non-trailing-$9$ digit $d \in \{5,6,7,8\}$ doubles to $2d \ge 10$, forcing a carry.
+    \item A block of $k \ge 0$ trailing $9$s in $m$ turns into $0$s in $m+1$ (contributing $9+0=9$ without carrying), while the digit immediately preceding the trailing $9$s increases by $1$ in $m+1$ and thus must satisfy $d + (d+1) \le 9$, i.e., $d \in \{0,1,2,3,4\}$.
+\end{itemize}
+\end{keyidea}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 1 Formula Reference]
+\begin{itemize}
+    \item \textbf{Product \& Sum:} $|A \times B| = |A|\cdot |B|$; \quad $|A \sqcup B| = |A| + |B|$.
+    \item \textbf{Permutations:} $P(n,k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$; \quad $\text{binary trees/tournaments of } m \text{ games}: 2^m$.
+    \item \textbf{Disjoint Precedence Constraints:} $\frac{n!}{\prod_{j=1}^r s_j!}$ when subsets of sizes $s_j$ are pairwise disjoint.
+    \item \textbf{Triangular Sum:} $\sum_{k=1}^n k = \frac{n(n+1)}{2}$.
+    \item \textbf{Digit Block Cumulative Count (Base 10):} $D(d) = \sum_{j=1}^d j \cdot 9 \cdot 10^{j-1}$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 1.1: Strictly Increasing Digit Numbers}
+How many three-digit positive integers $\overline{abc}$ satisfy $a < b < c$?
+\tcblower
+\textbf{Method 1 (Bijection to Subsets):} Any $3$-element subset $\{x, y, z\} \subseteq \{1, 2, \dots, 9\}$ can be arranged in strictly increasing order $x < y < z$ in exactly one way. Note $0$ cannot appear because $a \ge 1$. Hence the count is
+\[
+    \binom{9}{3} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84.
+\]
+\textbf{Method 2 (Direct Casework):} If $a$ is fixed, $(b,c)$ is an ordered pair from $\{a+1, \dots, 9\}$ with $b < c$. Summing over $a = 1, \dots, 7$ gives
+\[
+    \sum_{a=1}^7 \binom{9-a}{2} = \binom{8}{2} + \binom{7}{2} + \cdots + \binom{2}{2} = 28 + 21 + 15 + 10 + 6 + 3 + 1 = 84.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 1.2: Indexing a Concatenated Digit String}
+Let $x = 0.123456789101112\dots$ be formed by concatenating all positive integers in order. Determine the $1000^{\text{th}}$ digit after the decimal point.
+\tcblower
+Break the prefix of $1000$ digits into length blocks:
+\begin{itemize}
+    \item $1$-digit integers ($1$--$9$): $9 \times 1 = 9$ digits. Remaining: $1000 - 9 = 991$.
+    \item $2$-digit integers ($10$--$99$): $90 \times 2 = 180$ digits. Remaining: $991 - 180 = 811$.
+\end{itemize}
+Since $811 < 2700$, the $1000^{\text{th}}$ digit lies in the $3$-digit block. Dividing $811$ by $3$:
+\[
+    811 = 3 \times 270 + 1.
+\]
+Thus, after the first $270$ three-digit integers ($100$ through $369$, since $100 + 270 - 1 = 369$), we need the $1^{\text{st}}$ digit of the $271^{\text{st}}$ three-digit integer, which is $370$. Its first digit is $\mathbf{3}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 1.3: Non-Disjoint Precedence Constraints}
+Six distinct tasks $A_1, B_1, A_2, B_2, A_3, B_3$ must be scheduled in a line so that $A_i$ precedes $B_i$ for $i=1,2,3$, and additionally $A_1$ precedes $A_2$. How many valid schedules exist?
+\tcblower
+Warning: the four conditions $(A_1<B_1)$, $(A_2<B_2)$, $(A_3<B_3)$, $(A_1<A_2)$ are \emph{not} on disjoint sets! Instead, partition the tasks into two disjoint groups: $\{A_1, B_1, A_2, B_2\}$ and $\{A_3, B_3\}$.
+\begin{itemize}
+    \item Choose the $2$ positions (out of $6$) for $\{A_3, B_3\}$ in $\binom{6}{2} = 15$ ways; their relative order ($A_3$ before $B_3$) is then forced ($1$ way).
+    \item For the remaining $4$ positions occupied by $\{A_1, B_1, A_2, B_2\}$, we need $A_1 < B_1$, $A_1 < A_2$, and $A_2 < B_2$. Thus $A_1$ must occupy the \emph{earliest} of these $4$ positions ($1$ way). Among the remaining $3$ positions, $B_1$ can occupy any of the $3$ slots ($3$ ways), after which $A_2$ and $B_2$ are forced into the remaining $2$ slots in order ($1$ way).
+\end{itemize}
+By the Product Rule, the total number of valid schedules is $15 \times 3 = \mathbf{45}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 1.4: Carry-Free Addition of Consecutive Integers}
+For how many integers $m \in \{100, 101, \dots, 999\}$ does computing $m + (m+1)$ in base $10$ require no carrying?
+\tcblower
+Write $m = \overline{abc}$ with $1 \le a \le 9$ and $0 \le b, c \le 9$.
+\begin{itemize}
+    \item If $c \neq 9$, then $m+1 = \overline{ab(c+1)}$. Avoiding carries in all places requires $c + (c+1) \le 9$ (so $c \in \{0,1,2,3,4\}$), $2b \le 9$ (so $b \in \{0,1,2,3,4\}$), and $2a \le 9$ (so $a \in \{1,2,3,4\}$). This gives $4 \cdot 5 \cdot 5 = 100$ values.
+    \item If $c = 9$ and $b \neq 9$, then $m+1 = \overline{a(b+1)0}$. The units digits give $9+0=9$ (no carry). The tens and hundreds require $b+(b+1) \le 9$ ($b \in \{0,1,2,3,4\}$) and $2a \le 9$ ($a \in \{1,2,3,4\}$), giving $4 \cdot 5 = 20$ values.
+    \item If $b = c = 9$ and $a \neq 9$, then $m+1 = \overline{(a+1)00}$, requiring $a+(a+1) \le 9$ ($a \in \{1,2,3,4\}$), giving $4$ values.
+    \item If $m = 999$, then $m+1 = 1000$. Adding $0999 + 1000 = 1999$ requires \emph{no} carry! That adds $1$ value.
+\end{itemize}
+Total: $100 + 20 + 4 + 1 = \mathbf{125}$ integers.
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 1):} Problems \textbf{1, 2, 5, 7, 8, 15, 18}.
+
+% ============================================================================
+\section{Day 2: Combinations, Stars \& Bars, Inclusion--Exclusion \& Binomial Parity}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Work fluently with binomial coefficients, symmetry, and parity of sums of binomial coefficients.
+    \item Solve constrained integer-sum problems (compositions) and non-adjacent selection problems via Stars and Bars.
+    \item Apply the Principle of Inclusion--Exclusion (PIE) for 2, 3, or more overlapping properties.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{theorem}[Binomial Theorem and Fundamental Identities]
+For any integer $n \ge 0$ and variables $x, y$:
+\[
+    (x+y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k, \qquad \text{where } \binom{n}{k} = \frac{n!}{k!(n-k)!}.
+\]
+Setting $x = y = 1$ yields $\sum_{k=0}^n \binom{n}{k} = 2^n$; setting $x = 1, y = -1$ (for $n \ge 1$) yields $\sum_{k=0}^n (-1)^k \binom{n}{k} = 0$. Moreover, symmetry $\binom{n}{k} = \binom{n}{n-k}$ implies that when $n$ is odd, the first $\frac{n+1}{2}$ terms equal the last $\frac{n+1}{2}$ terms in reverse, so
+\[
+    \sum_{k=1}^{(n-1)/2} \binom{n}{k} = \frac{1}{2}\bigl(2^n - 2\bigr) = 2^{n-1} - 1.
+\]
+\end{theorem}
+
+\begin{theorem}[Stars and Bars / Integer Compositions]
+Let $n \ge 0$ and $k \ge 1$ be integers.
+\begin{enumerate}
+    \item The number of solutions to $x_1 + x_2 + \cdots + x_k = n$ in \emph{nonnegative} integers ($x_i \ge 0$) is $\binom{n+k-1}{k-1}$.
+    \item The number of solutions to $x_1 + x_2 + \cdots + x_k = n$ in \emph{positive} integers ($x_i \ge 1$) is $\binom{n-1}{k-1}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For positive solutions, represent $n$ as a row of $n$ ones separated by $n-1$ gaps. Choosing $k-1$ of these gaps in which to place dividers partitions the $n$ ones into $k$ positive parts, giving $\binom{n-1}{k-1}$ solutions. For nonnegative solutions, substitute $y_i = x_i + 1 \ge 1$, giving $\sum_{i=1}^k y_i = n + k$, which has $\binom{n+k-1}{k-1}$ solutions.
+\end{proof}
+
+\begin{corollary}[Non-Adjacent / Gap-Constrained Selections]
+The number of $k$-element subsets $\{a_1 < a_2 < \cdots < a_k\} \subseteq \{1, 2, \dots, n\}$ satisfying $a_{i+1} - a_i \ge d$ for all $1 \le i \le k-1$ is
+\[
+    \binom{n - (d-1)(k-1)}{k}.
+\]
+\end{corollary}
+\begin{proof}
+Define $b_i = a_i - (d-1)(i-1)$ for $1 \le i \le k$. Then $1 \le b_1 < b_2 < \cdots < b_k \le n - (d-1)(k-1)$, establishing a bijection with $k$-element subsets of $\{1, \dots, n - (d-1)(k-1)\}$.
+\end{proof}
+
+\begin{theorem}[Principle of Inclusion--Exclusion (PIE)]
+For finite sets $A_1, A_2, \dots, A_m$ inside a universe $U$:
+\[
+    \left|\bigcup_{i=1}^m A_i\right| = \sum_{\emptyset \neq I \subseteq \{1,\dots,m\}} (-1)^{|I|-1} \left|\bigcap_{i \in I} A_i\right|.
+\]
+In particular, for $m = 2$ and $m = 3$:
+\begin{align*}
+    |A \cup B| &= |A| + |B| - |A \cap B|, \\
+    |A \cup B \cup C| &= |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|.
+\end{align*}
+\end{theorem}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 2 Formula Reference]
+\begin{itemize}
+    \item \textbf{Combinations:} $\binom{n}{k} = \frac{n!}{k!(n-k)!} = \binom{n}{n-k}$; \quad $\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}$.
+    \item \textbf{Stars \& Bars:} $\sum_{i=1}^k x_i = n$ ($x_i \ge 1$) $\implies \binom{n-1}{k-1}$; \quad ($x_i \ge 0$) $\implies \binom{n+k-1}{k-1}$.
+    \item \textbf{Parity/Bound Shifts:} Set $x_i = 2y_i - 1$ (odd positive), $x_i = 2y_i$ (even positive), or $y_i = x_i - c_i + 1$ ($x_i \ge c_i$).
+    \item \textbf{Gap Constraint:} $k$ items from $\{1,\dots,n\}$ with pairwise gap $\ge d$: $\binom{n-(d-1)(k-1)}{k}$.
+    \item \textbf{Divisibility Count:} Multiples of $d$ in $\{1,\dots,N\}$: $\lfloor N/d \rfloor$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 2.1: Binomial Coefficient Parity}
+Prove that for every integer $m \ge 1$ and every $1 \le k \le 2^m - 1$, the binomial coefficient $\binom{2^m}{k}$ is even.
+\tcblower
+Consider the polynomial $(1+x)^{2^m}$ modulo $2$. By induction on $m$:
+For $m = 1$, $(1+x)^2 = 1 + 2x + x^2 \equiv 1 + x^2 \pmod 2$.
+Assuming $(1+x)^{2^m} \equiv 1 + x^{2^m} \pmod 2$, squaring both sides yields
+\[
+    (1+x)^{2^{m+1}} = \bigl((1+x)^{2^m}\bigr)^2 \equiv (1 + x^{2^m})^2 \equiv 1 + 2x^{2^m} + x^{2^{m+1}} \equiv 1 + x^{2^{m+1}} \pmod 2.
+\]
+Comparing coefficients of $x^k$ for $1 \le k \le 2^m - 1$ shows $\binom{2^m}{k} \equiv 0 \pmod 2$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 2.2: Non-Adjacent Selection with Minimum Gap 3}
+In how many ways can $4$ numbers be selected from $\{1, 2, \dots, 15\}$ such that any two chosen numbers differ by at least $3$?
+\tcblower
+Let the chosen numbers be $1 \le a_1 < a_2 < a_3 < a_4 \le 15$ with $a_{i+1} - a_i \ge 3$. Set
+\[
+    b_1 = a_1, \quad b_2 = a_2 - 2, \quad b_3 = a_3 - 4, \quad b_4 = a_4 - 6.
+\]
+Then $1 \le b_1 < b_2 < b_3 < b_4 \le 15 - 6 = 9$, and conversely any strictly increasing $4$-tuple in $\{1,\dots,9\}$ maps uniquely back to a valid tuple $(a_1, a_2, a_3, a_4)$. Thus the number of ways is
+\[
+    \binom{9}{4} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = \mathbf{126}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 2.3: Stars and Bars with Parity and Inequality}
+Find the number of ordered triples $(x_1, x_2, x_3)$ of positive even integers satisfying $x_1 + x_2 + x_3 \le 30$.
+\tcblower
+Substitute $x_i = 2y_i$ where $y_i \ge 1$ is a positive integer. The condition becomes $y_1 + y_2 + y_3 \le 15$. Introduce a slack variable $y_4 = 16 - (y_1 + y_2 + y_3) \ge 1$. Now we seek positive integer solutions to
+\[
+    y_1 + y_2 + y_3 + y_4 = 16.
+\]
+By Stars and Bars, there are $\binom{16-1}{4-1} = \binom{15}{3} = \mathbf{455}$ such triples.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 2.4: Inclusion--Exclusion with Exclusion Condition}
+How many integers in $\{1, 2, \dots, 1000\}$ are divisible by at least one of $2, 3, 5$, yet not divisible by $7$?
+\tcblower
+Let $M(d)$ denote the set of multiples of $d$ in $\{1,\dots,1000\}$, so $|M(d)| = \lfloor 1000/d \rfloor$. First compute $|M(2) \cup M(3) \cup M(5)|$:
+\begin{align*}
+    |M(2) \cup M(3) \cup M(5)| &= \lfloor \tfrac{1000}{2}\rfloor + \lfloor \tfrac{1000}{3}\rfloor + \lfloor \tfrac{1000}{5}\rfloor - \lfloor \tfrac{1000}{6}\rfloor - \lfloor \tfrac{1000}{10}\rfloor - \lfloor \tfrac{1000}{15}\rfloor + \lfloor \tfrac{1000}{30}\rfloor \\
+    &= 500 + 333 + 200 - 166 - 100 - 66 + 33 = 734.
+\end{align*}
+Next compute how many of those are \emph{also} divisible by $7$, i.e., $|M(14) \cup M(21) \cup M(35)|$:
+\begin{align*}
+    |M(14) \cup M(21) \cup M(35)| &= \lfloor \tfrac{1000}{14}\rfloor + \lfloor \tfrac{1000}{21}\rfloor + \lfloor \tfrac{1000}{35}\rfloor - \lfloor \tfrac{1000}{42}\rfloor - \lfloor \tfrac{1000}{70}\rfloor - \lfloor \tfrac{1000}{105}\rfloor + \lfloor \tfrac{1000}{210}\rfloor \\
+    &= 71 + 47 + 28 - 23 - 14 - 9 + 4 = 104.
+\end{align*}
+Subtracting yields $734 - 104 = \mathbf{630}$ integers.
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 2):} Problems \textbf{3, 4, 10, 11, 13, 16, 19}.
+
+% ============================================================================
+\section{Day 3: Bijections, Double Counting, Symmetry \& Expected Value}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Construct explicit bijections between unfamiliar combinatorial objects and well-understood sets (binary strings, base conversions, subsets).
+    \item Use double counting (counting pairs or incidences in two ways) to establish identities and solve counting problems.
+    \item Account for rotational symmetry (orbit sizes) and apply Linearity of Expectation via indicator variables.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{definition}[Bijection Principle]
+A map $f: A \to B$ is a \emph{bijection} if it is both injective (one-to-one) and surjective (onto). Whenever a bijection exists between finite sets $A$ and $B$, $|A| = |B|$.
+\end{definition}
+
+\begin{theorem}[Double Counting (Fubini Principle for Finite Sets)]
+Let $R \subseteq A \times B$ be a relation between finite sets $A$ and $B$. Then
+\[
+    \sum_{a \in A} |\{b \in B : (a,b) \in R\}| = |R| = \sum_{b \in B} |\{a \in A : (a,b) \in R\}|.
+\]
+In particular, if every object in $A$ belongs to exactly $r$ configurations in $B$, and every configuration in $B$ contains $s$ objects from $A$, then $r|A| = s|B|$.
+\end{theorem}
+
+\begin{proposition}[Symmetry Orbits under Cyclic Group Action]
+Suppose a cyclic group of order $m$ (such as the $4$ planar rotations of a square by $0^\circ, 90^\circ, 180^\circ, 270^\circ$) acts on a finite set $X$ of configurations. Two configurations are equivalent if one is obtained from the other by a group element. Partitioning $X$ into equivalence classes (orbits) of sizes dividing $m$, if $X_d$ is the set of configurations whose orbit has size $d$, then the number of inequivalent configurations is
+\[
+    \sum_{d \mid m} \frac{|X_d|}{d}.
+\]
+\end{proposition}
+
+\begin{theorem}[Linearity of Expectation]
+For any finite collection of random variables $X_1, X_2, \dots, X_m$ (regardless of whether they are independent!),
+\[
+    \E[X_1 + X_2 + \cdots + X_m] = \E[X_1] + \E[X_2] + \cdots + \E[X_m].
+\]
+If $I_E$ is the indicator random variable of event $E$ ($I_E = 1$ if $E$ occurs, $0$ otherwise), then $\E[I_E] = \Pr(E)$.
+\end{theorem}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 3 Formula Reference]
+\begin{itemize}
+    \item \textbf{Base-2 / Base-$b$ Bijection:} Binary $n$-tuples $\{0,1\}^n$ biject with subsets of $\{1,\dots,n\}$ and with integers $\{0,\dots,2^n-1\}$.
+    \item \textbf{Element-wise State Encoding:} Unordered pairs $\{A,B\}$ with $A \cup B = S$ ($|S|=n$): $\frac{3^n-1}{2}+1$ (3 states per $s\in S$: $A\setminus B$, $B\setminus A$, $A\cap B$, correcting for $A=B=S$).
+    \item \textbf{Divisor Counting:} For $n = \prod p_i^{e_i}$, $\tau(n) = \prod (e_i+1)$. Pairing $d \leftrightarrow n^2/d$ pairs divisors $< n$ with divisors $> n$.
+    \item \textbf{Linearity of Expectation:} $X = \sum_{i} I_i \implies \E[X] = \sum_i \Pr(\text{event } i)$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 3.1: Element-Wise Encoding for Subset Pairs}
+Let $S$ be an $n$-element set. How many unordered pairs $\{A, B\}$ of (not necessarily distinct) subsets of $S$ satisfy $A \cap B = \emptyset$?
+\tcblower
+First count \emph{ordered} pairs $(A, B)$ with $A \cap B = \emptyset$. Each element $s \in S$ has exactly $3$ possible memberships:
+\[
+    (s \in A,\, s \notin B), \qquad (s \notin A,\, s \in B), \qquad (s \notin A,\, s \notin B).
+\]
+This yields $3^n$ ordered pairs. Among these, $A = B$ occurs if and only if $A = B = \emptyset$ ($1$ pair). Every other pair $A \neq B$ is counted twice among ordered pairs ($(A,B)$ and $(B,A)$). Hence the number of unordered pairs is
+\[
+    \frac{3^n - 1}{2} + 1 = \frac{3^n + 1}{2}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 3.2: Rotational Symmetry on a Grid}
+Two squares of a $5 \times 5$ chessboard are painted red, and the remaining $23$ are painted white. Two colorings are equivalent if one is a rotation of the other in the plane of the board. How many inequivalent colorings exist?
+\tcblower
+There are $\binom{25}{2} = 300$ unreduced choices of two red squares. Under the $4$ rotations ($0^\circ, 90^\circ, 180^\circ, 270^\circ$):
+\begin{itemize}
+    \item No $2$-square subset is fixed by a $90^\circ$ rotation (a $90^\circ$ orbit of a non-center square has size $4$, while the center square alone has size $1$).
+    \item A $2$-square subset is fixed by a $180^\circ$ rotation (orbit of size $2$) if and only if the two squares are diametrically opposite about the center square. There are $\frac{25-1}{2} = 12$ such pairs, accounting for $12$ configurations in orbits of size $2$.
+    \item The remaining $300 - 12 = 288$ configurations lie in orbits of size $4$.
+\end{itemize}
+Hence the number of inequivalent colorings is $\frac{288}{4} + \frac{12}{2} = 72 + 6 = \mathbf{78}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 3.3: Pairing Cancellation on Subsets}
+For $S = \{1, 2, \dots, n\}$ ($n \ge 2$), evaluate $\sum_{A \subseteq S} (-1)^{|A|} |A|$.
+\tcblower
+Pair each subset $A \subseteq S$ not containing $1$ with $A' = A \cup \{1\}$, and wait: $(-1)^{|A|}|A| + (-1)^{|A'|}|A'| = (-1)^{|A|}(|A| - (|A|+1)) = (-1)^{|A|+1}$. That gives $\sum_{A \subseteq S\setminus\{1\}} (-1)^{|A|+1} = -(1-1)^{n-1} = 0$!
+Even more directly, by Double Counting over pairs $(x, A)$ with $x \in A \subseteq S$:
+\[
+    \sum_{A \subseteq S} (-1)^{|A|} |A| = \sum_{x \in S} \sum_{\substack{A \subseteq S \\ x \in A}} (-1)^{|A|} = \sum_{x \in S} \bigl(-\sum_{B \subseteq S\setminus\{x\}} (-1)^{|B|}\bigr) = \sum_{x \in S} (-(1-1)^{n-1}) = \mathbf{0}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 3.4: Linearity of Expectation for Permutations}
+A random permutation $(a_1, a_2, \dots, a_n)$ of $\{1, 2, \dots, n\}$ ($n \ge 2$) is chosen uniformly at random. Find the expected number of \emph{ascents}, i.e., indices $i \in \{1,\dots,n-1\}$ with $a_i < a_{i+1}$.
+\tcblower
+For $1 \le i \le n-1$, let $I_i = 1$ if $a_i < a_{i+1}$ and $0$ otherwise. The number of ascents is $X = \sum_{i=1}^{n-1} I_i$. By symmetry, for any adjacent pair of positions $(i, i+1)$, $a_i < a_{i+1}$ is equally likely as $a_i > a_{i+1}$, so $\E[I_i] = \Pr(a_i < a_{i+1}) = \frac{1}{2}$. By Linearity of Expectation (note the $I_i$ are \emph{not} independent!),
+\[
+    \E[X] = \sum_{i=1}^{n-1} \E[I_i] = \mathbf{\frac{n-1}{2}}.
+\]
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 3):} Problems \textbf{20, 22, 25, 26, 28, 30, 45, 49}.
+
+% ============================================================================
+\section{Day 4: Recurrence Relations, Generating Polynomials \& Grid Combinatorics}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Formulate recurrence relations for combinatorial sequences and solve first- and second-order linear recurrences.
+    \item Encode counting constraints using generating polynomials and extract coefficients $[x^m]f(x)$.
+    \item Biject monotonic lattice paths (H/V strings) with grid boundaries and solve local grid coloring constraints.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{theorem}[First-Order and Linear Recurrences]
+\begin{enumerate}
+    \item If $x_n = r x_{n-1} + c$ with $r \neq 1$, shift by the fixed point $x^* = \frac{c}{1-r}$: setting $y_n = x_n - x^*$ gives $y_n = r y_{n-1}$, so $x_n = x^* + (x_0 - x^*)r^n$.
+    \item For a second-order homogeneous linear recurrence $a_n = p a_{n-1} + q a_{n-2}$ with characteristic roots $r_1 \neq r_2$ of $t^2 - pt - q = 0$, the general solution is $a_n = C_1 r_1^n + C_2 r_2^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Proper $k$-Colorings of a Cycle $C_n$]
+Let $p_{n,k}$ be the number of ways to color $n \ge 3$ vertices around a cycle with $k \ge 2$ colors so that no two adjacent vertices share a color. Then
+\[
+    p_{n,k} = (k-1)^n + (-1)^n (k-1).
+\]
+\end{theorem}
+\begin{proof}
+Consider coloring vertices $v_1, \dots, v_n$ along a path: $k$ choices for $v_1$ and $k-1$ choices for each subsequent $v_i$, giving $k(k-1)^{n-1}$ path colorings. These fail to be cycle colorings precisely when $v_n$ and $v_1$ have the same color; merging $v_n$ and $v_1$ identifies them with a valid coloring of $C_{n-1}$. Thus $p_{n,k} = k(k-1)^{n-1} - p_{n-1,k}$. With base case $p_{3,k} = k(k-1)(k-2) = (k-1)^3 - (k-1)$, induction immediately gives $p_{n,k} = (k-1)^n + (-1)^n(k-1)$ for all $n \ge 3$.
+\end{proof}
+
+\begin{definition}[Generating Polynomials]
+Given a finite sequence $c_0, c_1, \dots, c_d$, its generating polynomial is $f(x) = \sum_{j=0}^d c_j x^j$, and $[x^m](f(x)) = c_m$. When choosing independent integers $a_i \in S_i$ for $1 \le i \le n$ with sum $m$, the number of solutions is
+\[
+    [x^m] \prod_{i=1}^n \left(\sum_{s \in S_i} x^s\right).
+\]
+\end{definition}
+
+\begin{proposition}[Lattice Paths and Monotone Grid Boundaries]
+A path on an $m \times n$ grid moving only right ($H$, $m$ steps) and down ($V$, $n$ steps) from the top-left corner $(0,n)$ to the bottom-right corner $(m,0)$ is uniquely specified by a word of $m$ $H$'s and $n$ $V$'s. There are $\binom{m+n}{m}$ such paths, and they biject with Young diagrams (staircases of non-increasing column heights) contained in an $n \times m$ rectangle.
+\end{proposition}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 4 Formula Reference]
+\begin{itemize}
+    \item \textbf{Cycle Coloring:} $p_{n,k} = (k-1)^n + (-1)^n (k-1)$ for $n \ge 3$.
+    \item \textbf{Shifted Recurrence:} $L_k = 4L_{k-2} - 2 \implies L_k - \frac{2}{3} = 4\left(L_{k-2} - \frac{2}{3}\right)$.
+    \item \textbf{Generating Polynomial:} Number of sums $a_1 + \cdots + a_n = m$ ($a_i \in S_i$) is $[x^m]\prod_{i=1}^n \sum_{s\in S_i} x^s$.
+    \item \textbf{Grid Lattice Paths:} From $(0,0)$ to $(m,n)$ using $m$ horizontal and $n$ vertical steps: $\binom{m+n}{m}$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 4.1: Shifted Recurrence Solution}
+A sequence satisfies $a_0 = 1$, $a_1 = 2$, and $a_k = 4a_{k-2} - 2$ for all $k \ge 2$. Find a closed-form expression for $a_k$.
+\tcblower
+Find the constant $c$ satisfying $c = 4c - 2$, which gives $c = \frac{2}{3}$. Rewrite the recurrence as
+\[
+    a_k - \frac{2}{3} = 4\left(a_{k-2} - \frac{2}{3}\right).
+\]
+For even $k = 2m$, $a_{2m} - \frac{2}{3} = 4^m \left(1 - \frac{2}{3}\right) = \frac{1}{3}\cdot 4^m$, so $a_{2m} = \frac{4^m + 2}{3}$.
+For odd $k = 2m+1$, $a_{2m+1} - \frac{2}{3} = 4^m \left(2 - \frac{2}{3}\right) = \frac{4}{3}\cdot 4^m = \frac{1}{3}\cdot 4^{m+1}$, so $a_{2m+1} = \frac{4^{m+1} + 2}{3}$.
+Both cases combine cleanly into $a_k = \mathbf{\frac{1}{3}\bigl(4^{\lfloor (k+1)/2\rfloor} + 2\bigr)}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 4.2: Generating Polynomial for Dice Sums}
+Find the number of ordered quadruples $(a_1, a_2, a_3, a_4)$ with $a_i \in \{1,2,3,4,5,6\}$ and $a_1 + a_2 + a_3 + a_4 = 10$.
+\tcblower
+We seek $[x^{10}](x + x^2 + \cdots + x^6)^4 = [x^6](1 + x + \cdots + x^5)^4$. Since $1 + x + \cdots + x^5 = \frac{1 - x^6}{1 - x}$,
+\[
+    [x^6]\left(\frac{1 - x^6}{1 - x}\right)^4 = [x^6]\left((1 - 4x^6 + \cdots)\sum_{j=0}^\infty \binom{j+3}{3} x^j\right).
+\]
+Extracting the $x^6$ coefficient yields $\binom{6+3}{3} - 4\binom{0+3}{3} = \binom{9}{3} - 4 = 84 - 4 = \mathbf{80}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 4.3: Grid Lattice Paths and Young Diagrams}
+Consider all $H/V$ boundary paths from the top-left to bottom-right of a $4 \times 6$ grid. Below is one sample path $HHVHVVHHHV$.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+    \draw[gray!40, thin] (0,0) grid (6,4);
+    \draw[very thick, iamnavy] (0,4) -- (2,4) -- (2,3) -- (3,3) -- (3,1) -- (6,1) -- (6,0);
+    \fill[iamcrimson] (0,4) circle (3pt) (6,0) circle (3pt);
+\end{tikzpicture}
+\end{center}
+How many non-decreasing integer sequences $0 \le h_1 \le h_2 \le h_3 \le h_4 \le h_5 \le h_6 \le 4$ exist?
+\tcblower
+Each such sequence $(h_1, \dots, h_6)$ represents the heights of the $6$ columns under a boundary path from $(0,0)$ to $(6,4)$ moving right ($H$) and up ($V$), or symmetrically down from $(0,4)$ to $(6,0)$ if $h_1 \ge \cdots \ge h_6$. Every path consists of $6$ horizontal steps and $4$ vertical steps, so there are $\binom{6+4}{4} = \binom{10}{4} = \mathbf{210}$ sequences.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 4.4: Local Grid Coloring Constraint}
+Each vertex of a $2 \times n$ grid of squares (having $3 \times (n+1)$ vertices) is colored black or white so that every $1 \times 1$ unit square has an odd number of black vertices. How many valid colorings exist?
+\tcblower
+Fix the $3$ vertices in the leftmost column ($2^3 = 8$ choices). Moving to column $2$, we may color the top vertex arbitrarily ($2$ choices). The top $1\times 1$ square has $3$ vertices already colored, so to ensure an odd total of black vertices, the middle vertex of column $2$ is \emph{uniquely forced}. Likewise, the bottom $1\times 1$ square then uniquely forces the bottom vertex of column $2$. Repeating inductively across columns $2, 3, \dots, n+1$ gives $2$ free choices per column after the first, for a total of $8 \cdot 2^n = \mathbf{2^{n+3}}$ colorings.
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 4):} Problems \textbf{21, 29, 33, 37, 39, 40, 46}.
+
+% ============================================================================
+\section{Day 5: The Pigeonhole Principle \& Extremal Combinatorics}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Apply the Standard and Generalized Pigeonhole Principles by designing effective pigeonholes (residues, pairs, sums, or differences).
+    \item Use worst-case / extremal constructions to prove both lower and upper bounds are tight.
+    \item Derive growth bounds (such as Fibonacci lower bounds) and periodic block bounds on difference-free sets.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{theorem}[Pigeonhole Principle (Dirichlet's Box Principle)]
+\begin{enumerate}
+    \item \textbf{Simple Form:} If $n > k$ objects are placed into $k$ boxes, at least one box contains at least $2$ objects.
+    \item \textbf{Generalized Form:} If $n$ objects are placed into $k$ boxes, at least one box contains at least $\lceil n/k \rceil$ objects, and at least one box contains at most $\lfloor n/k \rfloor$ objects.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If every box had at most $\lceil n/k \rceil - 1$ objects, the total would be at most $k(\lceil n/k \rceil - 1) < k(n/k) = n$, contradiction. The lower-bound statement follows identically.
+\end{proof}
+
+\begin{keyidea}[Proving an Exact Minimum / Maximum (Extremal Method)]
+To prove that the minimum number of items guaranteeing a property is $M$ (or the maximum size of a valid configuration is $M$), you MUST supply \textbf{two} independent arguments:
+\begin{enumerate}
+    \item \textbf{Sufficiency / Upper Bound:} Show that $M$ guarantees the property (or that $> M$ violates it) using Pigeonhole, block partitioning, or inequalities.
+    \item \textbf{Necessity / Construction:} Exhibit an explicit counterexample of size $M-1$ (or valid example of size $M$) achieving the bound.
+\end{enumerate}
+\end{keyidea}
+
+\begin{proposition}[Triangle Inequality Extremal Bound]
+A set of positive integers $\{a_1 < a_2 < \cdots < a_k\}$ contains \emph{no} three elements forming a non-degenerate triangle if and only if $a_{i} \ge a_{i-1} + a_{i-2}$ for all $3 \le i \le k$. Comparing with the Fibonacci sequence ($F_1 = F_2 = 1$, $F_{n+1} = F_n + F_{n-1}$), induction gives
+\[
+    a_k \ge F_{k-1} a_2 + F_{k-2} a_1.
+\]
+\end{proposition}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 5 Formula Reference]
+\begin{itemize}
+    \item \textbf{Generalized Pigeonhole:} $\max_i |B_i| \ge \lceil N/k \rceil$.
+    \item \textbf{Subset Sums:} Number of nonempty subsets of $S$ ($|S|=k$) is $2^k - 1$; if two colliding subsets share elements, removing $A \cap B$ yields \emph{disjoint} nonempty subsets with equal sum!
+    \item \textbf{Fibonacci Growth:} $F_1=1, F_2=1, F_3=2, F_4=3, F_5=5, F_6=8, F_7=13, F_8=21, F_9=34, F_{10}=55$.
+    \item \textbf{Periodic Difference Avoidance:} For forbidden differences $\{d_1, d_2\}$, analyze blocks of length $d_1 + d_2$ (or construct the difference graph on $\{1,\dots,d_1+d_2\}$).
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 5.1: Residue Pairing Pigeonholes}
+Prove that among any $52$ integers, there exist two whose sum or difference is divisible by $100$.
+\tcblower
+Group the $100$ congruence classes modulo $100$ into $51$ boxes:
+\[
+    B_0 = \{0\}, \quad B_{50} = \{50\}, \quad B_r = \{r,\, 100-r\} \text{ for } 1 \le r \le 49.
+\]
+Map each of the $52$ integers to the box containing its remainder modulo $100$. By the Pigeonhole Principle, two of the $52$ integers, say $a$ and $b$, fall into the same box $B_r$. Either $a \equiv b \pmod{100}$ (so $100 \mid (a-b)$) or $a + b \equiv r + (100-r) \equiv 0 \pmod{100}$ (so $100 \mid (a+b)$).
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 5.2: Subset-Sum Pigeonhole with Disjointness}
+Prove that any set $S$ of $10$ distinct two-digit positive integers contains two nonempty disjoint subsets with the same sum.
+\tcblower
+The number of nonempty subsets of $S$ is $2^{10} - 1 = 1023$. Every element of $S$ is at most $99$, and the sum of the $10$ largest two-digit integers is $90 + 91 + \cdots + 99 = 945$. Thus every nonempty subset sum lies in $\{10, 11, \dots, 945\}$, which has at most $936$ possible values.
+Since $1023 > 936$, by the Pigeonhole Principle two distinct nonempty subsets $A, B \subseteq S$ have the same sum. Removing their intersection gives $A' = A \setminus (A \cap B)$ and $B' = B \setminus (A \cap B)$, which are nonempty (since $A \neq B$ and neither can contain the other while keeping the same sum of positive integers), disjoint, and have equal sum.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 5.3: Fibonacci Triangle-Property Bound}
+What is the largest integer $n$ such that every $6$-element subset of $\{2, 3, \dots, n\}$ contains three elements forming the side lengths of a positive-area triangle?
+\tcblower
+Suppose $\{a_1 < a_2 < \cdots < a_6\} \subseteq \{2, \dots, n\}$ fails the triangle property. Then $a_3 \ge a_2 + a_1$, $a_4 \ge a_3 + a_2 \ge 2a_2 + a_1$, $a_5 \ge a_4 + a_3 \ge 3a_2 + 2a_1$, and
+\[
+    n \ge a_6 \ge a_5 + a_4 \ge 5a_2 + 3a_1 \ge 5(3) + 3(2) = 21.
+\]
+Conversely, for $n = 21$, the $6$-element subset $\{2, 3, 5, 8, 13, 21\}$ has no three elements forming a triangle. Therefore, the largest $n$ for which every $6$-element subset has the triangle property is $21 - 1 = \mathbf{20}$.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 5.4: Periodic Difference Avoidance}
+Find the maximum number of elements in a subset $S \subseteq \{1, 2, \dots, 100\}$ such that no two elements of $S$ differ by $3$ or $4$.
+\tcblower
+Consider any $7$ consecutive integers $\{k+1, k+2, \dots, k+7\}$. Ordering them in the cycle
+\[
+    (k+1) - (k+4) - (k+7) - (k+3) - (k+6) - (k+2) - (k+5) - (k+1),
+\]
+every adjacent pair along this $7$-cycle differs by $3$ or $4$. An independent set in $C_7$ has size at most $\lfloor 7/2 \rfloor = 3$, so $|S|$ contains at most $3$ integers from any $7$ consecutive integers.
+Partition $\{1,\dots,100\}$ into $14$ blocks of $7$ ($1$ through $98$) plus $\{99, 100\}$:
+\[
+    |S| \le 14 \times 3 + 2 = 44.
+\]
+To achieve $44$, take $S = \{x \in \{1,\dots,100\} : x \equiv 1, 2, \text{ or } 3 \pmod 7\}$. Within each block $\{7m+1, 7m+2, 7m+3\}$ differences are at most $2$, and between distinct blocks differences are at least $(7(m+1)+1) - (7m+3) = 5$. Moreover, $|S| = 14 \times 3 + |\{99, 100\}| = \mathbf{44}$.
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 5):} Problems \textbf{6, 9, 17, 23, 24, 31, 34, 48}.
+
+% ============================================================================
+\section{Day 6: Mathematical Induction, Constructive Algorithms \& Combinatorial Graphs}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Prove universal statements and algorithmic reachability using weak, strong, and structural induction (e.g., on $2^m$ or $2k+1$).
+    \item Design recursive constructions that build valid configurations of size $n+1$ or $2n$ from smaller ones.
+    \item Model combinatorial relationships using simple graphs (vertices, edges, degrees, common neighbors, cliques).
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{theorem}[Principles of Mathematical Induction]
+Let $P(n)$ be a predicate on integers $n \ge n_0$.
+\begin{itemize}
+    \item \textbf{Weak Induction:} If $P(n_0)$ holds and $P(k) \implies P(k+1)$ for all $k \ge n_0$, then $P(n)$ holds for all $n \ge n_0$.
+    \item \textbf{Strong Induction:} If $P(n_0)$ holds and $\bigl(\forall j \in [n_0, k], P(j)\bigr) \implies P(k+1)$, then $P(n)$ holds for all $n \ge n_0$.
+    \item \textbf{Subsequence / Dyadic Induction:} To prove $P(n)$ for all $n$, it often suffices to prove $P(2^m)$ for all $m \ge 0$ (e.g., by pairing elements or interleaving odd/even indices) and then restrict by deletion.
+\end{itemize}
+\end{theorem}
+
+\begin{definition}[Simple Graphs and Extremal Parameters]
+A \emph{simple graph} $G = (V, E)$ consists of a finite vertex set $V$ and a set $E$ of unordered pairs $\{u,v\}$ of distinct vertices (edges). The \emph{degree} $\deg(v)$ is the number of neighbors of $v$. A \emph{complete graph} $K_m$ has all $\binom{m}{2}$ edges; an \emph{independent set} has no edges between its vertices.
+\end{definition}
+
+\begin{proposition}[Handshaking and Degree Pigeonhole]
+In any simple graph $G=(V,E)$, $\sum_{v\in V} \deg(v) = 2|E|$. Moreover, if $|V| = n \ge 2$, the possible degrees $\{0, 1, \dots, n-1\}$ cannot both include $0$ and $n-1$ simultaneously, so at least two vertices must have the same degree.
+\end{proposition}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 6 Formula Reference]
+\begin{itemize}
+    \item \textbf{Odd/Even Interleaving ($2^m$):} Given valid sequence $(a_1,\dots,a_{2^m})$, $(2a_1-1,\dots,2a_{2^m}-1, 2a_1,\dots,2a_{2^m})$ lifts to $2^{m+1}$ while keeping averages of cross-half pairs non-integral!
+    \item \textbf{Dyadic Pairing:} For $2^{m+1}$ items, pair odd-sized piles so all piles become even, group into ``super-items'' of size $2$, and apply the $2^m$ hypothesis.
+    \item \textbf{Graph Modeling:} Represent people/objects as vertices and mutual relations (handshakes, friendships) as edges; non-edges form the complement graph $\overline{G}$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 6.1: Strong Induction and Tiling}
+Prove by induction on $n \ge 1$ that any $2^n \times 2^n$ chessboard with any single unit square removed can be tiled by L-shaped trominoes ($3$-square bent tiles).
+\tcblower
+\textbf{Base Case ($n=1$):} A $2\times 2$ board minus $1$ square leaves $3$ squares forming an L-tromino.
+
+\textbf{Inductive Step:} Assume every $2^k \times 2^k$ punctured board can be tiled. Given a $2^{k+1} \times 2^{k+1}$ board with one missing square, divide it into four $2^k \times 2^k$ quadrants. The missing square lies in one quadrant, which can be tiled by the induction hypothesis. Place a single L-tromino at the center of the board covering one corner square from each of the other three quadrants. Now each of those three quadrants also has one covered (effectively removed) square, so by the induction hypothesis each can be tiled completely.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 6.2: Ramsey $R(3,3) = 6$ via Graph Coloring}
+Prove that among any $6$ people, there are either $3$ mutual acquaintances or $3$ mutual strangers.
+\tcblower
+Model the $6$ people as the vertices of $K_6$. Color each edge red if the two people are acquaintances and blue if they are strangers. Pick any vertex $v$. Since $v$ has $5$ incident edges, by the Pigeonhole Principle at least $\lceil 5/2 \rceil = 3$ edges incident to $v$ share the same color; without loss of generality, suppose $vu_1, vu_2, vu_3$ are all red.
+\begin{itemize}
+    \item If any edge among $\{u_1, u_2, u_3\}$, say $u_1u_2$, is red, then $\{v, u_1, u_2\}$ forms a red triangle ($3$ mutual acquaintances).
+    \item Otherwise, all three edges $u_1u_2, u_2u_3, u_1u_3$ are blue, so $\{u_1, u_2, u_3\}$ forms a blue triangle ($3$ mutual strangers).
+\end{itemize}
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 6.3: Inductive Score Invariance in Pile Splitting}
+Start with a single pile of $n$ stones. At each step, split a pile of size $a+b$ ($a, b \ge 1$) into two piles of sizes $a$ and $b$, earning $ab$ points. Prove by strong induction on $n$ that after $n-1$ splits (when $n$ piles of size $1$ remain), the total score is always $\binom{n}{2}$, independent of the splitting choices.
+\tcblower
+\textbf{Base Case ($n=1$):} Zero splits occur, score is $0 = \binom{1}{2}$.
+
+\textbf{Inductive Step:} Suppose the claim holds for all sizes $1, 2, \dots, n-1$. On a pile of $n$ stones, let the first split produce piles of sizes $a$ and $b$ with $a + b = n$ ($1 \le a, b \le n-1$), earning $ab$ points. Since subsequent splits on the two subpiles are completely independent, by the strong induction hypothesis the remaining splits yield scores $\binom{a}{2}$ and $\binom{b}{2}$. Total score:
+\[
+    ab + \binom{a}{2} + \binom{b}{2} = ab + \frac{a(a-1) + b(b-1)}{2} = \frac{(a+b)^2 - (a+b)}{2} = \frac{n(n-1)}{2} = \binom{n}{2}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 6.4: Constructive Tournament Hamiltonian Path}
+A \emph{tournament} on $n$ players is a directed complete graph (every pair plays once with no ties). Prove by induction on $n \ge 1$ that every tournament has a directed Hamiltonian path $v_1 \to v_2 \to \cdots \to v_n$.
+\tcblower
+\textbf{Base Case ($n=1$):} Trivial.
+
+\textbf{Inductive Step:} Assume a tournament on $n$ vertices has a directed path $v_1 \to v_2 \to \cdots \to v_n$, and add an $(n+1)^{\text{st}}$ vertex $w$.
+\begin{itemize}
+    \item If $w \to v_1$, prepend $w$: $w \to v_1 \to \cdots \to v_n$.
+    \item If $v_n \to w$, append $w$: $v_1 \to \cdots \to v_n \to w$.
+    \item Otherwise, $v_1 \to w$ and $w \to v_n$. Let $k \in \{1,\dots,n-1\}$ be the largest index such that $v_k \to w$; then necessarily $w \to v_{k+1}$. Inserting $w$ between $v_k$ and $v_{k+1}$ gives the directed path $v_1 \to \cdots \to v_k \to w \to v_{k+1} \to \cdots \to v_n$.
+\end{itemize}
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 6):} Problems \textbf{12, 14, 27, 35, 36, 41, 44}.
+
+% ============================================================================
+\section{Day 7: Parity Arguments, Invariants \& Monovariants}
+% ============================================================================
+
+\subsection{Learning Objectives}
+\begin{itemize}
+    \item Identify conserved quantities (\emph{invariants}) and parity constraints to prove impossibility or characterize reachable states.
+    \item Construct strictly monotone integer or bounded quantities (\emph{monovariants}) to prove finite termination of iterative processes.
+    \item Combine parity and double counting on grids and graphs to prove structural existence theorems.
+\end{itemize}
+
+\subsection{Theory and Theorems}
+
+\begin{definition}[Invariants and Monovariants]
+Consider a discrete state space $\mathcal{S}$ with legal transitions $s \to s'$.
+\begin{itemize}
+    \item A function $I: \mathcal{S} \to X$ is an \textbf{invariant} if $I(s') = I(s)$ for every legal move $s \to s'$. If $I(s_{\text{start}}) \neq I(s_{\text{target}})$, then $s_{\text{target}}$ is unreachable from $s_{\text{start}}$.
+    \item A function $M: \mathcal{S} \to \Z_{\ge 0}$ (or into a finite set of integers) is a \textbf{monovariant} if $M(s') < M(s)$ (strictly decreasing, bounded below) or $M(s') > M(s)$ (strictly increasing, bounded above) on every legal move. Since no infinite strictly decreasing sequence of nonnegative integers exists, the process \textbf{must terminate} in finitely many moves.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Standard Combinatorial Invariants and Monovariants]
+\begin{enumerate}
+    \item \textbf{Parity Invariants:} Total sum $\bmod 2$, difference of black/white counts, total number of inversions $\bmod 2$, or signed sum of indices.
+    \item \textbf{Modular Invariants:} $\sum x_i \pmod m$ when moves add $1$ and subtract $m-1$, or shift elements.
+    \item \textbf{Quadratic / Handshake Monovariant:} When elements disperse from a large group $a_i$ to smaller groups, $\Phi = \sum_i \binom{a_i}{2}$ drops sharply whenever $\binom{a_1}{2}$ exceeds the new pairs formed!
+\end{enumerate}
+\end{proposition}
+
+\subsection{Formula \& Strategy Reference}
+\begin{formulabox}[Day 7 Formula Reference]
+\begin{itemize}
+    \item \textbf{Common Invariants:} $\sum x_i \pmod 2$, $\prod (x_i + 1)$, alternating checkerboard sums, number of odd-degree vertices (always even).
+    \item \textbf{Termination Check:} Construct integer $M(s) \ge 0$ with $M(s') \le M(s) - 1$, or finite upper bound $B$ with $M(s') \ge M(s) + 1$.
+    \item \textbf{Grid Parity Trick:} Summing odd rows plus even columns counts white squares once and black squares in even columns twice: $W = R_{\text{odd}} + C_{\text{even}} - 2S(B_{\text{even col}})$.
+    \item \textbf{Handshake Potential:} $\Phi = \sum_i \frac{a_i(a_i-1)}{2}$ measures intra-group pairs.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}{Worked Example 7.1: Parity Obstruction in Chessboard Tiling}
+Prove that a $10 \times 10$ chessboard cannot be tiled by $25$ T-shaped tetrominoes (each covering $4$ unit squares in a T shape).
+\tcblower
+Color the $10 \times 10$ board like a standard chessboard with $50$ black and $50$ white squares. Regardless of placement or orientation, any T-tetromino covers either $3$ black and $1$ white square, or $1$ black and $3$ white squares. Thus, on each T-tetromino, $(\text{black} - \text{white}) = \pm 2 \equiv 2 \pmod 4$.
+Summing over $25$ T-tetrominoes gives a total difference of
+\[
+    (\text{total black}) - (\text{total white}) \equiv 25 \times 2 = 50 \equiv 2 \pmod 4.
+\]
+However, the $10\times 10$ board has $50 - 50 = 0 \equiv 0 \pmod 4$, a contradiction.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 7.2: Parity Invariant on a Blackboard}
+The integers $1, 2, \dots, 2025$ are written on a blackboard. In each move, you erase any two numbers $a$ and $b$ and write $|a - b|$. Continue until a single integer remains. Prove that the final integer must be odd.
+\tcblower
+Let $S$ be the sum of all numbers currently on the board. When $a$ and $b$ are replaced by $|a-b|$, the sum changes by
+\[
+    \Delta S = |a - b| - (a + b) = \begin{cases} -2b & \text{if } a \ge b, \\ -2a & \text{if } a < b, \end{cases}
+\]
+which is always even. Hence $S \bmod 2$ is an \textbf{invariant}. Initially,
+\[
+    S_0 = \sum_{k=1}^{2025} k = \frac{2025 \times 2026}{2} = 2025 \times 1013,
+\]
+which is odd (product of two odd integers). Therefore the single remaining number at the end must be \textbf{odd}.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 7.3: Monovariant Termination in Matrix Sign-Flipping}
+An $m \times n$ matrix contains arbitrary integers. Whenever a row or a column has a strictly negative sum, you are allowed to negate every entry in that row or column. Prove that this process must terminate after finitely many moves.
+\tcblower
+Define the potential function $M$ to be the sum of all $mn$ entries in the matrix.
+Suppose a row (or column) with sum $r < 0$ is negated. All other entries remain unchanged, while the entries in that row change sum from $r$ to $-r$. Thus $M$ changes by
+\[
+    \Delta M = (-r) - r = -2r \ge 2
+\]
+since $r$ is a negative integer ($r \le -1$). Therefore $M$ strictly increases by at least $2$ at every move. On the other hand, negating entries preserves their absolute values, so $M$ is bounded above by $\sum_{i,j} |a_{ij}|$. A strictly increasing integer sequence with a finite upper bound must terminate in finitely many steps.
+\end{examplebox}
+
+\begin{examplebox}{Worked Example 7.4: Graph Parity and Sign Arrays}
+Every cell of a $9 \times 9$ grid contains $+1$ or $-1$ such that the product of the entries in each row is $-1$. Prove that an odd number of columns have product $-1$.
+\tcblower
+Let $P$ be the product of all $81$ entries in the grid. Computing $P$ by multiplying the $9$ row products gives
+\[
+    P = \prod_{i=1}^9 (-1) = (-1)^9 = -1.
+\]
+On the other hand, computing $P$ by multiplying the $9$ column products $C_1, C_2, \dots, C_9 \in \{+1, -1\}$ gives $P = \prod_{j=1}^9 C_j = -1$. A product of $+1$'s and $-1$'s equals $-1$ if and only if an \textbf{odd} number of factors equal $-1$. Thus an odd number of columns have product $-1$.
+\end{examplebox}
+
+\noindent\textbf{Assignment Cross-Reference (Day 7):} Problems \textbf{32, 38, 42, 43, 47, 50, 51}.
+
+\end{document}

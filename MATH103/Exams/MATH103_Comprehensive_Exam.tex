@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.8in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Header Block (B&W Printable)
+\begin{center}
+  {\small\sffamily\MakeUppercase{Institute of Analytical Machines}}\\[3pt]
+  {\LARGE\bfseries MATH 103: Fundamental Algebra}\\[5pt]
+  {\large\bfseries Comprehensive Examination}
+\end{center}
+\vspace{2pt}
+\hrule height 1pt
+\vspace{6pt}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\hspace{3em}}ll@{}}
+\textbf{Time Allowed:} & 3 Hours (180 Minutes) & \textbf{Total Marks:} & 100 Points \\
+\textbf{Format:} & Closed Book, No Calculators & \textbf{Coverage:} & 7-Day Introductory Curriculum
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\noindent\textbf{Instructions:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item Answer \textbf{all eight (8) problems}. Part~I consists of four problems worth $10$ points each ($40$ points total). Part~II consists of four problems worth $15$ points each ($60$ points total).
+  \item Show all algebraic steps, domain checks, and mathematical justifications clearly. Unsupported answers will receive partial or no credit.
+  \item Standard notations apply: $\mathbb{N} = \{1,2,3,\dots\}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, and $\mathbb{C}$.
+\end{itemize}
+\vspace{2pt}
+\hrule height 0.6pt
+\vspace{8pt}
+
+% ============================================================================
+% PART I
+% ============================================================================
+\section*{Part I: Core Techniques and Computations (40 Points)}
+
+\textbf{Problem 1 (10 points = 5 + 5)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=4pt]
+  \item Find all real numbers $x$ satisfying the equation
+  \[
+    \frac{8^x + 125^x}{20^x + 50^x} = \frac{19}{10}.
+  \]
+  \item Find all complex numbers $z$ such that
+  \[
+    (z+1)(z+3)(z+5)(z+7) = 9.
+  \]
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Problem 2 (10 points = 5 + 5)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=4pt]
+  \item Let $g(x) = \frac{3}{9^x + 3}$ for $x \in \mathbb{R}$. Evaluate the sum
+  \[
+    g\!\left(\frac{1}{2026}\right) + g\!\left(\frac{2}{2026}\right) + \cdots + g\!\left(\frac{2025}{2026}\right).
+  \]
+  \item Find all real numbers $x$ satisfying $3^x + 4^x + 5^x = 6^x$.
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Problem 3 (10 points = 5 + 5)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=4pt]
+  \item For any sequence of real numbers $A = \{a_1, a_2, a_3, \dots\}$, define $\Delta A = \{a_2 - a_1, a_3 - a_2, a_4 - a_3, \dots\}$. Suppose that every term of $\Delta(\Delta A)$ is $4$, and that $a_{10} = a_{25} = 0$. Find $a_1$.
+  \item A sequence $\{x_n\}_{n \ge 0}$ of nonzero real numbers is given by $x_0 = a$, $x_1 = b$, and
+  \[
+    x_{n+1} = \frac{1}{3}\!\left(x_{n-1} + \frac{2}{x_n}\right) \qquad \text{for all } n \ge 1.
+  \]
+  Prove that if $\{x_n\}$ is periodic, then $ab = 1$.
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Problem 4 (10 points = 5 + 5)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=4pt]
+  \item Evaluate the sum
+  \[
+    \sum_{k=1}^{2025} \frac{k^2 + k - 1}{(k+2)!}.
+  \]
+  \item Find the coefficient of $x^2$ when the product
+  \[
+    (1+x)(1+3x)(1+9x)\cdots(1+3^n x)
+  \]
+  is expanded in powers of $x$ (where $n \ge 1$ is a positive integer).
+\end{enumerate}
+
+\newpage
+
+% ============================================================================
+% PART II
+% ============================================================================
+\section*{Part II: Proofs and Extended Problem Solving (60 Points)}
+
+\textbf{Problem 5 (15 points = 7 + 8)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=6pt]
+  \item Real numbers $a, b, c$, and $d$ satisfy simultaneously
+  \[
+    a + b + c + d = 10 \qquad \text{and} \qquad a^2 + b^2 + c^2 + d^2 = 28.
+  \]
+  Determine the minimum and maximum possible values of $a$, and exhibit tuples achieving both extrema.
+  \item Let $a, b$, and $c$ be positive real numbers such that $a+b+c \le 6$ and $ab+bc+ca \ge 9$. Prove that at least two of the inequalities
+  \[
+    |a-b| \le 3, \qquad |b-c| \le 3, \qquad |c-a| \le 3
+  \]
+  are true.
+\end{enumerate}
+
+\vspace{8pt}
+\textbf{Problem 6 (15 points = 7 + 8)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=6pt]
+  \item Let $P(x) = x^n + ax + b$ ($n \ge 2$) have $n$ distinct complex roots $r_1, r_2, \dots, r_n$, with $P(1) \neq 0$ and $P(-1) \neq 0$. Express
+  \[
+    \sum_{k=1}^n \frac{1}{1 - r_k} + \sum_{k=1}^n \frac{1}{1 + r_k}
+  \]
+  in terms of $n, a$, and $b$. Hence evaluate this sum explicitly when $P(x) = x^n - 2$ (handling the parity of $n$ if necessary).
+  \item Let $n \ge 1$ be an \emph{odd} positive integer, and let $a_1, a_2, \dots, a_n$ be distinct integers. Prove that the polynomial
+  \[
+    f(x) = (x - a_1)(x - a_2)\cdots(x - a_n) + 1
+  \]
+  cannot be written as the product of two non-constant polynomials with integer coefficients.
+\end{enumerate}
+
+\vspace{8pt}
+\textbf{Problem 7 (15 points = 8 + 7)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=6pt]
+  \item Prove by mathematical induction that for every positive integer $n$,
+  \[
+    1 + \frac{1}{2^2} + \frac{1}{3^2} + \cdots + \frac{1}{n^2} < 2.
+  \]
+  \item Let $\{x_n\}_{n \ge 1}$ be a sequence of nonzero real numbers satisfying
+  \[
+    x_n = \frac{x_{n-2} x_{n-1}}{3x_{n-2} - 2x_{n-1}} \qquad \text{for all } n \ge 3.
+  \]
+  Establish necessary and sufficient conditions on $x_1$ and $x_2$ for $x_n$ to be an integer for infinitely many values of $n$.
+\end{enumerate}
+
+\vspace{8pt}
+\textbf{Problem 8 (15 points = 7 + 8)}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=6pt]
+  \item Find all ordered pairs of integers $(x,y)$ such that $x^3 + y^3 = 2(x+y)^2$.
+  \item Find all real solutions to the equation
+  \[
+    x^3 - 3x = \sqrt{2 - x}.
+  \]
+\end{enumerate}
+
+\end{document}

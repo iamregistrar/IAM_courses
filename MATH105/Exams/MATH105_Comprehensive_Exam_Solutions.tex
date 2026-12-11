@@ -1,0 +1,264 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.78in, top=0.75in, bottom=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{iamnavy}{RGB}{22,48,84}
+\definecolor{iamteal}{RGB}{28,104,116}
+\definecolor{iamcrimson}{RGB}{138,38,53}
+\definecolor{iamtint}{RGB}{243,247,252}
+\definecolor{iamgray}{RGB}{95,100,110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iamnavy,
+    urlcolor=iamteal,
+    pdftitle={MATH 105: Fundamental Combinatorics -- Comprehensive Exam Solutions},
+    pdfauthor={Institute of Analytical Machines}
+}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{iamgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{iamgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\Large\bfseries\color{iamnavy}}{}{0em}{}[\vspace{2pt}{\color{iamnavy!30}\titlerule[0.8pt]}]
+
+\newenvironment{examsol}[2]{%
+    \par\medskip\noindent\textbf{\color{iamnavy}#1}\hfill{\small\textbf{\color{iamteal}[#2]}}\par\nopagebreak\vspace{3pt}%
+}{\par\medskip}
+
+\newtcolorbox{rubric}[1][Marking Scheme]{
+    enhanced, breakable,
+    colback=iamtint,
+    colframe=iamteal!70!black,
+    coltitle=white,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=4pt, bottom=4pt,
+    fonttitle=\bfseries\footnotesize,
+    title={#1}
+}
+
+\newcommand{\ans}[1]{\ifmmode{\color{iamcrimson}#1}\else\textbf{\color{iamcrimson}#1}\fi}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+
+\setlist[itemize]{itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{itemsep=3pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{\color{iamgray}Institute of Analytical Machines}}\\[3pt]
+    {\LARGE\bfseries\color{iamnavy} MATH 105: Fundamental Combinatorics}\\[4pt]
+    {\large\color{iamteal} Comprehensive Final Examination --- Detailed Solutions \& Marking Scheme}
+\end{center}
+\vspace{4pt}
+{\color{iamnavy!40}\hrule height 1pt}
+\vspace{6pt}
+
+% ============================================================================
+\section*{Part I: Computational \& Short-Proof Problems (40 Points)}
+% ============================================================================
+
+\begin{examsol}{Problem 1 (Concatenated Even-Integer Index)}{8 Points}
+Partition the digits of $y = 0.2468101214\dots$ by the number of decimal digits in each even integer:
+\begin{itemize}
+    \item $1$-digit evens ($2, 4, 6, 8$): $4$ numbers $\times 1 = 4$ digits.
+    \item $2$-digit evens ($10, 12, \dots, 98$): $45$ numbers $\times 2 = 90$ digits.
+    \item $3$-digit evens ($100, 102, \dots, 998$): $450$ numbers $\times 3 = 1350$ digits.
+\end{itemize}
+Cumulative digits through $998$: $4 + 90 + 1350 = 1444$. Remaining digits to reach position $2026$:
+\[
+    2026 - 1444 = 582.
+\]
+Each $4$-digit even integer contributes $4$ digits. Dividing $582$ by $4$ gives $582 = 4 \times 145 + 2$. Thus the $2026^{\text{th}}$ digit is the $2^{\text{nd}}$ digit of the $146^{\text{th}}$ $4$-digit even integer. Since the first $4$-digit even integer is $1000$, the $146^{\text{th}}$ is
+\[
+    1000 + 2(146 - 1) = 1290,
+\]
+whose $2^{\text{nd}}$ digit is \ans{$2$}.
+\begin{rubric}
+Correct digit counts for $1$-, $2$-, and $3$-digit blocks ($3$ pts); exact remainder $582$ and division $145\cdot 4 + 2$ ($3$ pts); identifying $1290$ and final digit $2$ ($2$ pts).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 2 (Inclusion--Exclusion and Constrained Sums)}{8 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item Let $M(d)$ be the set of multiples of $d$ in $\{1, \dots, 1500\}$, so $|M(d)| = \lfloor 1500/d \rfloor$. Notice $\operatorname{lcm}(4,6) = 12$, $\operatorname{lcm}(4,5) = 20$, $\operatorname{lcm}(6,5) = 30$, and $\operatorname{lcm}(12,5) = 60$.
+    \begin{align*}
+        |M(4) \cup M(6)| &= \lfloor \tfrac{1500}{4}\rfloor + \lfloor \tfrac{1500}{6}\rfloor - \lfloor \tfrac{1500}{12}\rfloor = 375 + 250 - 125 = 500, \\
+        |(M(4) \cup M(6)) \cap M(5)| &= |M(20) \cup M(30)| = \lfloor \tfrac{1500}{20}\rfloor + \lfloor \tfrac{1500}{30}\rfloor - \lfloor \tfrac{1500}{60}\rfloor = 75 + 50 - 25 = 100.
+    \end{align*}
+    Subtracting yields $500 - 100 = \ans{400}$.
+
+    \item Write $x_i = 2y_i$ where each $y_i \ge 0$ is a nonnegative integer. Then $y_1 + y_2 + y_3 + y_4 = 30$. By Stars and Bars for nonnegative integers, the number of solutions is
+    \[
+        \binom{30 + 4 - 1}{4 - 1} = \binom{33}{3} = \frac{33 \cdot 32 \cdot 31}{6} = \ans{5456}.
+    \]
+\end{enumerate}
+\begin{rubric}
+Part (a): $2$ pts for $|M(4)\cup M(6)| = 500$, $2$ pts for subtracting $|M(20)\cup M(30)| = 100$. Part (b): $2$ pts for $x_i = 2y_i$ reduction, $2$ pts for $\binom{33}{3} = 5456$.
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 3 (Rotational Symmetry and Expected Color Transitions)}{8 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item Before rotational equivalence, there are $\binom{81}{2} = 3240$ pairs of black squares. Under planar rotations ($0^\circ, 90^\circ, 180^\circ, 270^\circ$), no $2$-square pair is fixed by a $90^\circ$ rotation. A pair is fixed by a $180^\circ$ rotation (orbit size $2$) iff the two squares are diametrically opposite about the center square; there are $\frac{81-1}{2} = 40$ such pairs. The remaining $3240 - 40 = 3200$ pairs lie in orbits of size $4$. Total inequivalent colorings:
+    \[
+        \frac{3200}{4} + \frac{40}{2} = 800 + 20 = \ans{820}.
+    \]
+
+    \item Label the $19$ adjacent position pairs $(i, i+1)$ for $1 \le i \le 19$, and let $I_i = 1$ if positions $i$ and $i+1$ hold balls of different colors ($0$ otherwise). The number of color transitions is $X = \sum_{i=1}^{19} I_i$. For each $i$, there are $\binom{20}{8}$ total colorings (equally likely), and $2\binom{18}{7}$ colorings with different colors in positions $i$ and $i+1$ (either RB or BR, leaving $7$ R's in the remaining $18$ slots). Thus
+    \[
+        \E[I_i] = \frac{2 \cdot 8 \cdot 12}{20 \cdot 19} = \frac{48}{95}.
+    \]
+    By Linearity of Expectation, $\E[X] = 19 \cdot \frac{48}{95} = \ans{\frac{48}{5}}$ (or $9.6$).
+\end{enumerate}
+\begin{rubric}
+Part (a): $2$ pts for identifying the $40$ orbit-2 pairs, $2$ pts for $820$. Part (b): $2$ pts for indicator setup and $\E[I_i]$, $2$ pts for Linearity of Expectation giving $48/5$.
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 4 (Cycle Colorings and Game-State Enumeration)}{8 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item Let $p_{n,k}$ be the number of proper $k$-colorings of an $n$-cycle. Coloring $n$ sectors in a line gives $k(k-1)^{n-1}$ ways; those in which sector $n$ matches sector $1$ biject with valid colorings of an $(n-1)$-cycle, giving $p_{n,k} = k(k-1)^{n-1} - p_{n-1,k}$. With $p_{3,k} = k(k-1)(k-2) = (k-1)^3 - (k-1)$, induction yields $p_{n,k} = (k-1)^n + (-1)^n(k-1)$. For $n = 8$ and $k = 5$:
+    \[
+        p_{8,5} = 4^8 + (-1)^8 \cdot 4 = 65{,}536 + 4 = \ans{65{,}540}.
+    \]
+
+    \item Every reachable state of $4 \times 6$ Chomp consists of $6$ columns of non-increasing heights $4 \ge h_1 \ge h_2 \ge \cdots \ge h_6 \ge 0$, and conversely every such staircase is reachable. Its upper-right boundary is a lattice path from $(0,4)$ to $(6,0)$ consisting of $6$ horizontal steps and $4$ vertical steps, yielding $\binom{6+4}{4} = \binom{10}{4} = \ans{210}$ states.
+\end{enumerate}
+\begin{rubric}
+Part (a): $2$ pts for cycle recurrence/formula, $2$ pts for $65{,}540$. Part (b): $2$ pts for lattice-path bijection, $2$ pts for $\binom{10}{4} = 210$.
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 5 (Difference Avoidance and Leading Digits)}{8 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item In any $7$ consecutive integers $\{k+1, \dots, k+7\}$, consider the $7$-cycle
+    \[
+        (k+1)-(k+3)-(k+5)-(k+7)-(k+2)-(k+4)-(k+6)-(k+1),
+    \]
+    where every edge connects two numbers differing by $2$ or $5$. Since the independence number of $C_7$ is $\lfloor 7/2 \rfloor = 3$, $S$ contains at most $3$ elements in any $7$ consecutive integers.
+    Furthermore, in $\{197, 198, 199, 200\}$, the pairs $\{197, 199\}$ and $\{198, 200\}$ differ by $2$, so at most $2$ elements of $S$ can lie there. Partitioning $\{1, \dots, 200\}$ into $28$ blocks of $7$ ($1$ through $196$) plus $\{197, 198, 199, 200\}$ gives
+    \[
+        |S| \le 28 \times 3 + 2 = 86.
+    \]
+    Conversely, taking $S = \{x \in \{1, \dots, 200\} : x \bmod 7 \in \{1, 2, 5\}\}$ achieves $86$: differences within $\{1,2,5\}$ are $1, 3, 4$, and across consecutive blocks of $7$ ($8-5=3$, $9-5=4$, $12-2=10$, etc.) no two elements differ by $2$ or $5$, while $\{197, 198\}$ are both included. Thus $\max |S| = \ans{86}$.
+
+    \item Multiplying by $2$ increases the number of decimal digits by either $0$ or $1$. Suppose $2^{k-1}$ has $d$ digits, so $10^{d-1} \le 2^{k-1} < 10^d$. Then $2^k$ has $d+1$ digits if and only if $10^d \le 2^k < 2 \cdot 10^d$, which holds if and only if the leftmost digit of $2^k$ is \textbf{$1$}!
+    Since $2^0 = 1$ has $1$ digit and $2^{1000}$ has $302$ digits, there are exactly $302 - 1 = 301$ digit-length increases across $k = 1, \dots, 1000$, each yielding a power starting with $1$. Including $2^0 = 1$ (which also starts with $1$) gives $301 + 1 = \ans{302}$.
+\end{enumerate}
+\begin{rubric}
+Part (a): $2$ pts for $C_7$ bound ($\le 3$ per $7$ and $\le 2$ in $\{197\dots 200\}$), $2$ pts for valid construction of size $86$. Part (b): $2$ pts for digit-increase $\iff$ leading digit $1$, $2$ pts for $302$.
+\end{rubric}
+\end{examsol}
+
+% ============================================================================
+\section*{Part II: Extended Proof Problems (60 Points)}
+% ============================================================================
+
+\begin{examsol}{Problem 6 (Pairwise Sums via the Pigeonhole Principle)}{15 Points}
+Sort the $12$ chosen integers as $1 \le x_1 < x_2 < \cdots < x_{12} \le 50$, and form all $\binom{12}{2} = 66$ ordered pairs $(x_i, x_j)$ with $i > j$. Each difference $x_i - x_j$ belongs to $\{1, 2, \dots, 49\}$.
+
+If two distinct pairs $(x_i, x_j)$ and $(x_k, x_\ell)$ satisfy $x_i - x_j = x_k - x_\ell$, then $x_i + x_\ell = x_k + x_j$. The four numbers $x_i, x_j, x_k, x_\ell$ are all distinct \emph{unless} $x_j = x_k$ (or symmetrically $x_i = x_\ell$), in which case $x_k$ is the midpoint of $(x_i, x_\ell)$, i.e., $2x_k = x_i + x_\ell$.
+
+Observe that each element $x_k$ can participate as the shared midpoint in at most one pair of colliding differences: if $2x_k = x_i + x_\ell = x_{i'} + x_{\ell'}$ for two distinct pairs $\{x_i, x_\ell\}$ and $\{x_{i'}, x_{\ell'}\}$, then $x_i + x_\ell = x_{i'} + x_{\ell'}$ immediately supplies four distinct elements!
+
+Therefore, discarding at most one pair for each of the $12$ elements eliminates all potential midpoint collisions, leaving at least
+\[
+    66 - 12 = 54
+\]
+pairs whose differences all lie in $\{1, 2, \dots, 49\}$. Since $54 > 49$, by the Pigeonhole Principle two remaining pairs must have the same difference, yielding four distinct integers $a, b, c, d$ with $a + b = c + d$. \qed
+\begin{rubric}
+$\binom{12}{2}=66$ pairs and difference range $\{1,\dots,49\}$ ($4$ pts); analysis of shared-element midpoint collisions ($6$ pts); discarding at most $12$ pairs leaving $54 > 49$ and concluding by Pigeonhole ($5$ pts).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 7 (Induction and Combinatorial Graphs)}{15 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Base Case ($n=1$):} A $2 \times 2$ chessboard with any $1 \times 1$ square removed leaves $3$ squares forming a single L-tromino.
+
+    \textbf{Inductive Step:} Assume any $2^k \times 2^k$ board with one square removed can be tiled. Given a $2^{k+1} \times 2^{k+1}$ board with one missing square, partition it into four $2^k \times 2^k$ quadrants. The missing square lies in one quadrant, which can be tiled by the induction hypothesis. Place one L-tromino in the center of the board so that it covers the single inner corner square of each of the other three quadrants. Each of those three quadrants now has exactly one covered (effectively removed) square, so by the induction hypothesis each can be tiled completely. By induction, the claim holds for all $n \ge 1$. \qed
+
+    \item \textbf{Equal Degrees:} Model participants as $n$ vertices of a simple graph $G$, with edges representing handshakes. Possible degrees lie in $\{0, 1, \dots, n-1\}$. However, degree $0$ (shook hands with nobody) and degree $n-1$ (shook hands with everybody) cannot both occur in the same graph. Thus all $n$ vertices have degrees lying in a set of at most $n-1$ values; by the Pigeonhole Principle, at least two participants have the same degree.
+
+    \textbf{Ramsey $R(3,3)=6$:} For $n=6$, color edges of $K_6$ red (handshake) or blue (card exchange). Pick any vertex $v$. Its $5$ incident edges are split into $2$ colors, so by the Generalized Pigeonhole Principle at least $\lceil 5/2 \rceil = 3$ share a color—say $vu_1, vu_2, vu_3$ are red. If any edge among $\{u_1, u_2, u_3\}$ is red, say $u_1u_2$, then $\{v, u_1, u_2\}$ is a red triangle (all shook hands). Otherwise, all three edges $u_1u_2, u_2u_3, u_1u_3$ are blue, forming a blue triangle (all exchanged cards). \qed
+\end{enumerate}
+\begin{rubric}
+Part (a): Base case ($2$ pts); quadrant division, center tromino placement, and inductive completion ($6$ pts). Part (b): Mutual exclusion of $0$ and $n-1$ + Pigeonhole ($3$ pts); $K_6$ edge-coloring argument with $\ge 3$ same-colored incident edges and triangle check ($4$ pts).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 8 (Chessboard Parity and Double Counting)}{15 Points}
+Index the squares $(i, j)$ with $1 \le i \le 2025$ and $1 \le j \le 2027$, and let $a_{i,j} \in \{0,1\}$ be the entry in $(i, j)$. Since corner $(1,1)$ is white, square $(i,j)$ is white iff $i \equiv j \pmod 2$, and black iff $i \not\equiv j \pmod 2$.
+\begin{enumerate}[label=(\alph*)]
+    \item The total number of $1$'s on the board is the sum of all $2025$ row sums:
+    \[
+        T = \sum_{i=1}^{2025} \left(\sum_{j=1}^{2027} a_{i,j}\right).
+    \]
+    Each of the $2025$ row sums is odd, and a sum of an odd number ($2025$) of odd integers is \textbf{odd}.
+
+    \item Let $R_{\text{odd}}$ be the sum of all entries in the odd-indexed rows ($i \in \{1, 3, \dots, 2025\}$), and let $C_{\text{even}}$ be the sum of all entries in the even-indexed columns ($j \in \{2, 4, \dots, 2026\}$).
+    \begin{itemize}
+        \item There are $\frac{2025+1}{2} = 1013$ odd rows, each with an odd sum, so $R_{\text{odd}}$ is the sum of $1013$ odd integers, hence \textbf{odd}.
+        \item There are $\frac{2027-1}{2} = 1013$ even columns, each with an odd sum, so $C_{\text{even}}$ is the sum of $1013$ odd integers, hence \textbf{odd}.
+    \end{itemize}
+    Consider $R_{\text{odd}} + C_{\text{even}}$:
+    \begin{itemize}
+        \item Every white square $(i,j)$ has $i, j$ of the same parity, so it lies in either an odd row and odd column (counted once in $R_{\text{odd}}$) or an even row and even column (counted once in $C_{\text{even}}$).
+        \item Every black square $(i,j)$ has $i, j$ of opposite parity: even-row odd-column squares are counted $0$ times, while odd-row even-column squares (let $B^*$ be this set) are counted twice (once in $R_{\text{odd}}$ and once in $C_{\text{even}}$).
+    \end{itemize}
+    Hence the number $W$ of white squares containing $1$ satisfies
+    \[
+        W = R_{\text{odd}} + C_{\text{even}} - 2 \sum_{(i,j)\in B^*} a_{i,j}.
+    \]
+    Since $R_{\text{odd}}$ and $C_{\text{even}}$ are both odd, $R_{\text{odd}} + C_{\text{even}}$ is even, and subtracting an even integer shows that $W$ is \textbf{even}. \qed
+\end{enumerate}
+\begin{rubric}
+Part (a): Summing $2025$ odd row sums gives odd total ($5$ pts). Part (b): Parity of $R_{\text{odd}}$ ($1013$ odd rows $\implies$ odd) and $C_{\text{even}}$ ($1013$ even cols $\implies$ odd) ($4$ pts); exact decomposition $W = R_{\text{odd}} + C_{\text{even}} - 2S(B^*)$ ($4$ pts); parity conclusion ($2$ pts).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Problem 9 (Invariants and Monovariant Termination)}{15 Points}
+\begin{enumerate}[label=(\alph*)]
+    \item Define the product invariant
+    \[
+        P = \prod_{x \text{ on board}} (x + 1).
+    \]
+    When two numbers $a$ and $b$ are erased and replaced by $c = ab + a + b$, notice that $c + 1 = (a + 1)(b + 1)$. Hence $(a+1)(b+1)$ in the product $P$ is replaced by $(c+1) = (a+1)(b+1)$, leaving $P$ completely unchanged at every step!
+    Initially, $P = \prod_{k=1}^{100} (k + 1) = 2 \cdot 3 \cdots 101 = 101!$. When only one number $N$ remains, $P = N + 1$, so $N = \ans{101! - 1}$.
+
+    \item Let $a_1, a_2, \dots, a_{50}$ denote the number of employees in each of the $50$ rooms, with $\sum_{i=1}^{50} a_i = 49$. Define the monovariant
+    \[
+        \Phi = \sum_{i=1}^{50} \binom{a_i}{2} = \sum_{i=1}^{50} \frac{a_i(a_i - 1)}{2} \in \Z_{\ge 0}.
+    \]
+    Suppose room $1$ is crowded ($a_1 \ge 10$) and its $a_1$ employees disperse to $a_1$ distinct rooms $j_1, \dots, j_{a_1}$ (all different from room $1$). Room $1$ drops to $0$ employees, decreasing $\Phi$ by $\binom{a_1}{2} \ge \binom{10}{2} = 45$. Each receiving room $j_r$ increases from $a_{j_r}$ to $a_{j_r} + 1$, increasing $\binom{a_{j_r}}{2}$ by $a_{j_r}$. Because at most $49 - a_1 \le 49 - 10 = 39$ employees live outside room $1$, the net change in $\Phi$ satisfies
+    \[
+        \Delta \Phi = \sum_{r=1}^{a_1} a_{j_r} - \binom{a_1}{2} \le 39 - 45 = -6 \le -1.
+    \]
+    Thus $\Phi$ is a nonnegative integer that strictly decreases by at least $6$ at every step, guaranteeing termination in finitely many hours. \qed
+\end{enumerate}
+\begin{rubric}
+Part (a): Identifying $P = \prod(x+1)$ and showing $c+1 = (a+1)(b+1)$ ($4$ pts); computing $101! - 1$ ($3$ pts). Part (b): Defining $\Phi = \sum \binom{a_i}{2} \in \Z_{\ge 0}$ ($3$ pts); bounding gain $\le 39$ vs loss $\ge 45$ to show $\Delta\Phi \le -6$ and finite termination ($5$ pts).
+\end{rubric}
+\end{examsol}
+
+\end{document}

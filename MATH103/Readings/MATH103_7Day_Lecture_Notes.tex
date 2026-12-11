@@ -1,0 +1,819 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Color palette
+\definecolor{iamnavy}{RGB}{20,48,82}
+\definecolor{iamslate}{RGB}{52,86,120}
+\definecolor{iamsoft}{RGB}{242,246,251}
+\definecolor{iamwarm}{RGB}{252,248,242}
+\definecolor{iamgold}{RGB}{165,112,24}
+\definecolor{iamborder}{RGB}{190,206,224}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=iamnavy,
+  urlcolor=iamslate,
+  pdftitle={MATH 103: Fundamental Algebra - 7-Day Curriculum Notes},
+  pdfauthor={Institute of Analytical Machines}
+}
+
+% Custom boxes
+\newtcolorbox{formulabox}[1][Formula Reference]{
+  enhanced,
+  breakable,
+  colback=iamsoft,
+  colframe=iamnavy,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={\textbf{#1}},
+  fonttitle=\small\sffamily,
+  coltitle=white,
+  colbacktitle=iamnavy
+}
+
+\newtcolorbox{theorybox}[1][Key Theorem / Technique]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=iamslate,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={\textbf{#1}},
+  fonttitle=\small\sffamily,
+  coltitle=iamnavy,
+  colbacktitle=iamsoft
+}
+
+\newtcolorbox{examplebox}[1][Worked Example]{
+  enhanced,
+  breakable,
+  colback=iamwarm,
+  colframe=iamgold,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={\textbf{#1}},
+  fonttitle=\small\sffamily,
+  coltitle=white,
+  colbacktitle=iamgold
+}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Title Block
+\begin{center}
+  {\small\sffamily\MakeUppercase{Institute of Analytical Machines}}\\[4pt]
+  {\LARGE\bfseries MATH 103: Fundamental Algebra}\\[6pt]
+  {\large 7-Day Comprehensive Topic-Wise Curriculum Notes}\\[4pt]
+  {\small\itshape Introductory Curriculum Guide Based on T.~Andreescu \& Z.~Feng, ``101 Problems in Algebra'' (Problems 1--50)}
+\end{center}
+\vspace{2pt}
+\hrule height 1pt
+\vspace{10pt}
+
+\section*{Course Overview, Notations, and 7-Day Syllabus}
+
+This 7-day intensive reading manual develops the core algebraic methods, proof strategies, and problem-solving heuristics underlying the complete \emph{Introductory Problems} section (Problems~1--50) of Andreescu and Feng's \emph{101 Problems in Algebra}. Each day focuses on one cohesive pillar of fundamental algebra, featuring a dedicated formula sheet, rigorous theoretical exposition, illustrative worked examples, and a direct mapping to the corresponding assignment problems.
+
+\subsection*{Standard Mathematical Notations}
+Throughout these notes and the accompanying problem sets, we follow the conventions of the textbook:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\mathbb{Z}$ & Set of all integers & $\mathbb{Q}$ & Set of rational numbers \\
+$\mathbb{Z}_n$ & Set of integers modulo $n$ & $\mathbb{R}, \mathbb{R}^+$ & Real numbers, positive real numbers \\
+$\mathbb{N}$ & Set of positive integers $\{1,2,3,\dots\}$ & $\mathbb{R}^0$ & Nonnegative real numbers $[0,\infty)$ \\
+$\mathbb{N}_0$ & Set of nonnegative integers $\{0,1,2,\dots\}$ & $\mathbb{C}$ & Set of complex numbers \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{7-Day Curriculum Map (All 50 Introductory Problems)}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cllc@{}}
+\toprule
+\textbf{Day} & \textbf{Topic} & \textbf{Introductory Problems} & \textbf{Count} \\
+\midrule
+1 & Algebraic Identities, Symmetry, and Completing the Square & 8, 26, 28, 29, 38, 39, 47 & 7 \\
+2 & Substitutions, Radical Equations, and Algebraic Systems & 10, 14, 24, 42, 45, 48, 50 & 7 \\
+3 & Functions, Monotonicity, and Functional Equations & 1, 4, 9, 15, 17, 19, 31, 36 & 8 \\
+4 & Polynomials, Roots, Vieta's Theorem, and Irreducibility & 7, 21, 32, 34, 40, 44, 49 & 7 \\
+5 & Sequences, Recurrences, and Mathematical Induction & 2, 6, 16, 20, 23, 25, 46 & 7 \\
+6 & Classical Inequalities and Algebraic Optimization & 5, 11, 27, 33, 35, 41, 43 & 7 \\
+7 & Telescoping Sums, Binomial Identities, and Diophantine Equations & 3, 12, 13, 18, 22, 30, 37 & 7 \\
+\midrule
+\textbf{Total} & \textbf{Complete Introductory Curriculum} & \textbf{Problems 1--50} & \textbf{50} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+% DAY 1
+% ============================================================================
+\section{Day 1: Algebraic Identities, Symmetry, and Completing the Square}
+
+\subsection{Conceptual Overview}
+Many seemingly intractable equations, systems, and inequalities dissolve once expressions are reorganized into canonical algebraic structures: factored differences, symmetric polynomials, or sums of squares. A recurring principle in fundamental algebra is \emph{positivity via squares}: in $\mathbb{R}$, a sum of squares vanishes if and only if every summand vanishes simultaneously.
+
+\begin{formulabox}[Day 1 Formula Reference]
+\textbf{1. Core Factorizations}
+\begin{align*}
+  a^2 - b^2 &= (a-b)(a+b), \\
+  a^3 \pm b^3 &= (a \pm b)(a^2 \mp ab + b^2), \\
+  a^n - b^n &= (a-b)(a^{n-1} + a^{n-2}b + \cdots + b^{n-1}).
+\end{align*}
+\textbf{2. Euler's Cubic Identity (Three-Variable Sum of Cubes)}
+\[
+  a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca) = \frac{1}{2}(a+b+c)\!\left[(a-b)^2+(b-c)^2+(c-a)^2\right].
+\]
+\textbf{3. Quadratic Symmetric \& Sum-of-Squares Identities}
+\begin{align*}
+  (a+b+c)^2 &= a^2+b^2+c^2 + 2(ab+bc+ca), \\
+  a^2+b^2+c^2 - ab - bc - ca &= \frac{1}{2}\!\left[(a-b)^2+(b-c)^2+(c-a)^2\right] \ge 0, \\
+  (1-a)^2 + (a-b)^2 + (b-1)^2 &= 2(1 + a^2 + b^2 - a - b - ab).
+\end{align*}
+\textbf{4. Elementary Symmetric Polynomials in Three Variables}
+\[
+  e_1 = x+y+z, \qquad e_2 = xy+yz+zx, \qquad e_3 = xyz,
+\]
+with power-sum relation $x^2+y^2+z^2 = e_1^2 - 2e_2$ and shifted product:
+\[
+  (x-1)(y-1)(z-1) = xyz - (xy+yz+zx) + (x+y+z) - 1 = e_3 - e_2 + e_1 - 1.
+\]
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Principle 1: Extracting Nonnegative Sums of Squares]
+If $A_1, A_2, \dots, A_k$ are real expressions satisfying
+\[
+  A_1^2 + A_2^2 + \cdots + A_k^2 = 0,
+\]
+then $A_1 = A_2 = \cdots = A_k = 0$.
+In cyclic or symmetric equations, adding all cyclic equations together often reveals a quadratic form in $x_1,\dots,x_n$ that can be multiplied by $2$ and rewritten as $\sum_{i=1}^n (x_i - x_{i+1})^2 = 0$ (with $x_{n+1}=x_1$), forcing $x_1 = x_2 = \cdots = x_n$.
+\end{theorybox}
+
+\begin{theorybox}[Principle 2: Cyclic Differences and Product Cancellation]
+When a cyclic chain of equations $F(a,b) = F(b,c) = F(c,a)$ is given for \emph{distinct} parameters $a,b,c$, subtracting adjacent pairs isolates differences $(a-b), (b-c), (c-a)$. Because $a,b,c$ are distinct, $(a-b)(b-c)(c-a) \neq 0$, allowing safe cancellation after multiplying the three difference equations together.
+\end{theorybox}
+
+\begin{theorybox}[Principle 3: Factoring via Linear Substitution in Euler's Identity]
+Whenever an equation has the form $m^3 + n^3 + 3k\,mn = k^3$, set $a=m$, $b=n$, and $c=-k$. Then
+\[
+  m^3 + n^3 + 3k\,mn - k^3 = a^3+b^3+c^3-3abc = \frac{1}{2}(m+n-k)\!\left[(m-n)^2+(m+k)^2+(n+k)^2\right].
+\]
+Hence the equation splits cleanly into the line $m+n=k$ and the isolated point $m=n=-k$.
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 1.1: Cyclic Sum of Squares]
+Solve the equation $x^2 + 2y^2 + z^2 - 2xy - 2yz + 2x - 4y + 2z + 3 = 0$ over $\mathbb{R}$.
+\medskip
+
+\textbf{Solution.} Group the terms into squares by completing the square successively on $x$, $y$, and $z$:
+\begin{align*}
+  x^2 + 2y^2 + z^2 - 2xy - 2yz &+ 2x - 4y + 2z + 3 \\
+  &= (x^2 - 2xy + y^2) + (y^2 - 2yz + z^2) + 2(x - 2y + z) + 3 \\
+  &= (x-y)^2 + (y-z)^2 + 2(x-y) - 2(y-z) + 3 \\
+  &= \bigl[(x-y) + 1\bigr]^2 + \bigl[(y-z) - 1\bigr]^2 + 1 = 0.
+\end{align*}
+Because $(u+1)^2 + (v-1)^2 + 1 \ge 1 > 0$ for all real $x,y,z$, there are \emph{no real solutions}. (By contrast, if the constant term were $2$ instead of $3$, the sum of two squares would vanish, forcing $x-y = -1$ and $y-z = 1$, i.e., $(x,y,z) = (t-1, t, t+1)$ for any $t \in \mathbb{R}$.)
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 1.2: Euler's Cubic Identity in Equations]
+Find all real pairs $(u,v)$ such that $u^3 + v^3 + 12uv = 64$.
+\medskip
+
+\textbf{Solution.} Rewrite $64 = 4^3$ and $12uv = -3uv(-4)$. Applying Euler's cubic identity with $a=u$, $b=v$, $c=-4$:
+\[
+  u^3 + v^3 + (-4)^3 - 3uv(-4) = \frac{1}{2}(u+v-4)\!\left[(u-v)^2 + (u+4)^2 + (v+4)^2\right] = 0.
+\]
+For real $u,v$, the bracketed sum of squares is zero if and only if $u=v=-4$. Otherwise, $u+v-4=0$. Thus all real solutions are $(u,v) = (-4,-4)$ and all pairs $(u, 4-u)$ for $u \in \mathbb{R}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 1.3: Symmetric Rational Fractions via $e_1, e_2, e_3$]
+Let $a,b,c \in \mathbb{C}$ satisfy $a+b+c = 3$, $a^2+b^2+c^2 = 5$, and $abc = 2$. Compute $\frac{1}{ab+c-2} + \frac{1}{bc+a-2} + \frac{1}{ca+b-2}$.
+\medskip
+
+\textbf{Solution.} Since $c = 3 - a - b$, each denominator factors cleanly:
+\[
+  ab + c - 2 = ab + (3 - a - b) - 2 = ab - a - b + 1 = (a-1)(b-1).
+\]
+Similarly, $bc+a-2 = (b-1)(c-1)$ and $ca+b-2 = (c-1)(a-1)$. Notice also that
+\[
+  e_2 = ab+bc+ca = \frac{(a+b+c)^2 - (a^2+b^2+c^2)}{2} = \frac{9-5}{2} = 2.
+\]
+Hence $(a-1)(b-1)(c-1) = abc - (ab+bc+ca) + (a+b+c) - 1 = 2 - 2 + 3 - 1 = 2 \neq 0$. Adding the three fractions:
+\[
+  \frac{1}{(a-1)(b-1)} + \frac{1}{(b-1)(c-1)} + \frac{1}{(c-1)(a-1)}
+  = \frac{(c-1)+(a-1)+(b-1)}{(a-1)(b-1)(c-1)} = \frac{3 - 3}{2} = 0.
+\]
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 1):} Introductory Problems \textbf{8, 26, 28, 29, 38, 39, 47}.
+
+\newpage
+
+% ============================================================================
+% DAY 2
+% ============================================================================
+\section{Day 2: Substitutions, Radical Equations, and Algebraic Systems}
+
+\subsection{Conceptual Overview}
+Direct expansion of high-degree polynomials, nested radicals, or coupled rational equations often obscures hidden structure. Strategic changes of variables reduce degree, reveal symmetry, or convert algebraic constraints into trigonometric identities.
+
+\begin{formulabox}[Day 2 Formula Reference]
+\textbf{1. Reciprocal / Palindromic Substitution}
+For $x \neq 0$, set $y = x + \frac{1}{x}$ (so $|y| \ge 2$ when $x \in \mathbb{R}$):
+\[
+  x^2 + \frac{1}{x^2} = y^2 - 2, \qquad x^3 + \frac{1}{x^3} = y^3 - 3y, \qquad x^4 + \frac{1}{x^4} = (y^2-2)^2 - 2.
+\]
+\textbf{2. Symmetric Product of Four Linear Factors}
+If four linear factors have arithmetic-progression constants $a-3d, a-d, a+d, a+3d$, pair the outer two and inner two:
+\[
+  (u-3d)(u-d)(u+d)(u+3d) = (u^2 - 9d^2)(u^2 - d^2).
+\]
+\textbf{3. Trigonometric \& Hyperbolic Substitutions}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item For $x \in [-2,2]$: set $x = 2\cos\theta$ ($\theta \in [0,\pi]$). Then $x^3 - 3x = 2\cos 3\theta$ and $\sqrt{x+2} = 2\cos\frac{\theta}{2}$.
+  \item For $x > 2$: set $x = t^2 + \frac{1}{t^2}$ ($t > 1$). Then $x^3 - 3x = t^6 + \frac{1}{t^6}$ and $\sqrt{x+2} = t + \frac{1}{t}$.
+\end{itemize}
+\textbf{4. Conjugate Rationalization}
+\[
+  \sqrt{A} - \sqrt{B} = \frac{A - B}{\sqrt{A} + \sqrt{B}} \qquad (A, B \ge 0,\; A+B > 0).
+\]
+\textbf{5. Sum-and-Difference Change of Variables}
+Set $u = x+y$ and $v = x-y$. Then $x = \frac{u+v}{2}$, $y = \frac{u-v}{2}$, and $x^2 - y^2 = uv$.
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Technique 1: Homogeneous Equations in Exponentials]
+Equations involving $p^x, q^x, (pq)^x$, or $p^{3x}, q^{3x}$ (such as $8^x, 27^x, 12^x, 18^x$) become homogeneous algebraic equations upon setting $a = p^x > 0$ and $b = q^x > 0$. Dividing by a suitable power (or factoring $a^3+b^3$) isolates the ratio $a/b = (p/q)^x$, yielding $x$ directly.
+\end{theorybox}
+
+\begin{theorybox}[Technique 2: Checking Domain and Extraneous Roots in Radical Equations]
+Whenever we square both sides of $L(x) = R(x)$ or rationalize a numerator/denominator:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+  \item Every radical $\sqrt{E(x)}$ requires $E(x) \ge 0$ in $\mathbb{R}$, and denominators must be nonzero.
+  \item Squaring $A = B$ yields $A^2 = B^2$, which introduces the branch $A = -B$ unless $A$ and $B$ are forced to share the same sign.
+  \item For range problems $x = f(a)$ over $a \in \mathbb{R}$, solving for $a^2$ in terms of $x$ gives a \emph{necessary} condition ($a^2 \ge 0$); one must also verify \emph{sufficiency} (that every candidate $x$ actually corresponds to a valid $a$ with the correct sign).
+\end{enumerate}
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 2.1: Palindromic Quartic via $y = x + 1/x$]
+Find all real roots of $x^4 - 6x^3 + 11x^2 - 6x + 1 = 0$.
+\medskip
+
+\textbf{Solution.} Since $x=0$ is not a root, divide by $x^2$:
+\[
+  \left(x^2 + \frac{1}{x^2}\right) - 6\left(x + \frac{1}{x}\right) + 11 = 0.
+\]
+Let $y = x + \frac{1}{x}$. Then $x^2 + \frac{1}{x^2} = y^2 - 2$, giving
+\[
+  (y^2 - 2) - 6y + 11 = y^2 - 6y + 9 = (y - 3)^2 = 0 \implies y = 3.
+\]
+Solving $x + \frac{1}{x} = 3$ yields $x^2 - 3x + 1 = 0$, so $x = \frac{3 \pm \sqrt{5}}{2}$ (each with multiplicity $2$).
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 2.2: Symmetric Quartet Pairing]
+Find all complex solutions to $(z+1)(z+3)(z+5)(z+7) = -15$.
+\medskip
+
+\textbf{Solution.} Shift to the midpoint $u = z + 4$. The factors become $(u-3)(u-1)(u+1)(u+3) = -15$. Pairing $(u-3)(u+3) = u^2 - 9$ and $(u-1)(u+1) = u^2 - 1$, let $w = u^2$:
+\[
+  (w - 9)(w - 1) = -15 \implies w^2 - 10w + 24 = 0 \implies (w - 4)(w - 6) = 0.
+\]
+Hence $u^2 = 4$ or $u^2 = 6$, giving $u = \pm 2, \pm\sqrt{6}$, and therefore $z \in \{-6, -2, -4-\sqrt{6}, -4+\sqrt{6}\}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 2.3: Chebyshev Trigonometric Substitution]
+Solve $x^3 - 3x = 1$ for real $x$ in $[-2, 2]$.
+\medskip
+
+\textbf{Solution.} Set $x = 2\cos\theta$ with $\theta \in [0,\pi]$. Since $4\cos^3\theta - 3\cos\theta = \cos 3\theta$, the equation becomes
+\[
+  8\cos^3\theta - 6\cos\theta = 2\cos 3\theta = 1 \implies \cos 3\theta = \frac{1}{2}.
+\]
+Because $3\theta \in [0, 3\pi]$, we have $3\theta \in \left\{\frac{\pi}{3}, \frac{5\pi}{3}, \frac{7\pi}{3}\right\}$, so $\theta \in \left\{\frac{\pi}{9}, \frac{5\pi}{9}, \frac{7\pi}{9}\right\}$. Thus the three distinct roots in $[-2,2]$ are $2\cos\frac{\pi}{9}$, $2\cos\frac{5\pi}{9}$, and $2\cos\frac{7\pi}{9}$.
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 2):} Introductory Problems \textbf{10, 14, 24, 42, 45, 48, 50}.
+
+\newpage
+
+% ============================================================================
+% DAY 3
+% ============================================================================
+\section{Day 3: Functions, Monotonicity, and Functional Equations}
+
+\subsection{Conceptual Overview}
+When an equation resists algebraic manipulation, viewing each side as a function of $x$ frequently settles existence and uniqueness in one stroke. Similarly, symmetry properties, involutions ($f(f(x))=x$), and Lipschitz-style bounds allow us to extract global information from minimal pointwise hypotheses.
+
+\begin{formulabox}[Day 3 Formula Reference]
+\textbf{1. Monotonicity Uniqueness Criterion}
+If $L(x)$ is strictly increasing and $R(x)$ is strictly decreasing on an interval $I$, then $L(x) = R(x)$ has \emph{at most one} solution in $I$.
+\medskip
+
+\textbf{2. Linear Fractional Transformations (M\"obius Maps)}
+For $f(x) = \frac{ax+b}{cx+d}$ ($c \neq 0$, $ad - bc \neq 0$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Domain: $\mathbb{R} \setminus \{-d/c\}$; \quad Range: $\mathbb{R} \setminus \{a/c\}$.
+  \item Inverse: $f^{-1}(x) = \frac{dx - b}{-cx + a}$.
+  \item Involution condition $f(f(x)) = x$: holds identically if and only if $a + d = 0$.
+\end{itemize}
+\textbf{3. Absolute Value and Max/Min Representations}
+For any real functions $r, s$:
+\[
+  \max(r, s) = \frac{r + s + |r - s|}{2}, \qquad \min(r, s) = \frac{r + s - |r - s|}{2}.
+\]
+\textbf{4. Half-Turn Symmetry and Pairing}
+If $f(x) + f(1-x) = C$ (symmetry about $(1/2, C/2)$), then for any $N \ge 2$:
+\[
+  \sum_{k=1}^{N-1} f\!\left(\frac{k}{N}\right) = \frac{N-1}{2}\,C.
+\]
+\textbf{5. Sign-Preservation Trick}
+For $a > 1$ (e.g., $a=2$), $2^t - 1$ and $t$ always share the same sign: $t(2^t - 1) \ge 0$, with equality iff $t = 0$.
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Strategy 1: Normalization in Exponential Equations]
+In an equation $\sum a_i^{\,x} = \sum b_j^{\,x}$ where $a_1 < \dots < a_m < b_1 < \dots < b_k$, divide both sides by an intermediate base (e.g., $b_1^x$). Every base on the left satisfies $(a_i/b_1) < 1$ (strictly decreasing in $x$), while every base on the right satisfies $(b_j/b_1) \ge 1$ (nondecreasing, and strictly increasing if $k \ge 2$). Guessing one solution by inspection then proves it is unique.
+\end{theorybox}
+
+\begin{theorybox}[Strategy 2: Decomposing Piecewise Linear Functions]
+Any continuous piecewise linear function on $\mathbb{R}$ with $m$ slope changes (breakpoints $x_1 < \dots < x_m$) can be written as a linear combination
+\[
+  F(x) = \sum_{i=1}^m c_i |x - x_i| + px + q,
+\]
+or built explicitly via $\max(\cdot, 0)$ terms and converted into $|r-s|$ expressions. Matching slopes and intercepts on each of the $m+1$ intervals yields a linear system for $c_1, \dots, c_m, p, q$.
+\end{theorybox}
+
+\begin{theorybox}[Strategy 3: Triangle Inequality Bridge for Contractive Functions]
+If $|f(a) - f(b)| < |a - b|$ on $[0,1]$ and boundary values $f(0) = f(1)$ are pinned, values far apart ($|a-b| > 1/2$) can be bounded by routing through the endpoints $0$ and $1$:
+\[
+  |f(a) - f(b)| = |f(a) - f(1) + f(0) - f(b)| \le |f(a) - f(1)| + |f(0) - f(b)| < (1-a) + b = 1 - (a-b).
+\]
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 3.1: Uniqueness via Monotonicity]
+Solve $3^x + 4^x = 5^x$ for $x \in \mathbb{R}$.
+\medskip
+
+\textbf{Solution.} By inspection, $x = 2$ satisfies $3^2 + 4^2 = 9 + 16 = 25 = 5^2$. Dividing the equation by $5^x > 0$ gives
+\[
+  \left(\frac{3}{5}\right)^x + \left(\frac{4}{5}\right)^x = 1.
+\]
+Since $0 < 3/5 < 1$ and $0 < 4/5 < 1$, the left-hand side is a sum of two strictly decreasing exponential functions, hence strictly decreasing on $\mathbb{R}$. Because the right-hand side is constant, $x = 2$ is the unique real solution.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 3.2: Half-Turn Symmetry Sum]
+Let $g(x) = \frac{9^x}{9^x + 3}$. Evaluate $\sum_{k=1}^{99} g\!\left(\frac{k}{100}\right)$.
+\medskip
+
+\textbf{Solution.} Compute $g(1-x)$:
+\[
+  g(1-x) = \frac{9^{1-x}}{9^{1-x} + 3} = \frac{9}{9 + 3\cdot 9^x} = \frac{3}{3 + 9^x}.
+\]
+Thus $g(x) + g(1-x) = \frac{9^x + 3}{9^x + 3} = 1$ for all $x \in \mathbb{R}$. Grouping $k$ with $100 - k$ for $k=1,\dots,49$ yields $49$ pairs summing to $1$, plus the middle term $g(1/2) = \frac{3}{3+3} = \frac{1}{2}$. Hence the sum is $49 + \frac{1}{2} = \frac{99}{2}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 3.3: Linear Fractional Involution]
+Suppose $f(x) = \frac{ax+b}{cx+d}$ ($c \neq 0$, $ad-bc \neq 0$) satisfies $f(f(x)) = x$ for $x \neq -d/c$, $f(2) = 2$, and $f(10) = 10$. Find $f(x)$ and its range.
+\medskip
+
+\textbf{Solution.} Since $f = f^{-1}$, comparing $f(x) = \frac{ax+b}{cx+d}$ with $f^{-1}(x) = \frac{dx-b}{-cx+a}$ forces $d = -a$ (the ratios match since $c \neq 0$). The fixed-point equation $f(x)=x$ becomes $cx^2 - 2ax - b = 0$, which has roots $2$ and $10$. By Vieta's formulas, $\frac{2a}{c} = 2 + 10 = 12 \implies \frac{a}{c} = 6$ and $-\frac{b}{c} = 20 \implies \frac{b}{c} = -20$. Hence
+\[
+  f(x) = \frac{6x - 20}{x - 6} = 6 + \frac{16}{x - 6},
+\]
+whose range is $\mathbb{R} \setminus \{6\}$.
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 3):} Introductory Problems \textbf{1, 4, 9, 15, 17, 19, 31, 36}.
+
+\newpage
+
+% ============================================================================
+% DAY 4
+% ============================================================================
+\section{Day 4: Polynomials, Roots, Vieta's Theorem, and Irreducibility}
+
+\subsection{Conceptual Overview}
+Polynomials bridge algebra and number theory. Vieta's formulas convert questions about roots into symmetric expressions in coefficients, while divisibility in $\mathbb{Z}[x]$ and root-value constraints yield strong irreducibility criteria and integer-coefficient bounds.
+
+\begin{formulabox}[Day 4 Formula Reference]
+\textbf{1. Vieta's Theorem}
+If $P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_0$ ($a_n \neq 0$) has complex roots $r_1, \dots, r_n$, then for $1 \le k \le n$:
+\[
+  e_k(r_1,\dots,r_n) = \sum_{1 \le i_1 < \dots < i_k \le n} r_{i_1}\cdots r_{i_k} = (-1)^k \frac{a_{n-k}}{a_n}.
+\]
+\textbf{2. Logarithmic Derivative Identity}
+If $R(x) = c\prod_{i=1}^m (x - r_i)$ has distinct roots $r_1,\dots,r_m$, then for any $x \notin \{r_1,\dots,r_m\}$:
+\[
+  \sum_{i=1}^m \frac{1}{x - r_i} = \frac{R'(x)}{R(x)}.
+\]
+\textbf{3. Newton's Power-Sum Shortcut for Degree 2 Roots}
+If $p, q$ satisfy $x^2 - sx + t = 0$, then $p^k + q^k$ satisfies the linear recurrence:
+\[
+  S_0 = 2, \qquad S_1 = s, \qquad S_{k+2} = s S_{k+1} - t S_k.
+\]
+\textbf{4. Cyclotomic Factoring of $x^n - 1$}
+\[
+  \frac{x^n - 1}{x - 1} = x^{n-1} + x^{n-2} + \cdots + x + 1 = \prod_{k=1}^{n-1} (x - \zeta_n^k), \qquad \zeta_n = e^{2\pi i/n}.
+\]
+\textbf{5. Descartes' Sign Principle (Elementary Form)}
+If $Q(x) = b_0 x^m + b_1 x^{m-1} + \cdots + b_m$ ($b_m \neq 0$) has a positive real root $r > 0$, then its coefficients cannot all have the same sign; in particular, if $b_m < 0$, there exists an index $k$ with $b_k > 0 \ge b_{k+1}$.
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Technique 1: Shifted Polynomial Expansions]
+To express $P(x)$ in powers of $y = x - c$ (for instance $y = x+1$, i.e., $c=-1$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Either replace $x = y + c$ directly and apply the Binomial Theorem (combining terms via the Hockey-Stick identity $\sum_{j=k}^m \binom{j}{k} = \binom{m+1}{k+1}$),
+  \item Or collapse $P(x)$ as a rational function first (e.g., summing a geometric progression), substitute $x = y + c$, and read off the desired coefficient from a single binomial $(y+c)^N$.
+\end{itemize}
+\end{theorybox}
+
+\begin{theorybox}[Technique 2: Proving Irreducibility in $\mathbb{Z}{[x]}$ via Root Evaluation]
+To test if $f(x) \in \mathbb{Z}[x]$ is irreducible over $\mathbb{Z}$, suppose $f(x) = p(x)q(x)$ with $\deg p, \deg q < \deg f$. Evaluating at special integers $a_i$ where $f(a_i) = \pm 1$ forces $p(a_i), q(a_i) \in \{\pm 1\}$. Since a nonzero polynomial of degree $< n$ has at most $n-1$ roots, forcing $p(a_i) + q(a_i) = 0$ (or $p(a_i) - q(a_i) = 0$) at $n$ distinct points $a_1,\dots,a_n$ implies $p + q \equiv 0$ (or $p - q \equiv 0$) identically, often yielding a contradiction on the leading coefficient or constant term.
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 4.1: Logarithmic Derivative Sum over Roots]
+Let $r_1, r_2, \dots, r_n$ be the roots of $P(x) = x^n + ax + b$ (assumed distinct, with $P(0) = b \neq 0$). Find $\sum_{i=1}^n \frac{1}{r_i}$ and $\sum_{i=1}^n \frac{1}{1 - r_i}$ (assuming $P(1) \neq 0$).
+\medskip
+
+\textbf{Solution.} By the logarithmic derivative identity, $\sum_{i=1}^n \frac{1}{x - r_i} = \frac{P'(x)}{P(x)}$, where $P'(x) = nx^{n-1} + a$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Setting $x = 0$: $\sum_{i=1}^n \frac{1}{-r_i} = \frac{P'(0)}{P(0)} = \frac{a}{b}$, so $\sum_{i=1}^n \frac{1}{r_i} = -\frac{a}{b}$ (matching Vieta's ratio $-a_1/a_0$).
+  \item Setting $x = 1$: $\sum_{i=1}^n \frac{1}{1 - r_i} = \frac{P'(1)}{P(1)} = \frac{n + a}{1 + a + b}$.
+\end{itemize}
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 4.2: Polynomial Divisibility and Lucas-Type Recurrences]
+Find all integer pairs $(a,b)$ such that $x^2 - x - 1$ divides $ax^5 + bx^4 + 1$.
+\medskip
+
+\textbf{Solution.} Let $p, q$ be the roots of $x^2 - x - 1 = 0$, so $p+q=1$, $pq=-1$. Since $ap^5 + bp^4 = -1$ and $aq^5 + bq^4 = -1$, multiplying by $q^4$ and $p^4$ respectively (using $(pq)^4 = 1$) gives
+\[
+  ap + b = -q^4, \qquad aq + b = -p^4.
+\]
+Subtracting gives $a(p-q) = p^4 - q^4$, so
+\[
+  a = \frac{p^4 - q^4}{p-q} = (p^2+q^2)(p+q).
+\]
+Since $p^2+q^2 = (p+q)^2 - 2pq = 1 + 2 = 3$, we obtain $a = 3 \cdot 1 = 3$. Then $b = -q^4 - ap$, or symmetrically $-b = \frac{p^5 - q^5}{p-q} = p^4 + p^3q + p^2q^2 + pq^3 + q^4 = (p^4+q^4) - (p^2+q^2) + 1$. Since $p^4+q^4 = 3^2 - 2(-1)^2 = 7$, we get $-b = 7 - 3 + 1 = 5$, so $b = -5$. Check: $(3x^3 - 2x^2 + x - 1)(x^2 - x - 1) = 3x^5 - 5x^4 + 1$.
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 4):} Introductory Problems \textbf{7, 21, 32, 34, 40, 44, 49}.
+
+\newpage
+
+% ============================================================================
+% DAY 5
+% ============================================================================
+\section{Day 5: Sequences, Recurrences, and Mathematical Induction}
+
+\subsection{Conceptual Overview}
+Sequences governed by recurrence relations can rarely be solved by blind iteration alone. Successful analysis combines pattern discovery and induction with structural transformations: finite differences, reciprocal linearization, invariant/monovariant quantities, and auxiliary geometric sequences.
+
+\begin{formulabox}[Day 5 Formula Reference]
+\textbf{1. Finite Difference Operators}
+For $A = \{a_1, a_2, a_3, \dots\}$, define $\Delta A = \{a_2 - a_1, a_3 - a_2, \dots\}$ and $\Delta^2 A = \Delta(\Delta A)$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item If $\Delta^2 A$ is a constant sequence $\{c, c, \dots\}$, then $a_n$ is a quadratic polynomial in $n$ with leading coefficient $\frac{c}{2}$:
+  \[
+    a_n = a_1 + (n-1)(\Delta A)_1 + \frac{c}{2}(n-1)(n-2).
+  \]
+\end{itemize}
+\textbf{2. Reciprocal Linearization of Rational Recurrences}
+For $x_n = \frac{x_{n-2}x_{n-1}}{2x_{n-2} - x_{n-1}}$ ($x_k \neq 0$), invert both sides ($y_n = 1/x_n$):
+\[
+  y_n = \frac{2}{x_{n-1}} - \frac{1}{x_{n-2}} = 2y_{n-1} - y_{n-2} \implies y_n - y_{n-1} = y_{n-1} - y_{n-2},
+\]
+so $\{y_n\}$ is an arithmetic progression!
+\medskip
+
+\textbf{3. Triangular-Number Sum}
+\[
+  1 + 2 + \cdots + (n-1) = \frac{n(n-1)}{2}.
+\]
+\textbf{4. Constructive Unit-Fraction Splitting (for $n \mapsto n+3$ Induction)}
+\[
+  \frac{1}{a^2} = \frac{1}{(2a)^2} + \frac{1}{(2a)^2} + \frac{1}{(2a)^2} + \frac{1}{(2a)^2}.
+\]
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Principle 1: Variants of Mathematical Induction]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Strong / Multi-Step Induction:} When $P(k+1)$ depends on $P(k)$ and $P(k-1)$, verify two base cases ($n=0,1$) and assume both $P(k-1)$ and $P(k)$ in the inductive step.
+  \item \textbf{Modulo-Step Constructive Induction:} To prove a constructive statement for all $n \ge n_0$ using an operation that increases $n$ by $d$ (e.g., $d=3$), prove $d$ consecutive base cases ($n_0, n_0+1, \dots, n_0+d-1$) and show $P(k) \implies P(k+d)$.
+\end{itemize}
+\end{theorybox}
+
+\begin{theorybox}[Principle 2: Invariants and Monovariants]
+To prove a state cannot return to its initial configuration under repeated operations:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Identify a quantity $S$ (often a sum, sum of squares, or product) determined by the state.
+  \item Show $S$ is strictly monotonic (a \emph{monovariant}): e.g., $S$ strictly increases on the first step and never decreases thereafter ($S_0 < S_1 \le S_2 \le \cdots$). Then $S_k > S_0$ for all $k \ge 1$, making return impossible.
+\end{itemize}
+\end{theorybox}
+
+\begin{theorybox}[Principle 3: Auxiliary Sequences and Periodicity]
+When a sequence $\{x_n\}$ is periodic, any quantity $y_n = g(x_{n-1}, x_n)$ is also periodic (hence bounded, and takes finitely many values). If $y_{n+1} = r\,y_n$ with $|r| \neq 1$ (e.g., $r = 1/2$), the only periodic geometric sequence with $r = 1/2$ is identically zero ($y_n = 0$ for all $n$).
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 5.1: Finite Differences with Zeroes]
+Let $A = \{a_1, a_2, \dots\}$ satisfy $\Delta(\Delta A) = \{2, 2, 2, \dots\}$ and $a_5 = a_{17} = 0$. Compute $a_1$.
+\medskip
+
+\textbf{Solution.} Because the second differences are identically $c = 2$, $a_n$ is a quadratic polynomial in $n$ with leading coefficient $\frac{c}{2} = 1$. Since $a_5 = a_{17} = 0$, $5$ and $17$ are the roots of this quadratic:
+\[
+  a_n = 1 \cdot (n - 5)(n - 17).
+\]
+Substituting $n = 1$ gives $a_1 = (-4)(-16) = 64$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 5.2: Monovariant Sum of Squares]
+Suppose numbers on a blackboard are transformed by replacing any two numbers $a, b$ with $a + b$ and $a - b$. If initially the numbers are not all zero, can we return to the same multiset after $k \ge 1$ operations?
+\medskip
+
+\textbf{Solution.} Let $S$ be the sum of the squares of all numbers on the board. Replacing $(a,b)$ by $(a+b, a-b)$ changes $a^2+b^2$ to $(a+b)^2 + (a-b)^2 = 2(a^2+b^2) \ge a^2+b^2$, with strict inequality whenever $(a,b) \neq (0,0)$. If at least one nonzero number is chosen on the first step (wait—if two zeros are chosen, $S$ stays fixed; if the problem requires replacing nonzero numbers, or once any nonzero number participates, $S$ strictly increases). Thus $S$ is nondecreasing and strictly increases whenever a nonzero pair is selected, precluding a cycle with a non-trivial move.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 5.3: Periodicity via Auxiliary Sequence]
+Suppose a nonzero real sequence $\{x_n\}_{n\ge 0}$ satisfies $x_{n+1} = \frac{1}{3}\!\left(x_{n-1} + \frac{2}{x_n}\right)$ with $x_0 = a$, $x_1 = b$. Show that if $\{x_n\}$ is periodic, then $ab = 1$.
+\medskip
+
+\textbf{Solution.} Multiply by $3x_n$: $3x_n x_{n+1} = x_{n-1}x_n + 2$, so
+\[
+  3(x_n x_{n+1} - 1) = x_{n-1}x_n - 1.
+\]
+Setting $y_n = x_{n-1}x_n - 1$, we have $y_n = 3y_{n+1}$, i.e., $y_{n+1} = \frac{1}{3}y_n$. Because $\{x_n\}$ is periodic, $\{y_n\}$ is also periodic. Yet $y_{n+k} = 3^{-k} y_n$; periodicity ($y_{n+T} = y_n$ for some $T \ge 1$) forces $y_n = 3^{-T}y_n \implies y_n = 0$ for all $n \ge 1$. Hence $ab = x_0x_1 = y_1 + 1 = 1$.
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 5):} Introductory Problems \textbf{2, 6, 16, 20, 23, 25, 46}.
+
+\newpage
+
+% ============================================================================
+% DAY 6
+% ============================================================================
+\section{Day 6: Classical Inequalities and Algebraic Optimization}
+
+\subsection{Conceptual Overview}
+Classical inequalities turn optimization and bounding questions into clean algebraic verification. Equally important are \emph{telescoping inequality chains} and \emph{induction strengthening}—making an inequality slightly stronger so that the inductive step closes.
+
+\begin{formulabox}[Day 6 Formula Reference]
+\textbf{1. AM--GM Inequality (Standard and Weighted)}
+For $x_1, \dots, x_n \ge 0$:
+\[
+  \frac{x_1 + x_2 + \cdots + x_n}{n} \ge (x_1 x_2 \cdots x_n)^{1/n},
+\]
+with equality iff $x_1 = x_2 = \cdots = x_n$. More generally, if $w_1,\dots,w_n > 0$ with $\sum_{i=1}^n w_i = W$:
+\[
+  \frac{w_1 x_1 + \cdots + w_n x_n}{W} \ge \left(x_1^{w_1} \cdots x_n^{w_n}\right)^{1/W}.
+\]
+\textbf{2. Cauchy--Schwarz Inequality}
+For all $a_i, b_i \in \mathbb{R}$:
+\[
+  (a_1^2 + \cdots + a_n^2)(b_1^2 + \cdots + b_n^2) \ge (a_1b_1 + \cdots + a_nb_n)^2,
+\]
+with equality iff $(a_1,\dots,a_n)$ and $(b_1,\dots,b_n)$ are proportional.
+\medskip
+
+\textbf{3. RMS--AM Inequality} (setting $b_i = 1$ in Cauchy--Schwarz)
+\[
+  \sqrt{\frac{x_1^2 + \cdots + x_k^2}{k}} \ge \frac{x_1 + \cdots + x_k}{k} \iff x_1^2 + \cdots + x_k^2 \ge \frac{(x_1 + \cdots + x_k)^2}{k}.
+\]
+\textbf{4. Central Binomial Bounds}
+\[
+  \binom{2n}{n} < \sum_{k=0}^{2n} \binom{2n}{k} = 4^n \quad (n \ge 1), \qquad \text{so } \binom{2n}{n}^{1/n} < 4.
+\]
+\textbf{5. Radical Telescoping Bounds for $1/\sqrt{k}$}
+\[
+  2\bigl(\sqrt{k+1} - \sqrt{k}\bigr) = \frac{2}{\sqrt{k+1}+\sqrt{k}} < \frac{1}{\sqrt{k}} < \frac{2}{\sqrt{k}+\sqrt{k-1}} = 2\bigl(\sqrt{k} - \sqrt{k-1}\bigr).
+\]
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Technique 1: Isolating One Variable via RMS--AM]
+Given symmetric constraints $\sum_{i=1}^n x_i = S$ and $\sum_{i=1}^n x_i^2 = Q$, to find the extreme values of a single variable $x_1$, isolate $x_1$ and apply RMS--AM to the remaining $n-1$ variables:
+\[
+  Q - x_1^2 = \sum_{i=2}^n x_i^2 \ge \frac{\left(\sum_{i=2}^n x_i\right)^2}{n-1} = \frac{(S - x_1)^2}{n-1}.
+\]
+This produces a quadratic inequality in $x_1$ alone, with equality achieved when $x_2 = x_3 = \cdots = x_n = \frac{S-x_1}{n-1}$.
+\end{theorybox}
+
+\begin{theorybox}[Technique 2: Strengthening the Induction Hypothesis]
+Suppose we want to prove $P_n < f(n)$ by induction, but $\frac{f(k)}{f(k+1)}$ is smaller than the step factor $c_k$, causing the induction to fail. Replacing $f(n)$ by a slightly tighter upper bound $g(n) < f(n)$ (for example, $\frac{1}{\sqrt{3n+1}}$ instead of $\frac{1}{\sqrt{3n}}$) often makes $g(k)\cdot c_k < g(k+1)$ hold cleanly!
+\end{theorybox}
+
+\begin{theorybox}[Technique 3: Weighted AM--GM Optimization without Calculus]
+To maximize $x^p (1-x)^q$ on $(0,1)$ for positive integers $p, q$, rescale the factors so that their weighted sum is independent of $x$. Writing
+\[
+  \left(\frac{x}{p}\right)^p \left(\frac{1-x}{q}\right)^q,
+\]
+the sum of $p$ copies of $\frac{x}{p}$ and $q$ copies of $\frac{1-x}{q}$ is $p\cdot\frac{x}{p} + q\cdot\frac{1-x}{q} = 1$. Applying AM--GM to these $p+q$ positive terms yields
+\[
+  \left(\frac{x}{p}\right)^p \left(\frac{1-x}{q}\right)^q \le \left(\frac{1}{p+q}\right)^{p+q} \implies x^p(1-x)^q \le \frac{p^p q^q}{(p+q)^{p+q}},
+\]
+with equality iff $\frac{x}{p} = \frac{1-x}{q}$, i.e., $x = \frac{p}{p+q}$.
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 6.1: RMS--AM Single-Variable Extremum]
+Real numbers $a, b, c, d$ satisfy $a+b+c+d = 6$ and $a^2+b^2+c^2+d^2 = 12$. Find the maximum and minimum possible values of $a$.
+\medskip
+
+\textbf{Solution.} By RMS--AM on $b, c, d$:
+\[
+  12 - a^2 = b^2 + c^2 + d^2 \ge \frac{(b+c+d)^2}{3} = \frac{(6-a)^2}{3}.
+\]
+Multiplying by $3$: $36 - 3a^2 \ge 36 - 12a + a^2 \implies 4a^2 - 12a \le 0 \implies 4a(a-3) \le 0$, so $0 \le a \le 3$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item $a = 0$ is achieved when $b=c=d=2$ ($0+2+2+2=6$, $0+4+4+4=12$).
+  \item $a = 3$ is achieved when $b=c=d=1$ ($3+1+1+1=6$, $9+1+1+1=12$).
+\end{itemize}
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 6.2: Telescoping Inequality Bound]
+Prove that $18 < \sum_{k=1}^{99} \frac{1}{\sqrt{k}} < 19$.
+\medskip
+
+\textbf{Solution.} For the lower bound, use $\frac{1}{\sqrt{k}} > 2(\sqrt{k+1}-\sqrt{k})$ for $k=1,\dots,99$:
+\[
+  \sum_{k=1}^{99} \frac{1}{\sqrt{k}} > 2\sum_{k=1}^{99}(\sqrt{k+1}-\sqrt{k}) = 2(\sqrt{100} - 1) = 18.
+\]
+For the upper bound, keep $k=1$ separately and use $\frac{1}{\sqrt{k}} < 2(\sqrt{k}-\sqrt{k-1})$ for $k=2,\dots,99$:
+\[
+  \sum_{k=1}^{99} \frac{1}{\sqrt{k}} < 1 + 2\sum_{k=2}^{99}(\sqrt{k}-\sqrt{k-1}) = 1 + 2(\sqrt{99} - 1) = 2\sqrt{99} - 1 < 2(10) - 1 = 19.
+\]
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 6):} Introductory Problems \textbf{5, 11, 27, 33, 35, 41, 43}.
+
+\newpage
+
+% ============================================================================
+% DAY 7
+% ============================================================================
+\section{Day 7: Telescoping Sums, Binomial Identities, and Diophantine Equations}
+
+\subsection{Conceptual Overview}
+Our final day synthesizes algebraic manipulation with discrete summation and integer arithmetic: collapsing sums via telescoping factorizations, exploiting binomial symmetry and generating-product identities, solving integer equations via discriminant/bounding arguments, and proving irrationality through integer-preserving conjugate recurrences.
+
+\begin{formulabox}[Day 7 Formula Reference]
+\textbf{1. Telescoping Sum Principle}
+\[
+  \sum_{k=m}^N \bigl(F(k) - F(k+1)\bigr) = F(m) - F(N+1).
+\]
+\textbf{2. Binomial Theorem and Pascal Identities}
+\begin{align*}
+  (x+y)^n &= \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k, \qquad \sum_{k=0}^n \binom{n}{k} = 2^n, \\
+  \binom{n}{k} + \binom{n}{k+1} &= \binom{n+1}{k+1}, \qquad \sum_{j=r}^n \binom{j}{r} = \binom{n+1}{r+1}.
+\end{align*}
+\textbf{3. Symmetric Binomial Tail Sum}
+Since $\binom{2n}{n-k} = \binom{2n}{n+k}$:
+\[
+  \sum_{k=0}^n \binom{2n}{n-k} = \sum_{k=0}^n \binom{2n}{k} = \frac{1}{2}\left[\sum_{k=0}^{2n} \binom{2n}{k} + \binom{2n}{n}\right] = 2^{2n-1} + \frac{1}{2}\binom{2n}{n}.
+\]
+\textbf{4. Conjugate Recurrence Identity ($b \neq 0$)}
+If $N = b + b^{-1}$, then $S_m = b^m + b^{-m}$ satisfies:
+\[
+  S_0 = 2, \qquad S_1 = N, \qquad S_{m+1} = N \cdot S_m - S_{m-1}.
+\]
+In particular, if $N \in \mathbb{Q}$, then $b^m + b^{-m} \in \mathbb{Q}$ for every $m \in \mathbb{N}$.
+\end{formulabox}
+
+\subsection{Theory and Proof Strategies}
+
+\begin{theorybox}[Strategy 1: Diophantine Equations via Discriminant Bounding]
+To solve a polynomial Diophantine equation $P(x,y) = 0$ over $\mathbb{Z}$ that is quadratic in one variable (say $A(y)x^2 + B(y)x + C(y) = 0$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+  \item First check degenerate cases where $A(y) = 0$ (or a common factor vanishes, e.g., $x+y=0$ in $x^3+y^3=(x+y)^2$).
+  \item For $A(y) \neq 0$, real solutions require $\Delta_x = B(y)^2 - 4A(y)C(y) \ge 0$. When $\Delta_y$ is a concave-down quadratic in $y$, this restricts $y$ to a finite interval of integers that can be tested directly.
+\end{enumerate}
+\end{theorybox}
+
+\begin{theorybox}[Strategy 2: Diophantine Bounds via Ordering and Reciprocals]
+For symmetric positive integer equations such as $x_1 x_2 \cdots x_n = x_1 + x_2 + \cdots + x_n$, assume $1 \le x_1 \le x_2 \le \cdots \le x_n$ without loss of generality. Bounding $x_1+\cdots+x_n \le n x_n$ gives $x_1\cdots x_{n-1} \le n$, or dividing by $x_1\cdots x_n$ gives $1 = \sum_{i=1}^n \frac{1}{\prod_{j\neq i} x_j} \le \frac{n-2}{x_{n-1}x_n} + \frac{1}{x_n} + \frac{1}{x_{n-1}}$, sharply capping the largest variables.
+\end{theorybox}
+
+\begin{theorybox}[Strategy 3: Generating Products for Digit Functions]
+To sum a multiplicative function $p(n)$ over all $d$-digit numbers (including leading zeros adjusted appropriately), factor the sum as $\prod_{j=1}^d \left(\sum_{\text{digit } c} w(c)\right)$. Notice that ``ignoring zeros'' in a product of nonzero digits is algebraically equivalent to replacing the digit $0$ by weight $1$ in the factor $(w(0) + w(1) + \cdots + w(9))^d$, and subtracting the $00\cdots 0$ contribution at the end.
+\end{theorybox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Worked Example 7.1: Factorial Telescoping Sum]
+Evaluate $\displaystyle\sum_{k=1}^{n} \frac{k}{(k+1)!}$.
+\medskip
+
+\textbf{Solution.} Write $k = (k+1) - 1$:
+\[
+  \frac{k}{(k+1)!} = \frac{(k+1)-1}{(k+1)!} = \frac{1}{k!} - \frac{1}{(k+1)!}.
+\]
+Summing from $k=1$ to $n$ telescopes to $\frac{1}{1!} - \frac{1}{(n+1)!} = 1 - \frac{1}{(n+1)!}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 7.2: Discriminant Bounding for a Diophantine Equation]
+Find all integer pairs $(x,y)$ satisfying $x^2 + xy + y^2 = x + y$.
+\medskip
+
+\textbf{Solution.} Rewrite as a quadratic in $x$: $x^2 + (y-1)x + (y^2 - y) = 0$. For $x \in \mathbb{R}$, the discriminant must be nonnegative:
+\[
+  \Delta = (y-1)^2 - 4(y^2 - y) = -3y^2 + 2y + 1 = (1-y)(3y+1) \ge 0.
+\]
+Hence $-\frac{1}{3} \le y \le 1$. Since $y \in \mathbb{Z}$, we must have $y \in \{0, 1\}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item If $y=0$: $x^2 - x = 0 \implies x \in \{0, 1\}$.
+  \item If $y=1$: $x^2 = 0 \implies x = 0$.
+\end{itemize}
+Thus the integer solutions are $(0,0)$, $(1,0)$, and $(0,1)$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 7.3: Irrationality via Conjugate Recurrence]
+Let $\alpha > 0$ be an irrational number and let $n \ge 3$ be an odd integer. Prove that
+\[
+  \left(\sqrt{\alpha^2+1}+\alpha\right)^{1/n} - \left(\sqrt{\alpha^2+1}-\alpha\right)^{1/n}
+\]
+is irrational.
+\medskip
+
+\textbf{Solution.} Let $b = (\sqrt{\alpha^2+1}+\alpha)^{1/n} > 0$. Since $(\sqrt{\alpha^2+1}+\alpha)(\sqrt{\alpha^2+1}-\alpha) = 1$, the second term is $b^{-1}$, so the given number is $r = b - b^{-1}$. Define $T_m = b^m + (-1)^m b^{-m}$ for $m \ge 0$. Notice that $T_0 = 2$ and $T_1 = b - b^{-1} = r$. Moreover, for every $m \ge 1$,
+\begin{align*}
+  r\,T_m &= (b - b^{-1})\bigl(b^m + (-1)^m b^{-m}\bigr) \\
+  &= b^{m+1} - b^{m-1} + (-1)^m b^{-(m-1)} - (-1)^m b^{-(m+1)} \\
+  &= \bigl(b^{m+1} + (-1)^{m+1} b^{-(m+1)}\bigr) - \bigl(b^{m-1} + (-1)^{m-1} b^{-(m-1)}\bigr) \\
+  &= T_{m+1} - T_{m-1},
+\end{align*}
+so $T_{m+1} = r\,T_m + T_{m-1}$. Suppose for contradiction that $r \in \mathbb{Q}$. Since $T_0, T_1 \in \mathbb{Q}$, induction on $m$ shows that $T_m \in \mathbb{Q}$ for all $m \ge 0$. In particular, because $n$ is odd,
+\[
+  T_n = b^n - b^{-n} = \bigl(\sqrt{\alpha^2+1}+\alpha\bigr) - \bigl(\sqrt{\alpha^2+1}-\alpha\bigr) = 2\alpha \in \mathbb{Q},
+\]
+contradicting the irrationality of $\alpha$. Therefore $r$ is irrational.
+\end{examplebox}
+
+\textbf{Assigned Practice (Day 7):} Introductory Problems \textbf{3, 12, 13, 18, 22, 30, 37}.
+
+\end{document}

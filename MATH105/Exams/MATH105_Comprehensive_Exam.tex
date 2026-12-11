@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.8in, top=0.75in, bottom=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\hrule height 0.6pt]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\mbox{\normalfont\textbf{[#1 pts]}}}}
+
+\setlist[enumerate]{leftmargin=1.8em, itemsep=7pt, topsep=4pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{Institute of Analytical Machines}}\\[3pt]
+    {\LARGE\bfseries MATH 105: Fundamental Combinatorics}\\[4pt]
+    {\large\bfseries Comprehensive Final Examination}
+\end{center}
+\vspace{4pt}
+\hrule height 1pt
+\vspace{6pt}
+
+\noindent
+{\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r@{}}
+\textbf{Duration:} 3 Hours (180 Minutes) & \textbf{Total Marks:} 100 Points \\
+\textbf{Materials:} Closed-book; no calculators or electronic devices & \textbf{Instructions:} Show all reasoning clearly.
+\end{tabular*}
+}
+\vspace{6pt}
+\hrule height 0.6pt
+\vspace{6pt}
+
+\noindent\textit{Read all problems carefully. Part I tests rapid combinatorial modeling and exact enumeration (40 points). Part II requires complete, rigorous mathematical proofs (60 points).}
+
+% ============================================================================
+\section*{Part I: Computational \& Short-Proof Problems (5 $\times$ 8 = 40 Points)}
+% ============================================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Concatenated Even-Integer Index} \pts{8} \\
+    Consider the decimal expansion
+    \[
+        y = 0.24681012141618\dots
+    \]
+    obtained by concatenating all positive even integers ($2, 4, 6, 8, 10, 12, \dots$) in increasing order after the decimal point. Determine the $2026^{\text{th}}$ digit to the right of the decimal point. Show your block calculations clearly.
+
+    \item \textbf{Inclusion--Exclusion and Constrained Sums} \pts{8}
+    \begin{enumerate}[label=(\alph*)]
+        \item How many positive integers not exceeding $1500$ are divisible by $4$ or $6$, but not divisible by $5$? \pts{4}
+        \item How many ordered quadruples $(x_1, x_2, x_3, x_4)$ of nonnegative \emph{even} integers satisfy $x_1 + x_2 + x_3 + x_4 = 60$? \pts{4}
+    \end{enumerate}
+
+    \item \textbf{Rotational Symmetry and Expected Color Transitions} \pts{8}
+    \begin{enumerate}[label=(\alph*)]
+        \item Two squares of a $9 \times 9$ square grid are painted black, and the remaining $79$ squares are painted white. Two colorings are considered equivalent if one can be obtained from the other by a rotation in the plane of the grid. How many inequivalent colorings exist? \pts{4}
+        \item Eight indistinguishable red balls and twelve indistinguishable blue balls are arranged uniformly at random in a row of $20$ positions. Find the expected number of pairs of adjacent positions occupied by balls of different colors. \pts{4}
+    \end{enumerate}
+
+    \item \textbf{Cycle Colorings and Game-State Enumeration} \pts{8}
+    \begin{enumerate}[label=(\alph*)]
+        \item A regular octagon $A_1A_2\dots A_8$ with center $O$ is partitioned into eight triangular sectors $OA_iA_{i+1}$ ($1 \le i \le 8$, with $A_9 = A_1$). In how many ways can these eight sectors be colored using $5$ distinct colors so that any two adjacent sectors receive different colors? \pts{4}
+        \item In a game of \textit{Chomp} played on a $4 \times 6$ rectangular grid of $24$ unit squares, each move chooses a remaining square and removes it along with all squares above it and to its right. How many subsets of the $24$ squares can appear as the remaining board at some point in a game (including the full $4 \times 6$ board and the empty board)? \pts{4}
+    \end{enumerate}
+
+    \item \textbf{Difference Avoidance and Leading Digits} \pts{8}
+    \begin{enumerate}[label=(\alph*)]
+        \item Let $S \subseteq \{1, 2, \dots, 200\}$ be a subset such that no two elements of $S$ differ by $2$ or $5$. Determine the maximum possible number of elements in $S$, and justify both your upper bound and your construction. \pts{4}
+        \item Given that $2^{1000}$ has $302$ decimal digits, how many integers in the set $\{2^0, 2^1, 2^2, \dots, 2^{1000}\}$ have $1$ as their leftmost (leading) decimal digit? \pts{4}
+    \end{enumerate}
+\end{enumerate}
+
+% ============================================================================
+\section*{Part II: Extended Proof Problems (4 $\times$ 15 = 60 Points)}
+% ============================================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, start=6]
+    \item \textbf{Pairwise Sums via the Pigeonhole Principle} \pts{15} \\
+    Prove that among any $12$ distinct integers selected from $\{1, 2, \dots, 50\}$, there exist four distinct integers $a, b, c, d$ such that
+    \[
+        a + b = c + d.
+    \]
+
+    \item \textbf{Induction and Combinatorial Graphs} \pts{15}
+    \begin{enumerate}[label=(\alph*)]
+        \item Prove by mathematical induction on $n \ge 1$ that if any single $1 \times 1$ square is removed from a $2^n \times 2^n$ chessboard, the remaining $4^n - 1$ squares can be tiled using L-shaped trominoes (each covering $3$ unit squares in a $2 \times 2$ block minus one corner). \pts{8}
+        \item At a symposium with $n \ge 2$ participants, some pairs shake hands (no one shakes hands with themselves or more than once with the same person). Prove that at least two participants shook the exact same number of hands. Furthermore, if $n = 6$ and every pair either shook hands or exchanged business cards (exclusively), prove there exist three participants who pairwise all shook hands or pairwise all exchanged business cards. \pts{7}
+    \end{enumerate}
+
+    \item \textbf{Chessboard Parity and Double Counting} \pts{15} \\
+    Each square of a $2025 \times 2027$ chessboard contains either $0$ or $1$ such that the sum of the entries in every row is odd and the sum of the entries in every column is odd. The board is colored in standard alternating black-and-white fashion so that the four corner squares are white.
+    \begin{enumerate}[label=(\alph*)]
+        \item Prove that the total number of $1$'s on the entire board is odd. \pts{5}
+        \item Prove that the number of \emph{white} squares containing $1$ is even. \pts{10}
+    \end{enumerate}
+
+    \item \textbf{Invariants and Monovariant Termination} \pts{15}
+    \begin{enumerate}[label=(\alph*)]
+        \item Initially, the integers $1, 2, \dots, 100$ are written on a whiteboard. At each step, you erase any two integers $a$ and $b$ from the board and write the single integer $ab + a + b$ in their place. After $99$ steps, a single integer $N$ remains. Determine the exact value of $N$ and prove that it is independent of the choices made. \pts{7}
+        \item An office building has $50$ rooms and $49$ employees. A room is called \textit{crowded} if it currently contains at least $10$ employees. Every hour, all employees in some crowded room have a disagreement and each moves to a different room in the building. Prove that this process must eventually terminate (so that no crowded room remains) after finitely many hours. \pts{8}
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}
