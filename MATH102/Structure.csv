@@ -1,6 +1,6 @@
 Category,Order,Title,Duration((hr),Grade,Category_Weight,Description,External_links
 Assignment,1,Assignment,,100,0.1,,
-Exam,1,Midterms,2,120,0.9,,
-Exam,2,Final1,2,180,0.9,,
-Exam,3,Final2,4,280,0.9,,
+Exam,1,Midterms,2,120,0.9,,Exams/Exam1.pdf; Exams/Exam1_sol.pdf
+Exam,2,Final1,2,180,0.9,,Exams/Exam2.pdf; Exams/Exam2_sol.pdf
+Exam,3,Final2,4,280,0.9,,Exams/Exam3.pdf; Exams/Exam3_sol.pdf
 Resources,,,,,,MIT6.043J: Mathematics for Computer Science,https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
