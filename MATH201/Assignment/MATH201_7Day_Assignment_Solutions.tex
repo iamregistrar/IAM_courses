@@ -1,0 +1,570 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.72in, top=0.7in, bottom=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{iamnavy}{RGB}{20,48,82}
+\definecolor{iamteal}{RGB}{26,102,116}
+\definecolor{iamcrimson}{RGB}{138,38,53}
+\definecolor{iamtint}{RGB}{243,247,252}
+\definecolor{iamgray}{RGB}{95,100,110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iamnavy,
+    urlcolor=iamteal,
+    pdftitle={MATH 201: Linear Algebra -- 7-Day Assignment Solutions},
+    pdfauthor={Institute of Analytical Machines}
+}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{iamgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{iamgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\Large\bfseries\color{iamnavy}}{Day \thesection:}{0.55em}{}[\vspace{2pt}{\color{iamnavy!30}\titlerule[0.8pt]}]
+
+\newenvironment{solblock}[2]{%
+    \par\medskip\noindent\textbf{\color{iamnavy}#1}{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill{\footnotesize\color{iamgray}\textit{[#2]}}}\par\nopagebreak\vspace{2pt}%
+}{\par\medskip}
+
+\newcommand{\ans}[1]{\ifmmode{\color{iamcrimson}#1}\else\textbf{\color{iamcrimson}#1}\fi}
+\newcommand{\method}[1]{\par\noindent\textbf{\color{iamteal}#1}\ }
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ran}{\operatorname{Range}}
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Null}{\operatorname{Null}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\operatorname{proj}}
+
+\setlist[itemize]{itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{itemsep=2pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\sffamily\color{iamgray}\MakeUppercase{Institute of Analytical Machines} \textbullet\ Department of Mathematics}\\[3pt]
+    {\LARGE\bfseries\color{iamnavy} MATH 201: Linear Algebra}\\[4pt]
+    {\large\color{iamteal} Detailed Solutions to 7-Day Comprehensive Assignment}\\[2pt]
+    {\small\color{iamgray} Complete Worked Solutions for BUET Term Final Archive (MATH 143 \& MATH 247, 2016--2025)}
+\end{center}
+\vspace{4pt}
+{\color{iamnavy!40}\hrule height 1pt}
+\vspace{5pt}
+
+\tableofcontents
+\vspace{6pt}
+
+% ============================================================================
+\section{Linear Systems, Matrix Algebra \& Applications}
+% ============================================================================
+
+\begin{solblock}{Problem 1.1 (Homogeneous Gauss--Jordan Elimination)}{MATH 143: 2021--22 Q1(a)}
+Reducing the coefficient matrix to RREF:
+\[
+\begin{bmatrix} 1&2&3&1 \\ 2&4&7&4 \\ 3&6&10&5 \end{bmatrix}
+\xrightarrow{\substack{R_2\leftarrow R_2-2R_1\\R_3\leftarrow R_3-3R_1}}
+\begin{bmatrix} 1&2&3&1 \\ 0&0&1&2 \\ 0&0&1&2 \end{bmatrix}
+\xrightarrow{\substack{R_3\leftarrow R_3-R_2\\R_1\leftarrow R_1-3R_2}}
+\begin{bmatrix} 1&2&0&-5 \\ 0&0&1&2 \\ 0&0&0&0 \end{bmatrix}.
+\]
+With free variables $y=r, t=s$ ($r,s\in\R$), $x=-2r+5s$ and $z=-2s$. Solution:
+\[
+(x,y,z,t)^T = r(-2,1,0,0)^T + s(5,0,-2,1)^T.
+\]
+\textbf{Basis:} $\ans{\{(-2,1,0,0)^T,\, (5,0,-2,1)^T\}}$; \textbf{dimension:} $\ans{2}$.
+\end{solblock}
+
+\begin{solblock}{Problem 1.2 (RREF of $4\times 4$ Systems)}{MATH 143: 2022--23 Q1(a); MATH 247: 2021--22 Q1(a)}
+\begin{enumerate}[label=(\roman*)]
+    \item Reducing the augmented matrix:
+    \[
+    \left[\begin{array}{cccc|c}1&-1&2&-1&-1\\2&1&-2&-2&-2\\-1&2&-4&1&-1\\3&0&0&-3&-3\end{array}\right]
+    \xrightarrow{\text{RREF}}
+    \left[\begin{array}{cccc|c}1&0&0&-1&0\\0&1&-2&0&0\\0&0&0&0&1\\0&0&0&0&0\end{array}\right].
+    \]
+    The third row reads $0=1$, so the system is \ans{inconsistent (no solution)}.
+    \item With $+1$ on the RHS of equation 3, RREF gives
+    \[
+    \left[\begin{array}{cccc|c}1&0&0&-1&-1\\0&1&-2&0&0\\0&0&0&0&0\\0&0&0&0&0\end{array}\right].
+    \]
+    Setting free variables $x_3 = r, x_4 = s$ ($r,s\in\R$) gives $\ans{x_1 = -1 + s,\; x_2 = 2r,\; x_3 = r,\; x_4 = s}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.3 (Gaussian Elimination Systems)}{MATH 247: 2016--21 Q1(a)}
+\begin{enumerate}[label=(\roman*)]
+    \item RREF of $[A\mid b]$ in $(x,y,z,r,s)$ is
+    $\left[\begin{array}{ccccc|c}1&0&0&3&-1&-1\\0&1&0&3&0&-1\\0&0&1&-1&2&1\\0&0&0&0&0&0\end{array}\right]$.
+    With free $r=\alpha, s=\beta$: \\ $\ans{x=-1-3\alpha+\beta}$, $\ans{y=-1-3\alpha}$, $\ans{z=1+\alpha-2\beta}$, $\ans{r=\alpha}$, $\ans{s=\beta}$.
+    \item RREF of $[A\mid b]$ is $\left[\begin{array}{ccc|c}1&0&0&-4\\0&1&0&2\\0&0&1&7\\0&0&0&0\end{array}\right]$, yielding the unique solution $\ans{(x_1, x_2, x_3) = (-4, 2, 7)}$.
+    \item RREF is $[I_3 \mid (1, -2, 3)^T]$, so $\ans{(x, y, z) = (1, -2, 3)}$.
+    \item Ordering variables $(u, v, w, x, y)$:
+    \[
+    \left[\begin{array}{ccccc|c}0&0&1&2&-1&4\\0&0&0&1&-1&3\\0&0&1&3&-2&7\\2&4&1&7&0&7\end{array}\right]
+    \xrightarrow{\text{RREF}}
+    \left[\begin{array}{ccccc|c}1&2&0&0&3&-6\\0&0&1&0&1&-2\\0&0&0&1&-1&3\\0&0&0&0&0&0\end{array}\right].
+    \]
+    With free $v=\alpha, y=\beta$: $\ans{u=-6-2\alpha-3\beta,\; v=\alpha,\; w=-2-\beta,\; x=3+\beta,\; y=\beta}$.
+    \item RREF of the $5\times 4$ coefficient matrix is $\begin{bmatrix}I_4\\0\end{bmatrix}$, so $\rank(A)=4$ and only the \ans{trivial solution $x_1=x_2=x_3=x_4=0$} exists.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.4 (Parameter-Dependent Consistency)}{MATH 143: 2021--22 Q1(b); 2022--23 Q1(b)}
+\begin{enumerate}[label=(\alph*)]
+    \item $R_3 \leftarrow R_3 - (R_1 + R_2)$ reduces row 3 to $[0\;\; 0\;\; a^2-16 \mid a-4]$.
+    Thus: \ans{no solution for $a=-4$}; \ans{infinitely many solutions for $a=4$}; \ans{unique solution for $a \neq \pm 4$}.
+    \item Reducing the augmented matrix:
+    \[
+    \left[\begin{array}{ccc|c}1&1&-1&1\\2&3&k&3\\1&k&3&2\end{array}\right]
+    \to
+    \left[\begin{array}{ccc|c}1&1&-1&1\\0&1&k+2&1\\0&k-1&4&1\end{array}\right]
+    \to
+    \left[\begin{array}{ccc|c}1&1&-1&1\\0&1&k+2&1\\0&0&-(k-2)(k+3)&2-k\end{array}\right].
+    \]
+    Hence:
+    \begin{itemize}
+        \item \emph{No solution:} $k+3 = 0 \implies \ans{k = -3}$ (row 3 becomes $0z = 5$).
+        \item \emph{Infinitely many (more than one) solutions:} $k-2 = 0 \implies \ans{k = 2}$ (row 3 is all zeros; $x=5t, y=1-4t, z=t$).
+        \item \emph{Unique solution:} $\ans{k \neq 2, -3}$.
+    \end{itemize}
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.5 (Consistency Conditions \& Determinant Criterion)}{MATH 143: 2023--24 Q1(b); 2024--25 Q1(a)}
+\begin{enumerate}[label=(\alph*)]
+    \item Row-reducing $[A\mid b]$:
+    \begin{align*}
+    &\left[\begin{array}{cccc|c}1&-1&3&2&b_1\\-2&1&5&1&b_2\\-3&2&2&-1&b_3\\4&-3&1&3&b_4\end{array}\right]
+    \xrightarrow{\substack{R_2+2R_1\\R_3+3R_1\\R_4-4R_1}}
+    \left[\begin{array}{cccc|c}1&-1&3&2&b_1\\0&-1&11&5&b_2+2b_1\\0&-1&11&5&b_3+3b_1\\0&1&-11&-5&b_4-4b_1\end{array}\right] \\
+    &\xrightarrow{\substack{R_3-R_2\\R_4+R_2}}
+    \left[\begin{array}{cccc|c}1&-1&3&2&b_1\\0&-1&11&5&b_2+2b_1\\0&0&0&0&b_1-b_2+b_3\\0&0&0&0&-2b_1+b_2+b_4\end{array}\right].
+    \end{align*}
+    Consistency requires both zero rows to vanish on the RHS:
+    \[
+    \ans{b_1 - b_2 + b_3 = 0 \quad \text{and} \quad -2b_1 + b_2 + b_4 = 0}.
+    \]
+    \item $\det\begin{bmatrix}1&1&\alpha\\1&1&\beta\\\alpha&\beta&1\end{bmatrix} = (1-\beta^2) - (1-\alpha\beta) + \alpha(\beta-\alpha) = -(\alpha-\beta)^2$.
+    A nontrivial solution exists iff $\det = 0 \iff \ans{\alpha = \beta}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.6 (Matrix Properties True/False)}{MATH 143: 2023--24 Q1(a)}
+\begin{enumerate}[label=(\roman*)]
+    \item \ans{False.} Only the \emph{reduced} row echelon form is unique; row echelon forms depend on row operations (e.g., $\begin{bsmallmatrix}1&2\\0&1\end{bsmallmatrix}$ and $\begin{bsmallmatrix}1&0\\0&1\end{bsmallmatrix}$ are both echelon forms of $I_2$).
+    \item \ans{True.} By definition, the leading $1$ of each nonzero row lies strictly to the right of the leading $1$ above it.
+    \item \ans{False.} A system with $n > m$ can be inconsistent (e.g., $x+y+z=1,\; x+y+z=2$).
+    \item \ans{True.} Diagonal entries are unchanged by transposition: $(A^T)_{ii} = A_{ii}$, so $\tr(A^T) = \sum A_{ii} = \tr(A)$.
+    \item \ans{True.} If column $j$ of $B$ is $0$, then column $j$ of $AB$ is $A b_j = A(0) = 0$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.7 (Leontief Open Economy Model)}{MATH 143: 2023--24 Q1(c)}
+\begin{enumerate}[label=(\roman*)]
+    \item Consumption matrix $C = \ans{\begin{bmatrix}0.40 & 0.20 & 0.45 \\ 0.30 & 0.35 & 0.30 \\ 0.15 & 0.10 & 0.20\end{bmatrix}}$.
+    \item Solving $(I - C)x = d$ with $d = (5400, 2700, 900)^T$:
+    \[
+    \left[\begin{array}{ccc|c}0.60&-0.20&-0.45&5400\\-0.30&0.65&-0.30&2700\\-0.15&-0.10&0.80&900\end{array}\right]
+    \xrightarrow{\text{RREF}}
+    \left[\begin{array}{ccc|c}1&0&0&9378000/479\\0&1&0&7830000/479\\0&0&1&3276000/479\end{array}\right].
+    \]
+    Thus $\ans{x \approx (\$19578.29,\; \$16346.56,\; \$6839.25)^T}$ (Web Design, Software, Networking).
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 1.8 (Network Traffic Flow)}{MATH 143: 2024--25 Q1(c)}
+\begin{enumerate}[label=(\roman*)]
+    \item Flow balance ($\text{in} = \text{out}$) at each node gives:
+    \[
+    \text{TL: } x_2 - x_3 = 100, \quad A\text{: } x_3 - x_4 = -500, \quad B\text{: } -x_1 + x_4 = 100, \quad \text{BL: } x_1 - x_2 = 300.
+    \]
+    \item Row-reducing the augmented matrix gives $\ans{x_1 = x_4 - 100,\; x_2 = x_4 - 400,\; x_3 = x_4 - 500,\; x_4 = t \in \R}$.
+    \item Requiring non-negative flows $x_1,x_2,x_3,x_4 \ge 0$ yields $t \ge \max\{100, 400, 500, 0\} = \ans{500\text{ vehicles/hr}}$.
+\end{enumerate}
+\end{solblock}
+
+% ============================================================================
+\section{Vector Spaces, Subspaces, Basis \& Fundamental Subspaces}
+% ============================================================================
+
+\begin{solblock}{Problem 2.1 (Definitions \& Subspace Tests in $\R^3$)}{MATH 143: 2021--22, 2022--23; MATH 247: 2016--17}
+A \textbf{basis} of a vector space $V$ is a linearly independent subset that spans $V$; its cardinality is the \textbf{dimension} $\dim(V)$.
+\begin{enumerate}[label=(\roman*)]
+    \item $(0,0,0) \notin W$ (second coordinate is $1 \neq 0$) $\implies$ \ans{not a subspace}.
+    \item $0 \in W$ ($0=0+0$); if $u=(a_1,a_1+c_1,c_1)$ and $v=(a_2,a_2+c_2,c_2)$, then $u+v$ and $ku$ preserve $b=a+c$ $\implies$ \ans{subspace}.
+    \item $(2,1,0)\in W$, but $(-1)(2,1,0) = (-2,-1,0) \notin W$ since $-2 < -1$ $\implies$ \ans{not a subspace}.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.2 (Subspace Tests in $\R^4$ with Basis \& Dimension)}{MATH 143: 2022--23, 2023--24; MATH 247: 2019--20}
+Each set is the solution space of a homogeneous linear system, hence a \ans{subspace of $\R^4$}:
+\begin{enumerate}[label=(\roman*)]
+    \item $(a,b,a-b,a+b) = a(1,0,1,1) + b(0,1,-1,1)$. \textbf{Basis:} $\ans{\{(1,0,1,1),(0,1,-1,1)\}}$; $\ans{\dim = 2}$.
+    \item Writing $a=3s+5t$, $b=2t$, $c=2s$, $d=2a+7c=20s+10t$ (or solving directly in $a,b$): $c=\frac{2}{3}a-\frac{5}{3}b$, $d=\frac{20}{3}a-\frac{35}{3}b$. \textbf{Basis:} $\ans{\{(3,0,2,20),\,(0,3,-5,-35)\}}$; $\ans{\dim = 2}$.
+    \item $(a,a,a,a) = a(1,1,1,1)$. \textbf{Basis:} $\ans{\{(1,1,1,1)\}}$; $\ans{\dim = 1}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.3 (Matrix Subspaces \& Independence)}{MATH 143: 2024--25; MATH 247: 2017--18, 2020--21}
+\begin{enumerate}[label=(\alph*)]
+    \item (i) $0 \notin W$ ($\det 0 = 0$) $\implies$ \ans{not a subspace}. (ii) $I \in W$, but $(2I)^2 = 4I \neq 2I \implies 2I \notin W$ $\implies$ \ans{not a subspace}.
+    \item If $A^T=A$ and $B^T=B$, then $0^T=0$, $(A+B)^T = A+B$, $(cA)^T = cA$, so symmetric matrices form a \ans{subspace}. Invertible matrices lack $0$ and fail addition ($I + (-I) = 0$), so \ans{not a subspace}.
+    \item Forming the coordinate vectors in $M_{22}$ gives $M = \begin{bmatrix}1&-1&2\\0&0&0\\1&k&1\\k&1&3\end{bmatrix}$. Removing the zero row, $\det\begin{bmatrix}1&-1&2\\1&k&1\\k&1&3\end{bmatrix} = -2(k-2)(k+1)$. Thus linearly independent iff $\ans{k \neq 2, -1}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.4 (Linear Independence of Polynomials)}{MATH 247: 2020--21 Q3(a); 2021--22 Q2(a)}
+\begin{enumerate}[label=(\roman*)]
+    \item Four vectors in $3$-dimensional space $P_2$ must be \ans{linearly dependent} (explicitly: $3p_1 - p_3 + p_4 = 0$).
+    \item Coefficient determinant w.r.t.\ $\{1,x,x^2\}$ is $\det\begin{bsmallmatrix}2&3&2\\-1&6&10\\4&2&-4\end{bsmallmatrix} = -32 \neq 0$, so \ans{linearly independent}.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.5 (Subset Basis Extraction \& Linear Combinations)}{MATH 143: 2021--22 Q2(b); 2022--23 Q2(c)}
+\begin{enumerate}[label=(\alph*)]
+    \item Placing $v_1,\dots,v_5$ as columns and reducing to RREF gives
+    \[
+    \begin{bmatrix}1&0&2&0&1\\0&1&-1&0&1\\0&0&0&1&1\\0&0&0&0&0\end{bmatrix}.
+    \]
+    Pivot columns are $1,2,4$, so \textbf{basis} $= \ans{\{v_1, v_2, v_4\}}$. From columns $3$ and $5$: $\ans{v_3 = 2v_1 - v_2}$ and $\ans{v_5 = v_1 + v_2 + v_4}$.
+    \item Placing $u_1,\dots,u_5$ as columns gives RREF
+    \[
+    \begin{bmatrix}1&0&2&0&-1\\0&1&-1&0&3\\0&0&0&1&2\\0&0&0&0&0\end{bmatrix}.
+    \]
+    Pivot columns are $1,2,4$, so \textbf{basis} $= \ans{\{u_1, u_2, u_4\}}$, with $\ans{u_3 = 2u_1 - u_2}$ and $\ans{u_5 = -u_1 + 3u_2 + 2u_4}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.6 (Subspace Intersection)}{MATH 247: 2016--17 Q2(a)}
+A vector $(x,y,z,t) \in S\cap T$ satisfies $y-2z+t=0$, $x-t=0$, $y-2z=0$. Row-reducing gives $x=0$, $t=0$, $y=2z$. Letting $z = s$ gives $(0,2s,s,0)^T = s(0,2,1,0)^T$. \textbf{Basis:} $\ans{\{(0,2,1,0)\}}$; $\ans{\dim(S\cap T) = 1}$.
+\end{solblock}
+
+\begin{solblock}{Problem 2.7 (Solution Space \& Spanning Test)}{MATH 247: 2017--18 Q1(c); MATH 143: 2024--25 Q2(b)}
+\begin{enumerate}[label=(\alph*)]
+    \item RREF of the coefficient matrix is $\begin{bmatrix}1&1&0&0&1\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&0\end{bmatrix}$. Free variables $x_2=r, x_5=s$ give $x_1=-r-s, x_3=-s, x_4=0$. \textbf{Basis:} $\ans{\{(-1,1,0,0,0)^T,\, (-1,0,-1,0,1)^T\}}$; $\ans{\dim = 2}$.
+    \item Here $Ax=0 \iff x_2 - x_3 + x_4 = 0$, so $\dim W = 4 - 1 = 3$. Since $\{u,v\}$ has only $2$ vectors (and moreover $A u = (0,0,0)^T, Av = (-1,-2,-3)^T \neq 0$ so $v \notin W$!), \ans{no, $\{u,v\}$ does not span $W$}.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 2.8 (Prescribed Null Space)}{MATH 143: 2024--25 Q2(c)}
+Place $v_1^T, v_2^T$ as rows of $V = \begin{bmatrix}1&-1&3&2\\2&0&-2&4\end{bmatrix} \xrightarrow{\text{RREF}} \begin{bmatrix}1&0&-1&2\\0&1&-4&0\end{bmatrix}$. A basis for $\Null(V)$ is $\{(1,4,1,0)^T, (-2,0,0,1)^T\}$. Taking these as rows gives
+\[
+    \ans{A = \begin{bmatrix}1&4&1&0\\-2&0&0&1\end{bmatrix}}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 2.9 (Fundamental Subspaces, Rank--Nullity \& Parametric Rank)}{MATH 247: 2018--22; MATH 143: 2023--24}
+\begin{enumerate}[label=(\alph*)]
+    \item \begin{itemize}
+        \item $A_1$: $\operatorname{RREF}(A_1) = \begin{bsmallmatrix}1&0&-16\\0&1&-19\\0&0&0\end{bsmallmatrix}$; $\rank=2, \nullity=1$, $2+1=3$.
+        \item $A_2$: $\operatorname{RREF}(A_2) = \begin{bsmallmatrix}1&0&1&2&1\\0&1&1&1&2\\0&0&0&0&0\\0&0&0&0&0\end{bsmallmatrix}$; $\Row$ basis $\{(1,0,1,2,1),(0,1,1,1,2)\}$, \\ $\Null$ basis $\{(-1,-1,1,0,0)^T, (-2,-1,0,1,0)^T, (-1,-2,0,0,1)^T\}$; $2+3=5$.
+        \item $A_3$: $\operatorname{RREF}(A_3) = \begin{bsmallmatrix}1&0&-2&0\\0&1&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{bsmallmatrix}$; $\Row$ basis $\{(1,0,-2,0),(0,1,1,0),(0,0,0,1)\}$, $\Col$ basis $=$ columns $1,2,4$ of $A_3$; $\Null$ basis $\{(2,-1,1,0)^T\}$; $\rank=3, \nullity=1$, $3+1=4$.
+        \item $A_4$: $\operatorname{RREF}(A_4) = \begin{bsmallmatrix}1&0&-5&0&0\\0&1&3&0&0\\0&0&0&1&0\\0&0&0&0&1\end{bsmallmatrix}$; $\Row$ basis = 4 rows of RREF, $\Col$ basis = cols $1,2,4,5$ of $A_4$; $\rank=4, \nullity=1$, $4+1=5$.
+    \end{itemize}
+    \item Rank is $\dim(\Row(A)) = \dim(\Col(A))$. Since row 1 has pivot $1$ and row 4 is $[0,0,3]$ (pivot $3$ in col 3), $\rank \ge 2$ always, so \ans{no $(r,s)$ gives rank $1$}. Rank $=2$ iff columns $2$ and $3$ are linearly dependent after rows $1,4$, i.e., col 2 must vanish in rows 2--3: $r-2=0$ and $s-1=0 \implies \ans{r=2,\; s=1}$.
+\end{enumerate}
+\end{solblock}
+
+% ============================================================================
+\section{Linear Transformations, Matrix Representations \& Geometry}
+% ============================================================================
+
+\begin{solblock}{Problem 3.1 (Kernel \& Range Subspace Proofs)}{MATH 247: 2017--18 Q2(b)}
+Since $T(0)=0$, both $\Ker(T)$ and $\Ran(T)$ contain $0$. For $u,v\in\Ker(T)$ and $c\in\F$, $T(u+v)=T(u)+T(v)=0$ and $T(cu)=cT(u)=0$, so $\Ker(T)$ is a subspace of $V$. For $w_1=T(v_1), w_2=T(v_2)\in\Ran(T)$, $w_1+w_2 = T(v_1+v_2)\in\Ran(T)$ and $cw_1 = T(cv_1)\in\Ran(T)$, so $\Ran(T)$ is a subspace of $W$.
+\end{solblock}
+
+\begin{solblock}{Problem 3.2 (Kernel, Range, Rank \& Nullity of Linear Maps)}{MATH 247: 2016--20; MATH 143: 2022--24}
+\begin{enumerate}[label=(\alph*)]
+    \item Standard matrix $A = \begin{bsmallmatrix}1&2&0\\0&1&-1\\1&0&2\end{bsmallmatrix} \xrightarrow{\text{RREF}} \begin{bsmallmatrix}1&0&2\\0&1&-1\\0&0&0\end{bsmallmatrix}$. $\ans{\rank=2,\; \nullity=1}$; $\Ker(T)=\Span\{(-2,1,1)\}$, $\Ran(T)=\Span\{(1,0,1),(2,1,0)\}$.
+    \item $A = \begin{bsmallmatrix}1&2&-1\\2&1&1\\0&1&1\end{bsmallmatrix}$ has $\det A = -6 \neq 0$. $\ans{\rank=3,\; \nullity=0}$; $\Ker=\{0\}$, $\Ran=\R^3$.
+    \item $A = \begin{bsmallmatrix}1&-1&1&1\\1&0&2&-1\\1&1&3&-3\end{bsmallmatrix} \xrightarrow{\text{RREF}} \begin{bsmallmatrix}1&0&2&-1\\0&1&1&-2\\0&0&0&0\end{bsmallmatrix}$. $\Ker$ basis $\ans{\{(-2,-1,1,0),(1,2,0,1)\}}$ ($\dim=2$); $\Ran$ basis $\ans{\{(1,1,1),(-1,0,1)\}}$ ($\dim=2$).
+    \item $A = \begin{bsmallmatrix}4&1&-2&-3\\2&1&1&-4\\6&0&-9&9\end{bsmallmatrix} \xrightarrow{\text{RREF}} \begin{bsmallmatrix}1&0&-3/2&0\\0&1&4&0\\0&0&0&1\end{bsmallmatrix}$. $\Ker$ basis $\ans{\{(3,-8,2,0)\}}$ ($\dim=1$); $\Ran = \ans{\R^3}$ ($\dim=3$, cols $1,2,4$ of $A$).
+    \item $T$ is linear ($T(x,y,z)$ is homogeneous linear in $x,y,z$). $A = \begin{bsmallmatrix}1&2&-1\\0&1&1\\1&1&-2\end{bsmallmatrix} \xrightarrow{\text{RREF}} \begin{bsmallmatrix}1&0&-3\\0&1&1\\0&0&0\end{bsmallmatrix}$. $\Ker$ basis $\ans{\{(3,-1,1)\}}$ ($\dim=1$); $\Ran$ basis $\ans{\{(1,0,1),(2,1,1)\}}$ ($\dim=2$).
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.3 (Standard Matrices, Compositions \& Invertibility)}{MATH 247: 2016--17, 2020--21, 2021--22}
+\begin{enumerate}[label=(\alph*)]
+    \item $[T] = \ans{\begin{bmatrix}3&5&-1\\4&-1&1\\3&2&-1\end{bmatrix}}$, and $T(-1,2,4) = \ans{(3, -2, -3)^T}$.
+    \item $[T_1] = \begin{bmatrix}4&0&0\\-2&1&0\\-1&-3&0\end{bmatrix}$, $[T_2] = \begin{bmatrix}1&2&0\\0&0&-1\\4&0&-1\end{bmatrix}$;
+    $[T_2\circ T_1] = [T_2][T_1] = \ans{\begin{bmatrix}0&2&0\\1&3&0\\17&3&0\end{bmatrix}}$, $[T_1\circ T_2] = [T_1][T_2] = \ans{\begin{bmatrix}4&8&0\\-2&-4&-1\\-1&-2&3\end{bmatrix}}$.
+    \item $[T] = \begin{bmatrix}1&-1&0\\1&0&1\\1&1&2\end{bmatrix}$. Since $R_3 = 2R_2 - R_1$, $\det([T]) = 0$, so $T$ is \ans{not invertible}.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.4 (Formula for $T$ from Basis Images)}{MATH 143: 2021--25; MATH 247: 2018--22}
+\begin{enumerate}[label=(\alph*)]
+    \item Solving $[v_1\ v_2\ v_3]c = (x,y,z)^T$ yields $c_1=-36x+8y+21z$, $c_2=5x-y-3z$, $c_3=9x-2y-5z$.
+    Hence $\ans{T(x,y,z) = (-41x+9y+24z,\; 14x-3y-8z)}$, $\ans{T(7,13,7)=(-2,3)}$, $\ans{T(7,-3,5)=(-194,67)}$.
+    \item Solving $[u\ v\ w]c = (x,y,z)^T$ gives $c_1=z$, $c_2=y-z$, $c_3=x-y$. Thus
+    \[
+    \ans{T(x,y,z) = (-x+4y-z,\; 5x-5y-z,\; x+3z)}, \qquad \ans{T(2,-3,5) = (-19,\, 20,\, 17)}.
+    \]
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.5 (Matrix Representation $[T]_B$ \& Transition Matrices)}{MATH 247: 2016--18; MATH 143: 2023--25}
+\begin{enumerate}[label=(\alph*)]
+    \item $\ans{P_{B'\to B} = \begin{bmatrix}2&-3\\1&4\end{bmatrix}}$, $\ans{P_{B\to B'} = P_{B'\to B}^{-1} = \frac{1}{11}\begin{bmatrix}4&3\\-1&2\end{bmatrix}}$, and $\ans{[w]_{B'} = \frac{1}{11}(-3,-13)^T}$.
+    \item $[T(v_1)]_B = \ans{(1,-2)^T}$, $[T(v_2)]_B = \ans{(3,5)^T}$; $T(v_1) = 1v_1 - 2v_2 = \ans{(3,-5)^T}$, $T(v_2) = 3v_1 + 5v_2 = \ans{(-2,29)^T}$.
+    With $P = \begin{bmatrix}1&-1\\3&4\end{bmatrix}$, $[T]_{\text{std}} = P A P^{-1} = \frac{1}{7}\begin{bmatrix}18&1\\-107&24\end{bmatrix}$, so $\ans{T(x_1,x_2) = \left(\frac{18x_1+x_2}{7},\, \frac{-107x_1+24x_2}{7}\right)^T}$ and $\ans{T(1,1) = (19/7,\,-83/7)^T}$.
+    \item $T(1)=1$, $T(x)=3x-5$, $T(x^2)=9x^2-30x+25 \implies \ans{[T]_B = \begin{bmatrix}1&-5&25\\0&3&-30\\0&0&9\end{bmatrix}}$. Indirectly, $[T(p)]_B = [T]_B(1,2,3)^T = (66,-84,27)^T \implies \ans{66 - 84x + 27x^2}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.6 (Orthogonal Projections onto Planes)}{MATH 143: 2021--22 Q3(b); MATH 247: 2018--19 Q3(b)}
+\begin{enumerate}[label=(\roman*)]
+    \item Plane $x-z=0$ has normal $(1,0,-1)^T$: $\Ker(T) = \Span\{(1,0,-1)^T\}$ ($\dim=1$), \\ $\Ran(T) = \Span\{(1,0,1)^T,(0,1,0)^T\}$ ($\dim=2$).
+    \item Plane $x-y=0$ has normal $(1,-1,0)^T$: $\Ker(T) = \Span\{(1,-1,0)^T\}$ ($\dim=1$), \\ $\Ran(T) = \Span\{(1,1,0)^T,(0,0,1)^T\}$ ($\dim=2$).
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.7 (Geometric Operators \& Compositions in $\R^3$)}{MATH 143: 2021--24; MATH 247: 2019--21}
+\begin{enumerate}[label=(\alph*)]
+    \item Reflections: $\text{Ref}_{xy}=\diag(1,1,-1)$, $\text{Ref}_{xz}=\diag(1,-1,1)$, $\text{Ref}_{yz}=\diag(-1,1,1)$. Projections: $\text{Proj}_{xy}=\diag(1,1,0)$, $\text{Proj}_{xz}=\diag(1,0,1)$, $\text{Proj}_{yz}=\diag(0,1,1)$.
+    \item \begin{enumerate}[label=(\roman*)]
+        \item $T = \sqrt{2}I \cdot \text{Ref}_{yz} \cdot R_y(45^\circ) = \ans{\begin{bmatrix}-1&0&-1\\0&\sqrt{2}&0\\-1&0&1\end{bmatrix}}$; $\ans{T(3,-4,9)=(-12,-4\sqrt{2},6)^T}$.
+        \item $T = \text{Proj}_{yz} \cdot \text{Ref}_{xy} \cdot R_y(30^\circ) = \ans{\begin{bmatrix}0&0&0\\0&1&0\\1/2&0&-\sqrt{3}/2\end{bmatrix}}$; $\ans{T(2,-1,4)=(0,-1,1-2\sqrt{3})^T}$.
+        \item $T = \text{Proj}_{yz} \cdot \text{Ref}_{zx} \cdot R_y(-30^\circ) = \ans{\begin{bmatrix}0&0&0\\0&-1&0\\1/2&0&\sqrt{3}/2\end{bmatrix}}$; $\det T = 0$, so \ans{not one-to-one}.
+        \item $T = 2I \cdot \text{Ref}_{yz} \cdot R_y(60^\circ) = \ans{\begin{bmatrix}-1&0&-\sqrt{3}\\0&2&0\\-\sqrt{3}&0&1\end{bmatrix}}$; $\ans{T(2,-1,4)=(-2-4\sqrt{3},-2,4-2\sqrt{3})^T}$.
+        \item $T = \frac{1}{2}I \cdot \text{Ref}_{xy} \cdot R_z(60^\circ) = \ans{\begin{bmatrix}1/4&-\sqrt{3}/4&0\\\sqrt{3}/4&1/4&0\\0&0&-1/2\end{bmatrix}}$; $\ans{T(2,1,-1)=\left(\frac{2-\sqrt{3}}{4},\,\frac{1+2\sqrt{3}}{4},\,\frac{1}{2}\right)^T}$. Geometrically: rotates $(2,1)$ by $60^\circ$ in $xy$, flips $z$ sign ($-1\to +1$), and halves all lengths.
+    \end{enumerate}
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 3.8 (3D Shears)}{MATH 143: 2023--24 Q3(a)}
+(i) $xy$-shear $(x,y,z)\mapsto(x+kz,y+kz,z)$: $\ans{\begin{bmatrix}1&0&k\\0&1&k\\0&0&1\end{bmatrix}}$.
+(ii) $xz$-shear $(x,y,z)\mapsto(x+ky,y,z+ky)$: $\ans{\begin{bmatrix}1&k&0\\0&1&0\\0&k&1\end{bmatrix}}$;
+$yz$-shear $(x,y,z)\mapsto(x,y+kx,z+kx)$: $\ans{\begin{bmatrix}1&0&0\\k&1&0\\k&0&1\end{bmatrix}}$.
+\end{solblock}
+
+% ============================================================================
+\section{Inner Products, Gram--Schmidt, QR, LU \& Least Squares}
+% ============================================================================
+
+\begin{solblock}{Problem 4.1 (Orthogonal Complements)}{MATH 143: 2022--25}
+(a) $(\Row(A))^\perp = \Null(A)$. From Problem 2.9($A_2$), basis is $\ans{\{(-1,-1,1,0,0)^T, (-2,-1,0,1,0)^T, (-1,-2,0,0,1)^T\}}$, and $\dim \Row(A) + \dim(\Row(A))^\perp = 2 + 3 = 5$.\\
+(b) Place $w_1,\dots,w_4$ as rows of $W_M$ and find $\Null(W_M)$: RREF gives pivots in cols $1,3,6$, so free vars $x_2, x_4, x_5$ yield basis
+\[
+\ans{\{(-3,1,0,0,0,0)^T,\; (-4,0,-2,1,0,0)^T,\; (-2,0,0,0,1,0)^T\}}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 4.2 (Gram--Schmidt \& $QR$-Decomposition)}{MATH 143: 2021--25; MATH 247: 2016--22}
+\begin{enumerate}[label=(\alph*)]
+    \item $v_1=(1,1,1), v_2=(-2/3,1/3,1/3), v_3=(0,-1/2,1/2)$;
+    $\ans{q_1=\frac{1}{\sqrt{3}}(1,1,1),\; q_2=\frac{1}{\sqrt{6}}(-2,1,1),\; q_3=\frac{1}{\sqrt{2}}(0,-1,1)}$.
+    \item $v_1=(1,1,1), v_2=(1/3,1/3,-2/3), v_3=(1/2,-1/2,0)$;
+    $\ans{q_1=\frac{1}{\sqrt{3}}(1,1,1),\; q_2=\frac{1}{\sqrt{6}}(1,1,-2),\; q_3=\frac{1}{\sqrt{2}}(1,-1,0)}$.
+    \item See Day 4 Worked Example 4.1: $q_1=\frac{1}{\sqrt{2}}(1,-1,0)^T, q_2=\frac{1}{\sqrt{6}}(1,1,-2)^T, q_3=\frac{1}{\sqrt{3}}(1,1,1)^T$, $R = \begin{bmatrix}\sqrt{2}&\sqrt{2}&3\sqrt{2}\\0&\sqrt{6}&-\sqrt{6}\\0&0&\sqrt{3}\end{bmatrix}$.
+    \item $q_1=(1,0,0)^T, q_2=\frac{1}{\sqrt{53}}(0,7,-2)^T, q_3=\frac{1}{\sqrt{53}}(0,2,7)^T$;
+    $\ans{R = \begin{bmatrix}1&3&0\\0&\sqrt{53}&26/\sqrt{53}\\0&0&15/\sqrt{53}\end{bmatrix}}$.
+    \item $v_1=(0,2,1,0)$, $v_2=(1,-1/5,2/5,0)$, $v_3=(1/2,1/2,-1,-1)$, $v_4=(4/15,4/15,-8/15,4/5)$;\\
+    $\ans{q_1=\frac{1}{\sqrt{5}}(0,2,1,0)}$, $\ans{q_2=\frac{1}{\sqrt{30}}(5,-1,2,0)}$, $\ans{q_3=\frac{1}{\sqrt{10}}(1,1,-2,-2)}$, $\ans{q_4=\frac{1}{\sqrt{15}}(1,1,-2,3)}$.
+    \item Using $\langle u,v\rangle = u_1v_1 + 2u_2v_2 + 3u_3v_3$: $v_1 = (0,1,2)$, $\|v_1\|=\sqrt{0+2+12}=\sqrt{14}$, $q_1 = \frac{1}{\sqrt{14}}(0,1,2)$.
+    Next $\langle u_2, v_1\rangle = 0 + 0 + 6 = 6$, so $v_2 = (-1,0,1) - \frac{6}{14}(0,1,2) = (-1,-3/7,1/7)$, $\|v_2\|=\sqrt{1 + \frac{18}{49} + \frac{3}{49}}=\sqrt{10/7}$, $q_2 = \frac{1}{\sqrt{70}}(-7,-3,1)$.
+    Since $u_3 = (-1,1,3) = u_1 + u_2$, $\{u_1,u_2,u_3\}$ is \ans{linearly dependent} ($v_3 = 0$), so the orthonormal basis for $\Span\{u_1,u_2,u_3\}$ is $\ans{\{q_1, q_2\}}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 4.3 (Least Squares Theory \& Computation)}{MATH 143: 2021--25}
+The orthogonal projection $\hat{b} = \proj_{\Col(A)}(b)$ is unique even when $A$ does not have full column rank; hence $e = b - \hat{b} = b - A\hat{x}$ is unique for every least squares solution $\hat{x}$.
+\begin{enumerate}[label=(\alph*)]
+    \item See Day 4 Worked Example 4.2(a): $\ans{\hat{x} = \left(\frac{2-t}{7},\, \frac{13+60t}{84},\, t\right)^T}$, $\ans{e = \left(\frac{5}{6}, -\frac{5}{3}, -\frac{5}{6}\right)^T}$, $\ans{\|e\| = \frac{5\sqrt{6}}{6}}$, $A^T e = 0$.
+    \item Normal equations $A^T A \hat{x} = A^T b$: $\begin{bmatrix}5&-1&4\\-1&11&10\\4&10&14\end{bmatrix}\hat{x} = \begin{bmatrix}-7\\28\\21\end{bmatrix}$.
+    RREF gives $\ans{\hat{x} = \left(-\frac{49}{54} - t,\; \frac{133}{54} - t,\; t\right)^T}$.
+    Error vector: $\ans{e = b - A\hat{x} = \left(\frac{35}{27}, -\frac{35}{54}, \frac{245}{54}\right)^T}$, error $\ans{\|e\| = \frac{35\sqrt{6}}{18}}$, and $A^T e = 0$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 4.4 (Triangular Matrices \& $LU$-Decomposition)}{MATH 143: 2021--25}
+Properties: (1) Product/sum of lower (upper) triangular matrices is lower (upper) triangular; (2) $\det$ is the product of diagonal entries; (3) invertible iff all diagonal entries are nonzero, and the inverse preserves triangularity.
+\begin{enumerate}[label=(\alph*)]
+    \item $L = \ans{\begin{bmatrix}1&0&0\\3/2&1&0\\1/2&4&1\end{bmatrix}}$, $U = \ans{\begin{bmatrix}6&-2&0\\0&2&1\\0&0&1\end{bmatrix}}$.
+    \item $L = \ans{\begin{bmatrix}1&0&0\\-3/2&1&0\\2&-3&1\end{bmatrix}}$, $U = \ans{\begin{bmatrix}2&6&2\\0&1&3\\0&0&7\end{bmatrix}}$.
+\end{enumerate}
+\end{solblock}
+
+% ============================================================================
+\section{Eigenvalues, Diagonalization, Cayley--Hamilton \& Markov Chains}
+% ============================================================================
+
+\begin{solblock}{Problem 5.1 (Reading Characteristic Polynomials)}{MATH 143: 2024--25 Q3(a)}
+(i) $\deg p(\lambda) = 1+2+3 = 6 \implies$ size is $\ans{6\times 6}$.
+(ii) $p(0) = (-1)(-3)^2(-4)^3 \neq 0$, so $\lambda=0$ is not an eigenvalue $\implies$ \ans{yes, invertible}.
+(iii) Number of distinct eigenvalues is $3$ ($\lambda = 1, 3, 4$) $\implies$ \ans{$3$ eigenspaces}.
+\end{solblock}
+
+\begin{solblock}{Problem 5.2 (Eigenvalues, Diagonalization \& Matrix Powers)}{MATH 143 \& MATH 247}
+$A\in M_{nn}$ is diagonalizable iff it possesses $n$ linearly independent eigenvectors ($\sum \dim E_\lambda = n$). All 7 matrices below are diagonalizable:
+\begin{enumerate}[label=(\alph*)]
+    \item $A_1$: $\lambda=1$ ($v_1=(-2,1,1)^T$), $\lambda=2$ ($v_2=(0,1,0)^T, v_3=(-1,0,1)^T$); $D=\diag(1,2,2)$;
+    \[
+    \ans{A_1^{13} = \begin{bmatrix}-8190&0&-16382\\8191&8192&8191\\8191&0&16383\end{bmatrix}}.
+    \]
+    \item $A_2$: $\lambda=1,2,3$ with $P = \begin{bmatrix}1&2&1\\1&3&3\\1&3&4\end{bmatrix}$, $D=\diag(1,2,3)$;
+    \[
+    \ans{A_2^{11} = \begin{bmatrix}-4093&-164864&168958\\-6141&-513014&519156\\-6141&-690161&696303\end{bmatrix}}, \qquad
+    \ans{A_2^{21} = \begin{bmatrix}-4194301&-10447770296&10451964598\\-6291453&-31362185246&31368476700\\-6291453&-41822538449&41828829903\end{bmatrix}}.
+    \]
+    \item $A_3$: $\lambda=-2$ ($v_1=(1,1,0)^T, v_2=(-1,0,1)^T$), $\lambda=4$ ($v_3=(1,1,2)^T$); $D=\diag(-2,-2,4)$;
+    \[
+    A_3^{13} = P\diag(-2^{13},-2^{13},4^{13})P^{-1} = \ans{\begin{bmatrix}33550336&-33558528&33558528\\33558528&-33566720&33558528\\67117056&-67117056&67108864\end{bmatrix}}.
+    \]
+    \item $A_4$: $\lambda=-1$ ($v_1=(2,-1,1)^T$), $\lambda=1$ ($v_2=(-1,1,0)^T, v_3=(-1,0,1)^T$); $D=\diag(-1,1,1)$.
+    \item $A_5$: $\lambda=-1$ ($v_1=(-1,2,0)^T, v_2=(-1,0,1)^T$), $\lambda=8$ ($v_3=(2,1,2)^T$).
+    \item $A_6$: $\lambda=3$ ($\rank(3I-A_6)=1 \implies \dim E_3=2$: $(0,1,0)^T,(-1,0,1)^T$), $\lambda=5$ ($\rank(5I-A_6)=2 \implies \dim E_5=1$: $(1,2,1)^T$).
+    $P=\begin{bmatrix}0&-1&1\\1&0&2\\0&1&1\end{bmatrix}$, $D=\diag(3,3,5)$, and
+    \[
+    \ans{A_6^{100} = \frac{1}{2}\begin{bmatrix}5^{100}+3^{100}&0&5^{100}-3^{100}\\2(5^{100}-3^{100})&2\cdot 3^{100}&2(5^{100}-3^{100})\\5^{100}-3^{100}&0&5^{100}+3^{100}\end{bmatrix}}.
+    \]
+    \item $A_7$: $\lambda=3$ ($v_1=(-1,1,0)^T, v_2=(1,0,1)^T$), $\lambda=5$ ($v_3=(1,2,1)^T$); $D=\diag(3,3,5)$;
+    \[
+    \ans{A_7^6 = \begin{bmatrix}8177&7448&-7448\\14896&15625&-14896\\7448&7448&-6719\end{bmatrix}}.
+    \]
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 5.3 (System of Linear ODEs via Diagonalization)}{MATH 143: 2021--22 Q6(b)}
+$y' = \begin{bmatrix}1&4\\2&3\end{bmatrix}y$. Eigenvalues $\lambda=5, -1$ with $v_1=(1,1)^T, v_2=(-2,1)^T$ give general solution $y(t) = c_1 e^{5t}(1,1)^T + c_2 e^{-t}(-2,1)^T$. Initial condition $y(0)=(0,0)^T \implies c_1=c_2=0 \implies \ans{y_1(t)\equiv 0,\; y_2(t)\equiv 0}$.
+\end{solblock}
+
+\begin{solblock}{Problem 5.4 (Matrix Inversion via Cayley--Hamilton)}{MATH 247: 2018--19 Q2(b)}
+$p(\lambda) = \lambda^3 - \lambda^2 - 26\lambda + 40$. By Cayley--Hamilton, $A^3 - A^2 - 26A + 40I = 0$, giving
+\[
+A^{-1} = \frac{1}{40}(-A^2 + A + 26I) = \ans{\frac{1}{40}\begin{bmatrix}-5&1&11\\10&-8&2\\5&5&-5\end{bmatrix}}.
+\]
+\end{solblock}
+
+\begin{solblock}{Problem 5.5 (Regular Markov Chains \& Steady-State Vectors)}{MATH 143: 2022--23, 2023--24 Q6(b)}
+(a) Missing entries (column sums $=1$): $p_{21}=1/5,\; p_{12}=1/10,\; p_{23}=1/2$; steady-state vector $\ans{q = \frac{1}{58}(19,21,18)^T}$.\\
+(b) Solving $(I-T)q = 0$ with $\sum q_i = 1$ gives $\ans{q = \frac{1}{119}(60, 27, 32)^T}$.
+\end{solblock}
+
+% ============================================================================
+\section{Symmetric Matrices, Quadratic Forms, Conics \& SVD}
+% ============================================================================
+
+\begin{solblock}{Problem 6.1 (Orthogonal Diagonalization of Conics \& Quadratic Forms)}{MATH 143: 2022--25 Q7(a)}
+\begin{enumerate}[label=(\alph*)]
+    \item $A = \begin{bmatrix}5&-2\\-2&8\end{bmatrix}$ has $\lambda_1=4, q_1=\frac{1}{\sqrt{5}}(2,1)^T$ and $\lambda_2=9, q_2=\frac{1}{\sqrt{5}}(-1,2)^T$. Rotation $\theta = \arctan(1/2)$ gives $4x'^2 + 9y'^2 = 36 \implies \ans{\frac{x'^2}{9} + \frac{y'^2}{4} = 1}$ (\ans{ellipse}).
+    \item $A = \begin{bmatrix}11&12\\12&4\end{bmatrix}$ has $\lambda_1=20, \lambda_2=-5$, $\theta = \arctan(3/4) \approx 36.87^\circ$, giving $\ans{\frac{x'^2}{3/4} - \frac{y'^2}{3} = 1}$ (\ans{hyperbola}).
+    \item $A = \begin{bmatrix}1&-2&0\\-2&0&2\\0&2&-1\end{bmatrix}$ has $\lambda = 3, -3, 0$ with orthonormal eigenvectors
+    $q_1 = \frac{1}{3}(-2,2,1)^T$, $q_2 = \frac{1}{3}(-1,-2,2)^T$, $q_3 = \frac{1}{3}(2,1,2)^T$. Setting $x = Qy$ yields $\ans{Q = 3y_1^2 - 3y_2^2}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 6.2 (Principal Submatrices \& Classification of Quadratic Forms)}{MATH 143: 2021--25}
+\begin{enumerate}[label=(\alph*)]
+    \item Leading principal minors of $A$: $\Delta_1 = 3 > 0$, $\Delta_2 = -4 < 0$, $\Delta_3 = -19 < 0$. Neither positive nor negative definite; since $\Delta_2 < 0$, $A$ is \ans{indefinite}.
+    \item Eigenvalues of $B$ are $1, 3, 5$ (all $>0$) $\implies$ \ans{positive definite}.
+    \item Matrix $C = \begin{bmatrix}5&2&-1\\2&1&-1\\-1&-1&k\end{bmatrix}$ has $\Delta_1 = 5 > 0$, $\Delta_2 = 1 > 0$, $\Delta_3 = k-2$. Thus (i) positive definite iff $\ans{k > 2}$; (ii) indefinite iff $\ans{k < 2}$ (if $k=2$, positive semidefinite).
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 6.3 (Congruence Diagonalization, Rank, Index \& Signature)}{MATH 143: 2024--25 Q6(b)}
+From Day 6 Worked Example 6.1(b): $\ans{P = \begin{bmatrix}1&3&-1/2\\0&1&1/2\\0&0&1\end{bmatrix}}$, $\ans{D = \diag(1,-2,9/2)}$; $\ans{\text{rank}=3}$, $\ans{\text{index}=2}$, $\ans{\text{signature}=1}$; $X^T A X = \text{const}$ represents a \ans{hyperboloid} (or cone if constant $=0$).
+\end{solblock}
+
+\begin{solblock}{Problem 6.4 (Singular Value Decomposition)}{MATH 143: 2021--25}
+\begin{enumerate}[label=(\alph*)]
+    \item $A^T A = \begin{bmatrix}2&1\\1&2\end{bmatrix}$ has $\lambda_1=3, v_1=\frac{1}{\sqrt{2}}(1,1)^T$ and $\lambda_2=1, v_2=\frac{1}{\sqrt{2}}(-1,1)^T$; $\sigma_1=\sqrt{3}, \sigma_2=1$; $u_1=\frac{1}{\sqrt{6}}(2,1,1)^T$, $u_2=\frac{1}{\sqrt{2}}(0,1,-1)^T$, $u_3=\frac{1}{\sqrt{3}}(-1,1,1)^T$:
+    \[
+    \ans{A = \begin{bmatrix}2/\sqrt{6}&0&-1/\sqrt{3}\\1/\sqrt{6}&1/\sqrt{2}&1/\sqrt{3}\\1/\sqrt{6}&-1/\sqrt{2}&1/\sqrt{3}\end{bmatrix}
+    \begin{bmatrix}\sqrt{3}&0\\0&1\\0&0\end{bmatrix}
+    \begin{bmatrix}1/\sqrt{2}&1/\sqrt{2}\\-1/\sqrt{2}&1/\sqrt{2}\end{bmatrix}}.
+    \]
+    \item See Day 6 Worked Example 6.2: $\sigma_1=\sqrt{3}, \sigma_2=\sqrt{2}$, $V=I_2$, $U=\begin{bmatrix}1/\sqrt{3}&0&2/\sqrt{6}\\1/\sqrt{3}&1/\sqrt{2}&-1/\sqrt{6}\\-1/\sqrt{3}&1/\sqrt{2}&1/\sqrt{6}\end{bmatrix}$.
+\end{enumerate}
+\end{solblock}
+
+% ============================================================================
+\section{Hermitian/Unitary Matrices \& Discrete/Graphics Applications}
+% ============================================================================
+
+\begin{solblock}{Problem 7.1 (Hermitian, Skew-Hermitian \& Unitary Diagonalization)}{MATH 143: 2021--25 Q8(a)}
+\begin{enumerate}[label=(\alph*)]
+    \item See Day 7 Worked Example 7.1: $\lambda_1=1, \lambda_2=4 \in \R$, $v_1^* v_2 = 0$, $\ans{P = \begin{bmatrix}(-1-i)/\sqrt{3}&(1+i)/\sqrt{6}\\1/\sqrt{3}&2/\sqrt{6}\end{bmatrix}}$, $P^*AP = \diag(1,4)$.
+    \item $\det(\lambda I - H) = \lambda^2 - 2\lambda - 16 = 0 \implies \ans{\lambda = 1 \pm \sqrt{17} \in \R}$.
+    Eigenvectors $v_\pm = (2-3i,\; \lambda_\pm - 3)^T = (2-3i,\; -2 \pm \sqrt{17})^T$. Their complex inner product is
+    \[
+    v_+^* v_- = (2+3i)(2-3i) + (-2+\sqrt{17})(-2-\sqrt{17}) = 13 + (4 - 17) = \ans{0}.
+    \]
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 7.2 (Directed Graphs \& $r$-Step Connections)}{MATH 143: 2022--25 Q8(b)}
+\begin{enumerate}[label=(\alph*)]
+    \item See Day 7 Worked Example 7.2(a): $(M)_{12}=1$, $(M^2)_{12}=2$, $(M^3)_{12}=3$.
+    \item $A^2 = \begin{bmatrix}2&0&1&1\\1&1&1&1\\0&2&2&0\\2&0&1&1\end{bmatrix}$, $A^3 = \begin{bmatrix}1&3&3&1\\2&2&3&1\\4&0&2&2\\1&3&3&1\end{bmatrix}$. From $P_4$ to $P_3$ (entry $(4,3)$): $1$-step $= \ans{1}$, $2$-step $= \ans{1}$, $3$-step $= \ans{3}$.
+    \item Vertex matrix for $P_1,\dots,P_5$:
+    $\ans{M = \begin{bmatrix}0&1&1&0&0\\0&0&0&0&1\\1&0&0&1&0\\0&0&1&0&0\\0&0&1&0&0\end{bmatrix}}$.
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 7.3 (Hill $2$-Cipher Cryptography)}{MATH 143: 2021--25}
+Using standard letter numbering $A=1,\dots,Z=26\equiv 0 \pmod{26}$:
+\begin{enumerate}[label=(\alph*)]
+    \item Padding \texttt{DARKNIGHT} with \texttt{X} to \texttt{DARKNIGHTX} and multiplying pairs by $E = \begin{bsmallmatrix}1&3\\2&1\end{bsmallmatrix}$ mod $26$ gives $\ans{\texttt{GIYUOKEVNL}}$.
+    \item $E^{-1} \equiv \begin{bmatrix}16&5\\15&6\end{bmatrix}\pmod{26} \implies$ \texttt{SAKNOXAOJX} decodes to $\ans{\texttt{WELOVEMATH}}$.
+    \item $\det E = 3 \implies 3^{-1} \equiv 9 \pmod{26}$, $E^{-1} \equiv 9\begin{bmatrix}3&-6\\-2&5\end{bmatrix} \equiv \begin{bmatrix}1&24\\8&19\end{bmatrix} \pmod{26}$. Multiplying pairs of \texttt{GTNKGKDUSK} yields $\ans{\texttt{STRIKENOWW}}$ (``STRIKE NOW'').
+    \item Known plaintext \texttt{ATOM} $\leftrightarrow$ \texttt{JYQO}: $P = \begin{bmatrix}1&15\\20&13\end{bmatrix}$, $C = \begin{bmatrix}10&17\\25&15\end{bmatrix}$. Since $\det P = 13-300 = -287 \equiv 25 \equiv -1 \pmod{26}$, $P^{-1} \equiv \begin{bmatrix}13&15\\20&25\end{bmatrix}$, giving $E \equiv C P^{-1} \equiv \begin{bmatrix}2&3\\1&22\end{bmatrix}$, $E^{-1} \equiv \begin{bmatrix}24&5\\19&14\end{bmatrix} \pmod{26}$. Deciphering all $8$ pairs of \texttt{LNGIHGYBVRENJYQO} yields $\ans{\texttt{THEYSPLITTHEATOM}}$ (``THEY SPLIT THE ATOM'').
+\end{enumerate}
+\end{solblock}
+
+\begin{solblock}{Problem 7.4 (Computer Graphics Transformations)}{MATH 143: 2021--22 Q8(c)}
+\begin{enumerate}[label=(\roman*)]
+    \item View~I coordinate matrix: $V = \ans{\begin{bmatrix}0&1&1&0\\0&0&1&1\\0&0&0&0\end{bmatrix}}$.
+    \item Scaling matrix $S = \diag(-3/2, 1/2, 1)$ gives $SV = \ans{\begin{bmatrix}0&-3/2&-3/2&0\\0&0&1/2&1/2\\0&0&0&0\end{bmatrix}}$.
+    \item Rotation $R_z(-60^\circ) = \begin{bmatrix}1/2&\sqrt{3}/2&0\\-\sqrt{3}/2&1/2&0\\0&0&1\end{bmatrix}$ gives $R_z(-60^\circ)V = \ans{\begin{bmatrix}0&1/2&(1+\sqrt{3})/2&\sqrt{3}/2\\0&-\sqrt{3}/2&(1-\sqrt{3})/2&1/2\\0&0&0&0\end{bmatrix}}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.1, font=\scriptsize]
+    % Scaled View
+    \draw[->] (-2,0) -- (0.8,0) node[right]{$x$};
+    \draw[->] (0,-0.4) -- (0,1.0) node[above]{$y$};
+    \fill[iamtint] (0,0) rectangle (-1.5,0.5);
+    \draw[thick, iamnavy] (0,0) rectangle (-1.5,0.5);
+    \node[below] at (-0.75,-0.4) {Scaled View ($S V$)};
+    % Rotated View
+    \begin{scope}[xshift=3.8cm]
+        \draw[->] (-0.5,0) -- (1.8,0) node[right]{$x$};
+        \draw[->] (0,-1.1) -- (0,1.0) node[above]{$y$};
+        \fill[iamtint] (0,0) -- (0.5,-0.866) -- (1.366,-0.366) -- (0.866,0.5) -- cycle;
+        \draw[thick, iamteal] (0,0) -- (0.5,-0.866) -- (1.366,-0.366) -- (0.866,0.5) -- cycle;
+        \node[below] at (0.7,-1.1) {Rotated View ($R_z(-60^\circ)V$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{solblock}
+
+\end{document}

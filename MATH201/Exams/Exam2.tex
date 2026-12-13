@@ -1,0 +1,134 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.72in, top=0.68in, bottom=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\hrule height 0.6pt]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\mbox{\normalfont\textbf{[#1]}}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\setlist[enumerate]{leftmargin=1.8em, itemsep=5pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{Institute of Analytical Machines} \textbullet\ Department of Mathematics}\\[3pt]
+    {\LARGE\bfseries MATH 201: Linear Algebra}\\[4pt]
+    {\large\bfseries Comprehensive Examination --- Set II}
+\end{center}
+\vspace{3pt}
+\hrule height 1pt
+\vspace{5pt}
+
+\noindent
+{\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r@{}}
+\textbf{Time:} 3 Hours (180 Minutes) & \textbf{Full Marks:} 210 \\
+\textbf{Materials:} Closed-book; no calculators or electronic devices & \textbf{Standard Notations Apply}
+\end{tabular*}
+}
+\vspace{5pt}
+\hrule height 0.6pt
+\vspace{5pt}
+
+\noindent\textit{Instructions: There are two sections (Section A and Section B), each containing FOUR questions. Answer any THREE questions from Section A and any THREE questions from Section B. All questions carry equal marks (35 each). Show all essential steps clearly.}
+
+% ============================================================================
+\section*{Section A (Answer any THREE questions: $3 \times 35 = 105$ Marks)}
+% ============================================================================
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Determine the conditions on $b_1, b_2, b_3, b_4$ that guarantee consistency of the linear system \pts{13}
+        \[
+            x_1 + x_2 - x_3 + 2x_4 = b_1, \quad
+            2x_1 + 3x_2 - x_3 + x_4 = b_2, \quad
+            3x_1 + 4x_2 - 2x_3 + 3x_4 = b_3, \quad
+            x_1 + 2x_2 - x_4 = b_4.
+        \]
+        \item Determine whether each statement is true or false, and justify: \pts{10}
+        (i) Every matrix has a unique reduced row echelon form.
+        (ii) If $A$ and $B$ are $n \times n$ matrices, then $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+        (iii) The set of all $2\times 2$ singular matrices is a subspace of $M_{22}$.
+        (iv) If $Ax=0$ has $n > m$ (more unknowns than equations), then it has infinitely many solutions.
+        \item A one-way street network has flow rates (vehicles/hr): top-left node (in $200, x_2$; out $150, x_3$), top-right $A$ (in $300, x_3$; out $250, x_4$), bottom-right $B$ (in $100, x_4$; out $200, x_1$), bottom-left (in $150, x_1$; out $150, x_2$). Set up the linear system, solve it, and find the minimum flow required along $A \to B$ ($x_4$) to keep traffic flowing on all streets. \pts{12}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Find all values of $k$ for which the matrices $\begin{bmatrix}1&0\\0&k\end{bmatrix}$, $\begin{bmatrix}2&0\\1&1\end{bmatrix}$, $\begin{bmatrix}3&0\\k&0\end{bmatrix}$ are linearly independent in $M_{22}$. \pts{10}
+        \item Find bases for the row space, column space, and null space of \pts{15}
+        \[
+            A = \begin{bmatrix} 1 & 2 & -1 & 3 & 1 \\ 2 & 4 & 0 & 4 & 4 \\ -1 & -2 & 3 & -7 & 3 \\ 3 & 6 & -1 & 7 & 5 \end{bmatrix},
+        \]
+        and verify the Dimension Theorem.
+        \item Let $S = \{(x,y,z,t) \in \R^4 : x + 2y - z + t = 0\}$ and $T = \{(x,y,z,t) \in \R^4 : x - t = 0,\; y + z = 0\}$. Find a basis and the dimension of $S \cap T$. \pts{10}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Let $T: P_2 \to P_2$ be the linear operator defined by $T(p(x)) = p(2x + 1)$. \pts{15}
+        (i) Find $[T]_B$ relative to the standard basis $B = \{1, x, x^2\}$.
+        (ii) Use $[T]_B$ (the indirect procedure) to compute $T(2 - x + 3x^2)$, and verify directly.
+        \item Consider bases $B = \{(1,1)^T, (1,-1)^T\}$ and $B' = \{(2,1)^T, (1,3)^T\}$ for $\R^2$. Find the transition matrices from $B'$ to $B$ and from $B$ to $B'$. \pts{10}
+        \item Find the standard matrices on $\R^3$ for (i) the shear in the $xz$-direction by factor $k$, and (ii) the orthogonal projection onto the plane $y = x$, stating its Kernel and Range. \pts{10}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Let $W$ be the subspace of $\R^5$ spanned by $w_1 = (1,-2,1,0,3)$, $w_2 = (2,-4,3,1,4)$, $w_3 = (-1,2,1,2,-7)$. Find a basis for the orthogonal complement $W^\perp$. \pts{15}
+        \item Equip $\R^3$ with the weighted inner product $\langle u, v \rangle = 2u_1 v_1 + u_2 v_2 + 3u_3 v_3$. Apply the Gram--Schmidt process to transform $u_1 = (1,0,1)^T$, $u_2 = (1,2,0)^T$, $u_3 = (0,1,1)^T$ into an orthonormal basis $\{q_1, q_2, q_3\}$. \pts{20}
+    \end{enumerate}
+\end{enumerate}
+
+% ============================================================================
+\section*{Section B (Answer any THREE questions: $3 \times 35 = 105$ Marks)}
+% ============================================================================
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}, start=5]
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Write the system of differential equations $y_1' = 4y_1 - y_2,\; y_2' = 2y_1 + y_2$ in matrix form, solve it using diagonalization, and find the particular solution satisfying $y_1(0) = 1,\; y_2(0) = 2$. \pts{18}
+        \item Use the Cayley--Hamilton theorem to find the inverse of $A = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 2 \end{bmatrix}$. \pts{17}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Suppose a square matrix $A$ has characteristic polynomial $p(\lambda) = (\lambda + 2)(\lambda - 1)^3 (\lambda - 5)^2$. \pts{15}
+        (i) What is the size of $A$? (ii) Is $A$ invertible? (iii) How many eigenspaces does $A$ have? (iv) What condition on the eigenspaces guarantees that $A$ is diagonalizable?
+        \item For the symmetric matrix $A = \begin{bmatrix} 1 & 2 & -1 \\ 2 & 1 & 1 \\ -1 & 1 & 4 \end{bmatrix}$, find a nonsingular matrix $P$ such that $P^T A P = D$ is diagonal. State the rank, index, and signature, and identify the quadric surface $X^T A X = 1$. \pts{20}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Find an orthogonal change of variables $x = Qy$ that eliminates the cross-product term in $Q(x) = 3x_1^2 + 2x_2^2 + 3x_3^2 + 2x_1x_3$, and express $Q$ in terms of $y_1, y_2, y_3$. \pts{13}
+        \item Classify $B = \begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{bmatrix}$ as positive definite, negative definite, or indefinite using its eigenvalues. \pts{10}
+        \item Find a singular value decomposition (SVD) of $A = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$. \pts{12}
+    \end{enumerate}
+
+    \item \begin{enumerate}[label=(\alph*)]
+        \item Define skew-Hermitian matrix. Prove that all eigenvalues of a skew-Hermitian matrix are purely imaginary (or zero), and verify this along with orthogonality of eigenvectors for $S = \begin{bmatrix} 0 & 3+4i \\ -3+4i & 0 \end{bmatrix}$. \pts{12}
+        \item Decode the Hill $2$-cipher message \texttt{WBDPEMVI} given that the last four plaintext letters are \texttt{ABLE} (using $A=1, B=2, \dots, Z=26 \equiv 0 \pmod{26}$). \pts{13}
+        \item Let View~I be the unit square with vertices $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(0,1,0)$. Find the coordinate matrix after scaling by $2$ in $x$ and $-1/2$ in $y$, followed by a $90^\circ$ rotation about the $z$-axis, and sketch the final image. \pts{10}
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

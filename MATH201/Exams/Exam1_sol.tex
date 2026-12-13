@@ -1,0 +1,274 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.72in, top=0.7in, bottom=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{iamnavy}{RGB}{20,48,82}
+\definecolor{iamteal}{RGB}{26,102,116}
+\definecolor{iamcrimson}{RGB}{138,38,53}
+\definecolor{iamtint}{RGB}{243,247,252}
+\definecolor{iamgray}{RGB}{95,100,110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iamnavy,
+    urlcolor=iamteal,
+    pdftitle={MATH 201: Linear Algebra -- Comprehensive Exam Set I Solutions},
+    pdfauthor={Institute of Analytical Machines}
+}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{iamgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{iamgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\section}{\Large\bfseries\color{iamnavy}}{}{0em}{}[\vspace{2pt}{\color{iamnavy!30}\titlerule[0.8pt]}]
+
+\newenvironment{examsol}[2]{%
+    \par\medskip\noindent\textbf{\color{iamnavy}#1}\hfill{\small\textbf{\color{iamteal}[#2]}}\par\nopagebreak\vspace{2pt}%
+}{\par\medskip}
+
+\newtcolorbox{rubric}[1][Marking Scheme]{
+    enhanced, breakable,
+    colback=iamtint,
+    colframe=iamteal!70!black,
+    coltitle=white,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=4pt, bottom=4pt,
+    fonttitle=\bfseries\footnotesize,
+    title={#1}
+}
+
+\newcommand{\ans}[1]{\ifmmode{\color{iamcrimson}#1}\else\textbf{\color{iamcrimson}#1}\fi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ran}{\operatorname{Range}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Null}{\operatorname{Null}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\setlist[enumerate]{itemsep=2pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\sffamily\color{iamgray}\MakeUppercase{Institute of Analytical Machines} \textbullet\ Department of Mathematics}\\[3pt]
+    {\LARGE\bfseries\color{iamnavy} MATH 201: Linear Algebra}\\[4pt]
+    {\large\color{iamteal} Comprehensive Examination Set I --- Detailed Solutions \& Marking Scheme}
+\end{center}
+\vspace{4pt}
+{\color{iamnavy!40}\hrule height 1pt}
+\vspace{5pt}
+
+% ============================================================================
+\section*{Section A: Solutions (105 Marks + 35 Bonus Choice)}
+% ============================================================================
+
+\begin{examsol}{Question 1}{35 Marks = 18 + 17}
+\begin{enumerate}[label=(\alph*)]
+    \item Reducing the coefficient matrix to RREF:
+    \[
+    \begin{bmatrix}1&2&-1&3\\2&4&-1&7\\3&6&-2&10\end{bmatrix}
+    \xrightarrow{\substack{R_2-2R_1\\R_3-3R_1}}
+    \begin{bmatrix}1&2&-1&3\\0&0&1&1\\0&0&1&1\end{bmatrix}
+    \xrightarrow{\substack{R_3-R_2\\R_1+R_2}}
+    \begin{bmatrix}1&2&0&4\\0&0&1&1\\0&0&0&0\end{bmatrix}.
+    \]
+    Free variables $y=r, t=s$ ($r,s\in\R$) give $x=-2r-4s,\; z=-s$. Thus
+    \[
+    (x,y,z,t)^T = r(-2,1,0,0)^T + s(-4,0,-1,1)^T.
+    \]
+    \textbf{Basis:} $\ans{\{(-2,1,0,0)^T,\, (-4,0,-1,1)^T\}}$, \textbf{dimension:} $\ans{2}$.
+    \item Reducing the augmented matrix:
+    \[
+    \left[\begin{array}{ccc|c}1&1&1&2\\2&3&2&5\\2&3&k^2-2&k+3\end{array}\right]
+    \xrightarrow{\substack{R_2-2R_1\\R_3-2R_1}}
+    \left[\begin{array}{ccc|c}1&1&1&2\\0&1&0&1\\0&1&k^2-4&k-1\end{array}\right]
+    \xrightarrow{R_3-R_2}
+    \left[\begin{array}{ccc|c}1&1&1&2\\0&1&0&1\\0&0&k^2-4&k-2\end{array}\right].
+    \]
+    Examining row 3, $(k-2)(k+2)z = k-2$:
+    (i) \ans{No solution: $k = -2$} ($0z = -4$);
+    (ii) \ans{Unique solution: $k \neq \pm 2$};
+    (iii) \ans{Infinitely many solutions: $k = 2$} (row 3 is all zeros; $x=1-t, y=1, z=t$).
+\end{enumerate}
+\begin{rubric}
+(a) Row reduction to RREF (10), parametric general solution (4), basis and dimension (4). (b) Augmented RREF to isolate $k^2-4$ and $k-2$ (8), three cases justified (9).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 2}{35 Marks = 15 + 10 + 10}
+\begin{enumerate}[label=(\alph*)]
+    \item (i) Solution space of $2a-b-c=0,\; a+3b-d=0$, hence a \ans{subspace}. Writing $(a,b,2a-b,a+3b) = a(1,0,2,1)+b(0,1,-1,3)$ gives \textbf{basis} $\ans{\{(1,0,2,1),(0,1,-1,3)\}}$ and $\ans{\dim = 2}$.
+    (ii) $(0,0,0,0)$ violates $0 = 0+0+1$, so \ans{not a subspace}.
+    \item Placing $v_1,v_2,v_3,v_4$ as columns and reducing:
+    \[
+    \begin{bmatrix}1&2&0&3\\1&3&-1&2\\2&4&0&6\\0&1&-1&-1\end{bmatrix}
+    \xrightarrow{\text{RREF}}
+    \begin{bmatrix}1&0&2&5\\0&1&-1&-1\\0&0&0&0\\0&0&0&0\end{bmatrix}.
+    \]
+    Pivot columns are $1,2$, so \textbf{basis} $= \ans{\{v_1, v_2\}}$, with $\ans{v_3 = 2v_1 - v_2}$ and $\ans{v_4 = 5v_1 - v_2}$.
+    \item Place $u_1^T, u_2^T$ as rows of $U = \begin{bmatrix}1&2&-1&0\\0&1&2&1\end{bmatrix} \xrightarrow{\text{RREF}} \begin{bmatrix}1&0&-5&-2\\0&1&2&1\end{bmatrix}$. Basis of $\Null(U)$ is $\{(5,-2,1,0)^T, (2,-1,0,1)^T\}$, giving $\ans{A = \begin{bmatrix}5&-2&1&0\\2&-1&0&1\end{bmatrix}}$.
+\end{enumerate}
+\begin{rubric}
+(a) $8+7$ marks for subspace tests, basis, and dimension. (b) RREF (5), basis (2), linear combinations (3). (c) Orthogonal complement/null space method (6), valid $2\times 4$ matrix (4).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 3}{35 Marks = 18 + 17}
+\begin{enumerate}[label=(\alph*)]
+    \item Standard matrix $A = \begin{bmatrix}1&2&-1&1\\2&4&1&-1\\1&2&2&-2\end{bmatrix} \xrightarrow{\text{RREF}} \begin{bmatrix}1&2&0&0\\0&0&1&-1\\0&0&0&0\end{bmatrix}$.
+    (i) $\Ker(T)$ basis: $\ans{\{(-2,1,0,0)^T,\; (0,0,1,1)^T\}}$, $\ans{\dim \Ker(T) = 2}$.
+    (ii) Pivot columns $1, 3$ of $A$ give $\Ran(T)$ basis: $\ans{\{(1,2,1)^T,\; (-1,1,2)^T\}}$, $\ans{\dim \Ran(T) = 2}$.
+    Dimension Theorem: $2 + 2 = 4 = \dim(\R^4)$.
+    \item $R_z(60^\circ) = \begin{bmatrix}1/2&-\sqrt{3}/2&0\\\sqrt{3}/2&1/2&0\\0&0&1\end{bmatrix}$, $\text{Ref}_{xz} = \diag(1,-1,1)$, $\text{Proj}_{xy} = \diag(1,1,0)$.
+    \[
+    [T] = \text{Proj}_{xy}\,\text{Ref}_{xz}\,R_z(60^\circ) = \ans{\begin{bmatrix}1/2&-\sqrt{3}/2&0\\-\sqrt{3}/2&-1/2&0\\0&0&0\end{bmatrix}}, \qquad
+    T(4,2,-5) = \ans{\begin{bmatrix}2-\sqrt{3}\\-2\sqrt{3}-1\\0\end{bmatrix}}.
+    \]
+\end{enumerate}
+\begin{rubric}
+(a) RREF (6), $\Ker(T)$ basis \& dim (6), $\Ran(T)$ basis \& dim (4), Dimension Theorem (2). (b) Individual matrices (7), left-composition product (6), image of $(4,2,-5)$ (4).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 4}{35 Marks = 17 + 18}
+\begin{enumerate}[label=(\alph*)]
+    \item Writing $(x,y,z)^T = c_1 v_1 + c_2 v_2 + c_3 v_3$ gives $c_1 = \frac{x+y-z}{2}$, $c_2 = \frac{x-y+z}{2}$, $c_3 = \frac{-x+y+z}{2}$.
+    By linearity, $T(x,y,z) = c_1(2,1) + c_2(1,-1) + c_3(0,3) = \ans{\left(\frac{3x+y-z}{2},\; \frac{-3x+5y+z}{2}\right)}$, and $\ans{T(4,2,6) = (4, 2)}$.
+    \item Gram--Schmidt:
+    \begin{itemize}
+        \item $v_1 = (1,0,1)^T$, $\|v_1\|=\sqrt{2}$, $q_1 = \frac{1}{\sqrt{2}}(1,0,1)^T$.
+        \item $v_2 = (1,1,0)^T - \frac{1}{2}(1,0,1)^T = \left(\frac{1}{2}, 1, -\frac{1}{2}\right)^T$, $\|v_2\|=\frac{\sqrt{6}}{2}$, $q_2 = \frac{1}{\sqrt{6}}(1,2,-1)^T$.
+        \item $v_3 = (0,1,2)^T - \frac{2}{2}(1,0,1)^T - \frac{0}{3/2}(\frac{1}{2},1,-\frac{1}{2})^T = (-1,1,1)^T$, $\|v_3\|=\sqrt{3}$, $q_3 = \frac{1}{\sqrt{3}}(-1,1,1)^T$.
+    \end{itemize}
+    With $R = Q^T A$:
+    \[
+    \ans{Q = \begin{bmatrix}1/\sqrt{2}&1/\sqrt{6}&-1/\sqrt{3}\\0&2/\sqrt{6}&1/\sqrt{3}\\1/\sqrt{2}&-1/\sqrt{6}&1/\sqrt{3}\end{bmatrix}}, \qquad
+    \ans{R = \begin{bmatrix}\sqrt{2}&1/\sqrt{2}&\sqrt{2}\\0&\sqrt{6}/2&0\\0&0&\sqrt{3}\end{bmatrix}}.
+    \]
+\end{enumerate}
+\begin{rubric}
+(a) Solving for $c_1,c_2,c_3$ (8), formula for $T(x,y,z)$ (6), evaluating $T(4,2,6)$ (3). (b) Orthogonal/orthonormal vectors $q_1,q_2,q_3$ (12), $Q$ and $R$ matrices (6).
+\end{rubric}
+\end{examsol}
+
+% ============================================================================
+\section*{Section B: Solutions (105 Marks + 35 Bonus Choice)}
+% ============================================================================
+
+\begin{examsol}{Question 5}{35 Marks = 20 + 15}
+\begin{enumerate}[label=(\alph*)]
+    \item $A = \begin{bmatrix}1&1\\1&-1\\2&1\end{bmatrix}$, $b = \begin{bmatrix}2\\1\\4\end{bmatrix}$. Normal equations $A^T A \hat{x} = A^T b$:
+    \[
+    \begin{bmatrix}6&2\\2&3\end{bmatrix}\begin{bmatrix}\hat{x}_1\\\hat{x}_2\end{bmatrix} = \begin{bmatrix}11\\5\end{bmatrix}
+    \implies \ans{\hat{x} = \begin{bmatrix}23/14\\4/7\end{bmatrix}}.
+    \]
+    Error vector: $\ans{e = b - A\hat{x} = \left(-\frac{3}{14},\; -\frac{1}{14},\; \frac{1}{7}\right)^T}$; error: $\ans{\|e\| = \frac{\sqrt{14}}{14}}$.
+    Orthogonality: $A^T e = \begin{bmatrix}1&1&2\\1&-1&1\end{bmatrix}\begin{bmatrix}-3/14\\-1/14\\2/14\end{bmatrix} = \begin{bmatrix}0\\0\end{bmatrix}$, so $e \perp \Col(A)$.
+    \item $R_2\leftarrow R_2 - 2R_1$, $R_3\leftarrow R_3 + R_1$, then $R_3\leftarrow R_3 - R_2$ yields
+    \[
+    \ans{L = \begin{bmatrix}1&0&0\\2&1&0\\-1&1&1\end{bmatrix}}, \qquad
+    \ans{U = \begin{bmatrix}2&4&-2\\0&1&1\\0&0&4\end{bmatrix}}.
+    \]
+\end{enumerate}
+\begin{rubric}
+(a) $A^TA, A^Tb$ (6), $\hat{x}$ (5), $e$ and $\|e\|$ (5), $A^Te=0$ verification (4). (b) Multipliers in $L$ (8), upper triangular $U$ (7).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 6}{35 Marks = 20 + 15}
+\begin{enumerate}[label=(\alph*)]
+    \item Characteristic polynomial: $\det(\lambda I - A) = (\lambda-1)^2(\lambda-3)$.
+    For $\lambda = 1$: $\rank(I-A)=1 \implies E_1$ has basis $v_1=(-1,1,0)^T, v_2=(-1,0,1)^T$.
+    For $\lambda = 3$: $E_3$ has basis $v_3=(1,0,1)^T$. Since $3$ independent eigenvectors exist, $A$ is \ans{diagonalizable}:
+    \[
+    \ans{P = \begin{bmatrix}-1&-1&1\\1&0&0\\0&1&1\end{bmatrix}}, \quad
+    P^{-1} = \frac{1}{2}\begin{bmatrix}0&2&0\\-1&-1&1\\1&1&1\end{bmatrix}, \quad
+    D = \diag(1,1,3),
+    \]
+    \[
+    \ans{A^{10} = P D^{10} P^{-1} = \begin{bmatrix}29525&29524&29524\\0&1&0\\29524&29524&29525\end{bmatrix}}.
+    \]
+    (Note $\frac{3^{10}+1}{2} = \frac{59049+1}{2} = 29525$ and $\frac{3^{10}-1}{2} = 29524$.)
+    \item Column sums $=1 \implies p_{21}=0.3,\; p_{12}=0.2,\; p_{23}=0.4$ (all $>0$, so $P$ is regular). Solving $(I-P)q=0$ with $\sum q_i=1$ yields $\ans{q = \left(\frac{1}{3},\; \frac{11}{27},\; \frac{7}{27}\right)^T}$.
+\end{enumerate}
+\begin{rubric}
+(a) Eigenvalues (5), eigenspaces/vectors (6), $P, P^{-1}, D$ (4), $A^{10}$ (5). (b) Definition (3), missing entries (4), steady-state vector (8).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 7}{35 Marks = 12 + 11 + 12}
+\begin{enumerate}[label=(\alph*)]
+    \item Matrix $A = \begin{bmatrix}7&-3\sqrt{3}\\-3\sqrt{3}&13\end{bmatrix}$ has $\lambda_1=4,\; q_1=\frac{1}{2}(\sqrt{3},1)^T$ and $\lambda_2=16,\; q_2=\frac{1}{2}(-1,\sqrt{3})^T$. Pure rotation by $\ans{\theta = 30^\circ}$ ($\pi/6$) gives $4x'^2 + 16y'^2 = 16 \implies \ans{\frac{x'^2}{4} + y'^2 = 1}$ (\ans{ellipse}).
+    \item Symmetric matrix $C = \begin{bmatrix}2&1&0\\1&3&-1\\0&-1&k\end{bmatrix}$ has $\Delta_1=2>0$, $\Delta_2=5>0$, $\Delta_3=5k-2$.
+    Thus (i) positive definite iff $\ans{k > 2/5}$; (ii) indefinite iff $\ans{k < 2/5}$.
+    \item $A^T A = \diag(4, 2)$, so $\sigma_1=2, \sigma_2=\sqrt{2}$, $V=I_2$. Then $u_1 = (1,0,0)^T$, $u_2 = \frac{1}{\sqrt{2}}(0,1,1)^T$, and $u_3 = \frac{1}{\sqrt{2}}(0,-1,1)^T$:
+    \[
+    \ans{A = \begin{bmatrix}1&0&0\\0&1/\sqrt{2}&-1/\sqrt{2}\\0&1/\sqrt{2}&1/\sqrt{2}\end{bmatrix}
+    \begin{bmatrix}2&0\\0&\sqrt{2}\\0&0\end{bmatrix}
+    \begin{bmatrix}1&0\\0&1\end{bmatrix}}.
+    \]
+\end{enumerate}
+\begin{rubric}
+(a) Eigenvalues \& eigenvectors (6), rotation angle \& standard ellipse (6). (b) Leading principal minors (6), conditions on $k$ (5). (c) Singular values \& $V$ (4), $U$ and $\Sigma$ (8).
+\end{rubric}
+\end{examsol}
+
+\begin{examsol}{Question 8}{35 Marks = 13 + 11 + 11}
+\begin{enumerate}[label=(\alph*)]
+    \item $\det(\lambda I - H) = \lambda^2 - 4\lambda - 5 = (\lambda-5)(\lambda+1) \implies \ans{\lambda = 5, -1 \in \R}$.
+    Eigenvectors: $v_1 = (1-2i, 1)^T$ ($\lambda=5$, $\|v_1\|=\sqrt{6}$) and $v_2 = (-1+2i, 5)^T$ ($\lambda=-1$, $\|v_2\|=\sqrt{30}$).
+    Orthogonality: $v_1^* v_2 = (1+2i)(-1+2i) + 1\cdot 5 = -5 + 5 = 0$.
+    Unitary matrix: $\ans{P = \begin{bmatrix}(1-2i)/\sqrt{6} & (-1+2i)/\sqrt{30} \\ 1/\sqrt{6} & 5/\sqrt{30}\end{bmatrix}}$ satisfies $P^* H P = \diag(5, -1)$.
+    \item Directed edges: $P_1\to P_2, P_3$; $P_2\to P_3, P_4$; $P_3\to P_1, P_4$; $P_4\to P_1, P_2$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85, >=Latex, font=\scriptsize]
+        \node[circle,fill,inner sep=1.2pt,label=above left:$P_1$] (P1) at (0,1.2) {};
+        \node[circle,fill,inner sep=1.2pt,label=above right:$P_2$] (P2) at (1.6,1.2) {};
+        \node[circle,fill,inner sep=1.2pt,label=below right:$P_3$] (P3) at (1.6,0) {};
+        \node[circle,fill,inner sep=1.2pt,label=below left:$P_4$] (P4) at (0,0) {};
+        \draw[->] (P1) -- (P2);
+        \draw[<->] (P1) -- (P3);
+        \draw[->] (P2) -- (P3);
+        \draw[<->] (P2) -- (P4);
+        \draw[->] (P3) -- (P4);
+        \draw[->] (P4) -- (P1);
+    \end{tikzpicture}
+    \end{center}
+    $M^2 = \begin{bmatrix}1&0&1&2\\2&1&0&1\\1&2&1&0\\0&1&2&1\end{bmatrix}$, $M^3 = \begin{bmatrix}3&3&1&1\\1&3&3&1\\1&1&3&3\\3&1&1&3\end{bmatrix}$.
+    From $P_1$ to $P_3$: $1$-step $= \ans{1}$; $2$-step $= \ans{1}$ ($P_1\to P_2\to P_3$); $3$-step $= \ans{1}$ ($P_1\to P_3\to P_1\to P_3$).
+    \item $\det E = 6 - 5 = 1$, so $E^{-1} \equiv \begin{bmatrix}2&-5\\-1&3\end{bmatrix} \equiv \begin{bmatrix}2&21\\25&3\end{bmatrix} \pmod{26}$.
+    Cipher pairs \texttt{CD}=(3,4), \texttt{OX}=(15,24), \texttt{OK}=(15,11) map to $(12,9)=\texttt{LI}$, $(14,5)=\texttt{NE}$, $(1,18)=\texttt{AR}$, decoding to \ans{\texttt{LINEAR}}.
+\end{enumerate}
+\begin{rubric}
+(a) Real eigenvalues (4), orthogonal eigenvectors (4), unitary $P$ (5). (b) Digraph (4), $M^2, M^3$ (4), walk counts \& listing (3). (c) $E^{-1}\bmod 26$ (5), decrypted plaintext (6).
+\end{rubric}
+\end{examsol}
+
+\end{document}

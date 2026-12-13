@@ -1,0 +1,375 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.65in, top=0.62in, bottom=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% Minimal headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Compact B&W section headings
+\titleformat{\section}{\large\bfseries}{Day \thesection:}{0.5em}{}[\vspace{2pt}\hrule height 0.6pt]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\newcommand{\probref}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill{\footnotesize\normalfont\textit{[#1]}}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ran}{\operatorname{Range}}
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3pt, topsep=2pt, parsep=1pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{Institute of Analytical Machines} \textbullet\ Department of Mathematics}\\[2pt]
+    {\Large\bfseries MATH 201: Linear Algebra}\\[3pt]
+    {\normalsize\bfseries 7-Day Comprehensive Assignment Problem Set}
+\end{center}
+\vspace{2pt}
+\hrule height 0.8pt
+\vspace{3pt}
+\noindent\footnotesize\textit{Sources:} Complete Linear Algebra problem archive from BUET Term Final Examinations---MATH 143 (2021--22 to 2024--25) and MATH 247 (2016--17 to 2021--22). All unique problems and question types across all 10 papers are included in condensed B\&W form; write full solutions on separate sheets.
+\vspace{3pt}
+\hrule height 0.4pt
+
+% ============================================================================
+\section{Linear Systems, Matrix Algebra \& Applications}
+% ============================================================================
+\begin{enumerate}[label=\textbf{1.\arabic*.}]
+    \item \textbf{Homogeneous Gauss--Jordan Elimination} \probref{MATH 143: 2021--22 Q1(a)} \\
+    Solve the system by reducing the coefficient matrix to canonical form (Gauss--Jordan elimination), and write down a basis and dimension of the solution space:
+    $x+2y+3z+t=0,\; 2x+4y+7z+4t=0,\; 3x+6y+10z+5t=0$.
+
+    \item \textbf{RREF of $4\times 4$ Systems} \probref{MATH 143: 2022--23 Q1(a); MATH 247: 2021--22 Q1(a)} \\
+    Reduce the augmented matrix to reduced row echelon form (canonical form) to solve:
+    \begin{enumerate}[label=(\roman*)]
+        \item $x-y+2z-w=-1,\quad 2x+y-2z-2w=-2,\quad -x+2y-4z+w=-1,\quad 3x-3w=-3$.
+        \item $x_1-x_2+2x_3-x_4=-1,\quad 2x_1+x_2-2x_3-2x_4=-2,\quad -x_1+2x_2-4x_3+x_4=1,\quad 3x_1-3x_4=-3$.
+    \end{enumerate}
+
+    \item \textbf{Gaussian Elimination Systems} \probref{MATH 247: 2016--17 Q1(a); 2017--18 Q1(a); 2018--19 Q1(a); 2019--20 Q1(a); 2020--21 Q1(a)} \\
+    Solve each linear system by Gaussian or Gauss--Jordan elimination:
+    \begin{enumerate}[label=(\roman*)]
+        \item $x-y+z-r+s=1,\; 2x-y+3z+4s=2,\; 3x-2y+2z+r+s=1,\; x+z+2r+s=0$.
+        \item $3x_1+2x_2-x_3=-15,\; 5x_1+3x_2+2x_3=0,\; 3x_1+x_2+3x_3=11,\; -6x_1-4x_2+2x_3=30$.
+        \item $x-2y-3z=-4,\; 2x+3y+4z=8,\; 4x-2y-2z=2$.
+        \item $w+2x-y=4,\; x-y=3,\; w+3x-2y=7,\; 2u+4v+w+7x=7$.
+        \item $x_1+3x_2+x_4=0,\; x_1+4x_2+2x_3=0,\; -2x_2-2x_3-x_4=0,\; 2x_1-4x_2+x_3+x_4=0,\; x_1-2x_2-x_3+x_4=0$.
+    \end{enumerate}
+
+    \item \textbf{Parameter-Dependent Consistency} \probref{MATH 143: 2021--22 Q1(b); 2022--23 Q1(b)} \\
+    Determine the values of the parameter for which each system has (i) no solution, (ii) a unique solution, or (iii) infinitely many solutions (justify your answer):
+    \begin{enumerate}[label=(\alph*)]
+        \item $x+2y-3z=4,\quad 3x-y+5z=2,\quad 4x+y+(a^2-14)z=a+2$.
+        \item $x+y-z=1,\quad 2x+3y+kz=3,\quad x+ky+3z=2$.
+    \end{enumerate}
+
+    \item \textbf{Consistency Conditions \& Determinant Criterion} \probref{MATH 143: 2023--24 Q1(b); 2024--25 Q1(a)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Determine the conditions on $b_1, b_2, b_3, b_4$ so that the system $x_1-x_2+3x_3+2x_4=b_1$, $-2x_1+x_2+5x_3+x_4=b_2$, $-3x_1+2x_2+2x_3-x_4=b_3$, $4x_1-3x_2+x_3+3x_4=b_4$ is consistent.
+        \item By examining the determinant of the coefficient matrix, find the condition on $\alpha, \beta$ for which $x+y+\alpha z=0$, $x+y+\beta z=0$, $\alpha x+\beta y+z=0$ has a nontrivial solution.
+    \end{enumerate}
+
+    \item \textbf{Matrix Properties True/False} \probref{MATH 143: 2023--24 Q1(a)} \\
+    Determine whether each statement is true or false, and justify: (i) Every matrix has a unique echelon form. (ii) All leading $1$'s in a matrix in row echelon form must occur in different columns. (iii) If a linear system has more unknowns than equations, it must have infinitely many solutions. (iv) For every square matrix $A$, $\operatorname{tr}(A^T) = \operatorname{tr}(A)$. (v) If $B$ has a column of zeros, then so does $AB$ (when defined).
+
+    \item \textbf{Leontief Open Economy Model} \probref{MATH 143: 2023--24 Q1(c)} \\
+    A company produces Web design, software, and networking services as an open economy with input required per dollar of output given by: Web Design consumes $(\$0.40, \$0.30, \$0.15)$ from (Web, Soft, Net); Software consumes $(\$0.20, \$0.35, \$0.10)$; Networking consumes $(\$0.45, \$0.30, \$0.20)$. (i) Find the consumption matrix $C$. (ii) Using row reduction, find the production vector meeting open-sector demand $(\$5400, \$2700, \$900)$.
+
+    \item \textbf{Network Traffic Flow} \probref{MATH 143: 2024--25 Q1(c)} \\
+    Consider the one-way street network shown below (flow rates in vehicles/hr), with intersections top-left (in $300$, out $400$, in $x_2$, out $x_3$), top-right $A$ (in $750$, out $250$, in $x_3$, out $x_4$), bottom-right $B$ (in $200$, out $300$, in $x_4$, out $x_1$), bottom-left (out $400$, in $100$, out $x_2$, in $x_1$).
+    (i) Set up the linear system for $x_1, x_2, x_3, x_4$. (ii) Solve the system. (iii) Find the minimum required flow along road $A\to B$ ($x_4$) to keep traffic flowing on all roads.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85, >=Latex, font=\scriptsize]
+        \draw[->] (-2,0.8) -- (-1,0.8) node[midway,below]{$300$};
+        \draw[->] (-1,0.8) -- (-1,1.6) node[midway,right]{$400$};
+        \draw[->] (-1,0.8) -- (1,0.8) node[midway,above]{$x_3$};
+        \draw[->] (1,1.6) -- (1,0.8) node[midway,left]{$750$};
+        \draw[->] (1,0.8) -- (2,0.8) node[midway,above]{$250$};
+        \draw[->] (1,0.8) -- (1,-0.6) node[midway,right]{$x_4$};
+        \draw[->] (2,-0.6) -- (1,-0.6) node[midway,above]{$200$};
+        \draw[->] (1,-0.6) -- (1,-1.4) node[midway,right]{$300$};
+        \draw[->] (1,-0.6) -- (-1,-0.6) node[midway,below]{$x_1$};
+        \draw[->] (-1,-0.6) -- (-2,-0.6) node[midway,above]{$400$};
+        \draw[->] (-1,-1.4) -- (-1,-0.6) node[midway,left]{$100$};
+        \draw[->] (-1,-0.6) -- (-1,0.8) node[midway,left]{$x_2$};
+        \fill (-1,0.8) circle (1.4pt) (1,0.8) circle (1.4pt) node[below left=-1pt]{$A$} (1,-0.6) circle (1.4pt) node[above left=-1pt]{$B$} (-1,-0.6) circle (1.4pt);
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+% ============================================================================
+\section{Vector Spaces, Subspaces, Basis \& Fundamental Subspaces}
+% ============================================================================
+\begin{enumerate}[label=\textbf{2.\arabic*.}]
+    \item \textbf{Definitions \& Subspace Tests in $\R^3$} \probref{MATH 143: 2021--22 Q2(a), 2022--23 Q2(a); MATH 247: 2016--17 Q1(b)} \\
+    Define basis and dimension of a vector space. Test whether each subset of $\R^3$ is a subspace: (i) $\{(a,1,1) : a\in\R\}$, (ii) $\{(a,b,c) : b = a+c\}$, (iii) $\{(a,b,c) : a \ge b\}$.
+
+    \item \textbf{Subspace Tests in $\R^4$ with Basis \& Dimension} \probref{MATH 143: 2022--23 Q2(b), 2023--24 Q3(c); MATH 247: 2019--20 Q2(a)} \\
+    Determine whether each subset of $\R^4$ is a subspace; if so, find a basis and its dimension:
+    (i) $\{(a,b,c,d) : d=a+b,\; c=a-b\}$,
+    (ii) $\{(a,b,c,d) : d=2a+7c,\; 3c=2a-5b\}$,
+    (iii) $\{(a,b,c,d) : a=b=c=d\}$.
+
+    \item \textbf{Matrix Subspaces \& Independence} \probref{MATH 143: 2024--25 Q1(b); MATH 247: 2017--18 Q1(b), 2020--21 Q2(a)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item In $M_{22}(\R)$, test whether $W$ is a subspace if (i) $W = \{A : \det A \neq 0\}$, (ii) $W = \{A : A^2 = A\}$.
+        \item Define vector space and subspace. Show that the set of symmetric matrices in $M_{nn}$ is a subspace, whereas the set of invertible matrices in $M_{nn}$ is not.
+        \item Find all values of $k$ for which $\begin{bmatrix}1&0\\1&k\end{bmatrix}, \begin{bmatrix}-1&0\\k&1\end{bmatrix}, \begin{bmatrix}2&0\\1&3\end{bmatrix}$ are linearly independent in $M_{22}$.
+    \end{enumerate}
+
+    \item \textbf{Linear Independence of Polynomials} \probref{MATH 247: 2020--21 Q3(a); 2021--22 Q2(a)} \\
+    Determine whether the following sets of polynomials in $P_2$ are linearly independent or dependent:
+    (i) $p_1 = 1-x+2x^2$, $p_2 = 3+x$, $p_3 = 5-x+4x^2$, $p_4 = -2-2x+2x^2$.
+    (ii) $p_1 = 2-x+4x^2$, $p_2 = 3+6x+2x^2$, $p_3 = 2+10x-4x^2$.
+
+    \item \textbf{Subset Basis Extraction \& Linear Combinations} \probref{MATH 143: 2021--22 Q2(b); 2022--23 Q2(c)} \\
+    For each list, find a subset forming a basis for the spanned subspace, and express every vector not in the basis as a linear combination of the basis vectors:
+    \begin{enumerate}[label=(\alph*)]
+        \item $v_1=(1,-2,0,3)$, $v_2=(2,-5,-3,6)$, $v_3=(0,1,3,0)$, $v_4=(2,-1,4,-7)$, $v_5=(5,-8,1,2)$.
+        \item $u_1=(1,-1,5,2)$, $u_2=(-2,3,1,0)$, $u_3=(4,-5,9,4)$, $u_4=(0,4,2,-3)$, $u_5=(-7,18,2,-8)$.
+    \end{enumerate}
+
+    \item \textbf{Subspace Intersection} \probref{MATH 247: 2016--17 Q2(a)} \\
+    Let $S = \{(x,y,z,t)\in\R^4 : y-2z+t=0\}$ and $T = \{(x,y,z,t)\in\R^4 : x-t=0,\; y-2z=0\}$. Find a basis and the dimension of $S \cap T$.
+
+    \item \textbf{Solution Space \& Spanning Test} \probref{MATH 247: 2017--18 Q1(c); MATH 143: 2024--25 Q2(b)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Find a basis and dimension of the solution space (null space) of $2x_1+2x_2-x_3+x_5=0$, $-x_1-x_2+2x_3-3x_4+x_5=0$, $x_1+x_2-2x_3-x_5=0$, $x_3+x_4+x_5=0$.
+        \item Let $W$ be the solution space of $Ax=0$ for $A = \begin{bsmallmatrix}0&1&-1&1\\0&2&-2&2\\0&3&-3&3\end{bsmallmatrix}$. Does $\{u=(1,1,1,0),\, v=(0,-1,0,1)\}$ span $W$?
+    \end{enumerate}
+
+    \item \textbf{Prescribed Null Space} \probref{MATH 143: 2024--25 Q2(c)} \\
+    Construct a matrix whose null space consists of all linear combinations of $v_1 = (1,-1,3,2)^T$ and $v_2 = (2,0,-2,4)^T$.
+
+    \item \textbf{Fundamental Subspaces, Rank--Nullity \& Parametric Rank} \probref{MATH 247: 2018--19 Q2(a); 2019--20 Q2(c); 2020--21 Q2(c); 2021--22 Q2(c); MATH 143: 2023--24 Q2(c)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Find bases for the row space, column space, and/or null space as needed, and verify the Dimension Theorem for:
+        \[
+        A_1 = \begin{bmatrix}1&-1&3\\5&-4&-4\\7&-6&2\end{bmatrix},\quad
+        A_2 = \begin{bmatrix}1&4&5&6&9\\3&-2&1&4&-1\\-1&0&-1&-2&-1\\2&3&5&7&8\end{bmatrix},\quad
+        A_3 = \begin{bmatrix}1&3&1&3\\0&1&1&0\\-3&0&6&-1\\3&4&-2&1\\2&0&-4&-2\end{bmatrix},\quad
+        A_4 = \begin{bmatrix}1&2&1&3&1\\2&5&5&6&4\\3&7&6&11&6\\1&5&10&8&9\end{bmatrix}.
+        \]
+        \item Define rank. Find all values of $r, s$ for which $\begin{bsmallmatrix}1&0&0\\0&r-2&2\\0&s-1&r+2\\0&0&3\end{bsmallmatrix}$ has rank $1$; has rank $2$.
+    \end{enumerate}
+\end{enumerate}
+
+% ============================================================================
+\section{Linear Transformations, Matrix Representations \& Geometry}
+% ============================================================================
+\begin{enumerate}[label=\textbf{3.\arabic*.}]
+    \item \textbf{Kernel \& Range Subspace Proofs} \probref{MATH 247: 2017--18 Q2(b)} \\
+    If $T: V \to W$ is a linear transformation, prove that (i) $\Ker(T)$ is a subspace of $V$, and (ii) $\Ran(T)$ is a subspace of $W$.
+
+    \item \textbf{Kernel, Range, Rank \& Nullity of Linear Maps} \probref{MATH 247: 2016--17 Q2(b), 2017--18 Q2(c), 2019--20 Q3(b); MATH 143: 2022--23 Q3(a), 2023--24 Q4(a)} \\
+    Test linearity (for (e)), and find bases and dimensions of $\Ker(T)$ and $\Ran(T)$ (rank and nullity) for:
+    (a) $T(x,y,z) = (x+2y, y-z, x+2z)$,
+    (b) $T(x,y,z) = (x+2y-z, 2x+y+z, y+z)$,
+    (c) $T(x,y,z,t) = (x-y+z+t, x+2z-t, x+y+3z-3t)$,
+    (d) $T(x,y,s,t) = (4x+y-2s-3t, 2x+y+s-4t, 6x-9s+9t)$,
+    (e) $T(x,y,z) = (x+2y-z, y+z, x+y-2z)$.
+
+    \item \textbf{Standard Matrices, Compositions \& Invertibility} \probref{MATH 247: 2016--17 Q1(c), 2020--21 Q3(b), 2021--22 Q2(b)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Find the standard matrix of $T(x,y,z) = (3x+5y-z, 4x-y+z, 3x+2y-z)$ and compute $T(-1,2,4)$.
+        \item Let $T_1(x_1,x_2,x_3)=(4x_1, -2x_1+x_2, -x_1-3x_2)$ and $T_2(x_1,x_2,x_3)=(x_1+2x_2, -x_3, 4x_1-x_3)$. Find the standard matrices for $T_1, T_2, T_2\circ T_1$, and $T_1\circ T_2$.
+        \item Determine whether $T(x,y,z) = (x-y, x+z, x+y+2z)$ on $\R^3$ is invertible; if so, find $T^{-1}(x,y,z)$.
+    \end{enumerate}
+
+    \item \textbf{Formula for $T$ from Basis Images} \probref{MATH 143: 2021--22 Q4(a), 2022--23 Q4(a), 2024--25 Q3(b); MATH 247: 2018--19 Q3(a), 2021--22 Q3(a)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Given basis $S = \{v_1=(1,2,1), v_2=(2,9,0), v_3=(3,3,4)\}$ for $\R^3$ and $T:\R^3\to\R^2$ with $T(v_1)=(1,0), T(v_2)=(-1,1), T(v_3)=(0,1)$, find $T(x,y,z)$ and compute $T(7,13,7)$ and $T(7,-3,5)$.
+        \item Given basis $S = \{u=(1,1,1), v=(1,1,0), w=(1,0,0)\}$ for $\R^3$ and $T:\R^3\to\R^3$ with $T(u)=(2,-1,4), T(v)=(3,0,1), T(w)=(-1,5,1)$, find $T(x,y,z)$ and compute $T(2,-3,5)$.
+    \end{enumerate}
+
+    \item \textbf{Matrix Representation $[T]_B$ \& Transition Matrices} \probref{MATH 247: 2016--17 Q2(c), 2017--18 Q2(a); MATH 143: 2023--24 Q3(b), 2024--25 Q3(c)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item For $B=\{(1,0)^T,(0,1)^T\}$ and $B'=\{(2,1)^T,(-3,4)^T\}$, find transition matrices $B'\to B$ and $B\to B'$, and compute $[w]_{B'}$ if $[w]_B = (3,-5)^T$.
+        \item Let $A = \begin{bsmallmatrix}1&3\\-2&5\end{bsmallmatrix}$ be $[T]_B$ for $T:\R^2\to\R^2$ relative to $B=\{v_1=(1,3)^T, v_2=(-1,4)^T\}$. Find $[T(v_1)]_B, [T(v_2)]_B$, $T(v_1), T(v_2)$, a formula for $T([x_1,x_2]^T)$, and $T([1,1]^T)$.
+        \item Let $T: P_2 \to P_2$ be $T(p(x)) = p(3x-5)$. Find $[T]_B$ relative to $B = \{1, x, x^2\}$, compute $T(1+2x+3x^2)$ indirectly, and verify directly.
+    \end{enumerate}
+
+    \item \textbf{Orthogonal Projections onto Planes} \probref{MATH 143: 2021--22 Q3(b); MATH 247: 2018--19 Q3(b)} \\
+    Find the Kernel and Range (with basis and dimension) of the orthogonal projection in $\R^3$ onto (i) the plane $x=z$, and (ii) the plane $y=x$.
+
+    \item \textbf{Geometric Operators \& Compositions in $\R^3$} \probref{MATH 143: 2021--22 Q3(a), 2022--23 Q3(b)-(c), 2023--24 Q2(a); MATH 247: 2019--20 Q2(b), 2020--21 Q2(b)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item List the standard matrices for reflections about the $xy$-, $xz$-, and $yz$-planes and projections onto the $xy$-, $xz$-, and $yz$-planes.
+        \item Find the standard matrix of each composition on $\R^3$ and evaluate the requested image:
+        (i) rotation $45^\circ$ about $y$-axis, reflection about $yz$-plane, dilation $k=\sqrt{2}$; find $T(3,-4,9)$.
+        (ii) rotation $30^\circ$ about $y$-axis, reflection about $xy$-plane, projection onto $yz$-plane; find $T(2,-1,4)$.
+        (iii) rotation $-30^\circ$ about $y$-axis, reflection about $zx$-plane, projection onto $yz$-plane; is it one-to-one?
+        (iv) rotation $60^\circ$ about $y$-axis, reflection about $yz$-plane, dilation $k=2$; find $T(2,-1,4)$.
+        (v) rotation $60^\circ$ about $z$-axis, reflection about $xy$-plane, contraction $k=1/2$; find $T(2,1,-1)$ and interpret geometrically.
+    \end{enumerate}
+
+    \item \textbf{3D Shears} \probref{MATH 143: 2023--24 Q3(a)} \\
+    The shear in $\R^3$ in the $xy$-direction by factor $k$ maps $(x,y,z) \mapsto (x+kz, y+kz, z)$. (i) Find its standard matrix. (ii) Define the shears in the $xz$- and $yz$-directions by factor $k$ and find their standard matrices.
+\end{enumerate}
+
+% ============================================================================
+\section{Inner Products, Gram--Schmidt, QR, LU \& Least Squares}
+% ============================================================================
+\begin{enumerate}[label=\textbf{4.\arabic*.}]
+    \item \textbf{Orthogonal Complements} \probref{MATH 143: 2022--23 Q4(b), 2023--24 Q2(b), 2024--25 Q4(a)} \\
+    Define orthogonal complement. Find a basis for:
+    (a) $(\Row(A))^\perp$ where $A = \begin{bsmallmatrix}1&4&5&6&9\\3&-2&1&4&-1\\-1&0&-1&-2&-1\\2&3&5&7&8\end{bsmallmatrix}$ (and verify the Dimension Theorem),
+    (b) $W^\perp$ where $W = \Span\{(1,3,-2,0,2,0),\, (2,6,-5,-2,4,-3),\, (0,0,5,10,0,15),\, (2,6,0,8,4,18)\} \subseteq \R^6$.
+
+    \item \textbf{Gram--Schmidt \& $QR$-Decomposition} \probref{MATH 143: 2021--22 Q4(b), 2022--23 Q4(c), 2023--24 Q4(b), 2024--25 Q4(b); MATH 247: 2016--22 Q3} \\
+    Apply the Gram--Schmidt process (with Euclidean inner product unless stated) to obtain an orthogonal basis $\{v_i\}$ and orthonormal basis $\{q_i\}$:
+    \begin{enumerate}[label=(\alph*)]
+        \item $u_1=(1,1,1),\; u_2=(0,1,1),\; u_3=(0,0,1)$.
+        \item $u_1=(1,1,1),\; u_2=(1,1,0),\; u_3=(1,0,0)$ (verify orthonormality).
+        \item $u_1=(1,-1,0),\; u_2=(2,0,-2),\; u_3=(3,-3,3)$, and write the $QR$-decomposition of $A=[u_1\ u_2\ u_3]$.
+        \item $u_1=(1,0,0),\; u_2=(3,7,-2),\; u_3=(0,4,1)$, and write the $QR$-decomposition of $A=[u_1\ u_2\ u_3]$.
+        \item $u_1=(0,2,1,0),\; u_2=(1,-1,0,0),\; u_3=(1,2,0,-1),\; u_4=(1,0,0,1)$ in $\R^4$.
+        \item With weighted inner product $\langle u, v \rangle = u_1 v_1 + 2u_2 v_2 + 3u_3 v_3$ on $\R^3$: $u_1=(0,1,2),\; u_2=(-1,0,1),\; u_3=(-1,1,3)$.
+    \end{enumerate}
+
+    \item \textbf{Least Squares Theory \& Computation} \probref{MATH 143: 2021--22 Q5(a), 2022--23 Q5(a)-(b), 2023--24 Q5(a)-(b), 2024--25 Q5(a)-(b)} \\
+    Define least squares solution, least squares error vector, and least squares error; explain why the error vector is unique even when there are infinitely many least squares solutions. For each system, find all least squares solutions, the error vector $e$, and the error $\|e\|$, and verify $e \perp \Col(A)$:
+    \begin{enumerate}[label=(\alph*)]
+        \item $3x_1+2x_2-x_3=2,\quad x_1-4x_2+3x_3=-2,\quad x_1+10x_2-7x_3=1$.
+        \item $x-3y-2z=-7,\quad 2x+y+3z=0,\quad y+z=7$.
+    \end{enumerate}
+
+    \item \textbf{Triangular Matrices \& $LU$-Decomposition} \probref{MATH 143: 2021--22 Q5(b), 2022--23 Q5(c), 2023--24 Q5(c), 2024--25 Q5(c)} \\
+    State properties of triangular matrices with examples, and find an $LU$-decomposition of:
+    \[
+    \text{(a) } A = \begin{bmatrix}6&-2&0\\9&-1&1\\3&7&5\end{bmatrix}, \qquad
+    \text{(b) } B = \begin{bmatrix}2&6&2\\-3&-8&0\\4&9&2\end{bmatrix}.
+    \]
+\end{enumerate}
+
+% ============================================================================
+\section{Eigenvalues, Diagonalization, Cayley--Hamilton \& Markov Chains}
+% ============================================================================
+\begin{enumerate}[label=\textbf{5.\arabic*.}]
+    \item \textbf{Reading Characteristic Polynomials} \probref{MATH 143: 2024--25 Q3(a)} \\
+    Suppose the characteristic polynomial of a matrix $A$ is $p(\lambda) = (\lambda-1)(\lambda-3)^2(\lambda-4)^3$. Explaining your reasoning: (i) What is the size of $A$? (ii) Is $A$ invertible? (iii) How many eigenspaces does $A$ have?
+
+    \item \textbf{Eigenvalues, Diagonalization \& Matrix Powers} \probref{MATH 143: 2021--22 to 2024--25 Q6(a); MATH 247: 2016--22 Q1(b), Q3} \\
+    State the condition for a square matrix to be diagonalizable. For each matrix, find all eigenvalues, eigenspaces/eigenvectors, determine whether $A$ is diagonalizable, find $P$ (if possible) with $P^{-1}AP = D$, and compute the stated power:
+    \begin{enumerate}[label=(\alph*)]
+        \item $A_1 = \begin{bsmallmatrix}0&0&-2\\1&2&1\\1&0&3\end{bsmallmatrix}$, find $A_1^{13}$.
+        \item $A_2 = \begin{bsmallmatrix}-1&4&-2\\-3&4&0\\-3&1&3\end{bsmallmatrix}$, find $A_2^{11}$ and $A_2^{21}$.
+        \item $A_3 = \begin{bsmallmatrix}1&-3&3\\3&-5&3\\6&-6&4\end{bsmallmatrix}$, find $A_3^{13}$.
+        \item $A_4 = \begin{bsmallmatrix}-1&-2&-2\\1&2&1\\-1&-1&0\end{bsmallmatrix}$.
+        \item $A_5 = \begin{bsmallmatrix}3&2&4\\2&0&2\\4&2&3\end{bsmallmatrix}$ (eigenvalues and eigenvectors).
+        \item $A_6 = \begin{bsmallmatrix}4&0&1\\2&3&2\\1&0&4\end{bsmallmatrix}$, find $\rank(\lambda I - A_6)$ and $A_6^{100}$.
+        \item $A_7 = \begin{bsmallmatrix}4&1&-1\\2&5&-2\\1&1&2\end{bsmallmatrix}$, find $A_7^6$.
+    \end{enumerate}
+
+    \item \textbf{System of Linear ODEs via Diagonalization} \probref{MATH 143: 2021--22 Q6(b)} \\
+    Write $y_1' = y_1 + 4y_2,\; y_2' = 2y_1 + 3y_2$ in matrix form, solve it via diagonalization, and find the particular solution satisfying $y_1(0)=0,\; y_2(0)=0$.
+
+    \item \textbf{Matrix Inversion via Cayley--Hamilton} \probref{MATH 247: 2018--19 Q2(b)} \\
+    Find the inverse of $A = \begin{bmatrix}1&2&3\\2&-1&4\\3&1&1\end{bmatrix}$ using the Cayley--Hamilton theorem.
+
+    \item \textbf{Regular Markov Chains \& Steady-State Vectors} \probref{MATH 143: 2022--23 Q6(b), 2023--24 Q6(b)} \\
+    Define Markov chain and regular Markov chain.
+    (a) Fill in the missing entries of column-stochastic $P = \begin{bsmallmatrix}7/10 & * & 1/5 \\ * & 3/10 & * \\ 1/10 & 3/5 & 3/10\end{bsmallmatrix}$ and find its steady-state vector.
+    (b) Find the steady-state vector of transition matrix $T = \begin{bsmallmatrix}0.5 & 0.4 & 0.6 \\ 0.2 & 0.2 & 0.3 \\ 0.3 & 0.4 & 0.1\end{bsmallmatrix}$.
+\end{enumerate}
+
+% ============================================================================
+\section{Symmetric Matrices, Quadratic Forms, Conics \& SVD}
+% ============================================================================
+\begin{enumerate}[label=\textbf{6.\arabic*.}]
+    \item \textbf{Orthogonal Diagonalization of Conics \& Quadratic Forms} \probref{MATH 143: 2022--23 Q7(a), 2023--24 Q7(a), 2024--25 Q7(a)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Rotate the $xy$-axes to put $5x^2 - 4xy + 8y^2 - 36 = 0$ in standard position and identify the conic.
+        \item Rotate the $xy$-axes to identify $11x^2 + 24xy + 4y^2 - 15 = 0$, giving the rotated equation and angle of rotation.
+        \item Find an orthogonal change of variable eliminating cross-product terms in $Q = x_1^2 - x_3^2 - 4x_1x_2 + 4x_2x_3$, and express $Q$ in the new variables.
+    \end{enumerate}
+
+    \item \textbf{Principal Submatrices \& Classification of Quadratic Forms} \probref{MATH 143: 2021--22 Q7(a), 2022--23 Q7(b), 2023--24 Q7(b), 2024--25 Q7(b)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Explain principal submatrices and define positive definite, negative definite, and indefinite quadratic forms. Classify $A = \begin{bsmallmatrix}3&1&2\\1&-1&3\\2&3&2\end{bsmallmatrix}$ using principal submatrices.
+        \item Classify $B = \begin{bsmallmatrix}2&-1&0\\-1&2&0\\0&0&5\end{bsmallmatrix}$ using eigenvalues.
+        \item Find all values of $k$ for which $5x_1^2 + x_2^2 + kx_3^2 + 4x_1x_2 - 2x_1x_3 - 2x_2x_3$ is (i) positive definite, (ii) indefinite.
+    \end{enumerate}
+
+    \item \textbf{Congruence Diagonalization, Rank, Index \& Signature} \probref{MATH 143: 2024--25 Q6(b)} \\
+    For $A = \begin{bmatrix}1&-3&2\\-3&7&-5\\2&-5&8\end{bmatrix}$, find a nonsingular matrix $P$ such that $P^T A P = D$ is diagonal. Write down the rank, index, and signature, and identify the geometrical object $X^T A X = \text{Constant}$.
+
+    \item \textbf{Singular Value Decomposition (SVD)} \probref{MATH 143: 2021--22 Q7(b), 2022--23 Q7(c), 2023--24 Q7(c), 2024--25 Q7(c)} \\
+    Define singular values of a matrix, and find a singular value decomposition ($A = U\Sigma V^T$) for:
+    \[
+    \text{(a) } A = \begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}, \qquad
+    \text{(b) } B = \begin{bmatrix}1&0\\1&1\\-1&1\end{bmatrix}.
+    \]
+\end{enumerate}
+
+% ============================================================================
+\section{Hermitian/Unitary Matrices \& Discrete/Graphics Applications}
+% ============================================================================
+\begin{enumerate}[label=\textbf{7.\arabic*.}]
+    \item \textbf{Hermitian, Skew-Hermitian \& Unitary Diagonalization} \probref{MATH 143: 2021--22 Q8(a), 2022--23 Q8(a), 2023--24 Q8(a), 2024--25 Q8(a)} \\
+    Define Hermitian, skew-Hermitian, and unitary matrices.
+    \begin{enumerate}[label=(\alph*)]
+        \item For $A = \begin{bsmallmatrix}2&1+i\\1-i&3\end{bsmallmatrix}$, verify that its eigenvalues are real, eigenvectors from distinct eigenspaces are orthogonal, and find a unitary matrix $P$ such that $P^* A P$ is diagonal.
+        \item For $H = \begin{bsmallmatrix}3&2-3i\\2+3i&-1\end{bsmallmatrix}$, examine whether its eigenvalues are real and verify that eigenvectors from different eigenspaces are orthogonal.
+    \end{enumerate}
+
+    \item \textbf{Directed Graphs \& $r$-Step Connections} \probref{MATH 143: 2022--23 Q8(b), 2023--24 Q8(b), 2024--25 Q8(b)} \\
+    \begin{enumerate}[label=(\alph*)]
+        \item Given vertex matrix $M = \begin{bsmallmatrix}0&1&1&1\\1&0&0&0\\0&1&0&1\\0&1&1&0\end{bsmallmatrix}$, draw the directed graph, find the number of $1$-, $2$-, and $3$-step connections from $P_1$ to $P_2$, and verify by listing the walks.
+        \item Given vertex matrix $A = \begin{bsmallmatrix}0&1&1&0\\1&0&1&0\\1&0&0&1\\0&1&1&0\end{bsmallmatrix}$, draw the directed graph and find the number of $1$-, $2$-, and $3$-step connections from $P_4$ to $P_3$.
+        \item Construct the vertex matrix of the $5$-vertex directed graph shown below ($P_1\to P_2$, $P_1\leftrightarrow P_3$, $P_2\to P_5$, $P_5\to P_3$, $P_3\leftrightarrow P_4$).
+    \end{enumerate}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8, >=Latex, font=\scriptsize]
+        \node[circle,fill,inner sep=1.2pt,label=left:$P_1$] (P1) at (-1.5,0) {};
+        \node[circle,fill,inner sep=1.2pt,label=above:$P_2$] (P2) at (0,1.2) {};
+        \node[circle,fill,inner sep=1.2pt,label=right:$P_3$] (P3) at (1.5,0) {};
+        \node[circle,fill,inner sep=1.2pt,label=below:$P_4$] (P4) at (0.7,-1.3) {};
+        \node[circle,fill,inner sep=1.2pt,label=below:$P_5$] (P5) at (-0.9,-1.0) {};
+        \draw[->] (P1) -- (P2);
+        \draw[<->] (P1) -- (P3);
+        \draw[->] (P2) -- (P5);
+        \draw[->] (P5) -- (P3);
+        \draw[<->] (P3) -- (P4);
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Hill $2$-Cipher Cryptography ($\bmod\,26$)} \probref{MATH 143: 2021--22 Q8(b), 2022--23 Q8(c), 2023--24 Q8(c), 2024--25 Q8(c)} \\
+    (a) Encipher \texttt{DARK NIGHT} using $E = \begin{bsmallmatrix}1&3\\2&1\end{bsmallmatrix}$.
+    (b) Decode \texttt{SAKNOXAOJX} given $E = \begin{bsmallmatrix}4&1\\3&2\end{bsmallmatrix}$.
+    (c) Decode \texttt{GTNKGKDUSK} given $E = \begin{bsmallmatrix}5&6\\2&3\end{bsmallmatrix}$.
+    (d) Decode the Hill $2$-cipher \texttt{LNGIHGYBVRENJYQO} if the last four plaintext letters are known to be \texttt{ATOM}.
+
+    \item \textbf{Computer Graphics Transformations} \probref{MATH 143: 2021--22 Q8(c)} \\
+    Let View~I be the unit square in the $xy$-plane with vertices $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, and $(0,1,0)$.
+    (i) Write the coordinate matrix of View~I.
+    (ii) Find the coordinate matrix after scaling by $-3/2$ in the $x$-direction and $1/2$ in the $y$-direction, and sketch the scaled view.
+    (iii) Find the coordinate matrix after rotating View~I by $-60^\circ$ about the $z$-axis, and sketch the rotated view.
+\end{enumerate}
+
+\end{document}

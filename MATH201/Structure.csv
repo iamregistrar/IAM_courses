@@ -1,0 +1,7 @@
+Category,Order,Title,Duration((hr),Grade,Category_Weight,Description,External_links
+Assignment,1,7-Day Linear Algebra Problem Set,,100,0.1,"Condensed 7-day B&W worksheet covering all unique Linear Algebra problems from BUET Term Finals (MATH 143 2021-2025 & MATH 247 2016-2022), with detailed colored solutions",Assignment/MATH201_7Day_Assignment.pdf; Assignment/MATH201_7Day_Assignment_Solutions.pdf
+Exam,1,Comprehensive Examination - Set I,3,210,0.9,"Standard 3-hour comprehensive exam covering all 7 days (Section A & Section B, answer 3 of 4 each, 35 marks per question), with solutions and marking scheme",Exams/Exam1.pdf; Exams/Exam1_sol.pdf
+Exam,2,Comprehensive Examination - Set II,3,210,0.9,"Standard 3-hour comprehensive exam covering all 7 days (Section A & Section B, answer 3 of 4 each, 35 marks per question), with solutions and marking scheme",Exams/Exam2.pdf; Exams/Exam2_sol.pdf
+Resources,1,7-Day Comprehensive Academic Notes (Linear Algebra),,,,"Topic-wise 7-day notes with formula reference boxes, rigorous theory, geometric diagrams, and worked examples",Readings/MATH201_7Day_Notes.pdf
+Resources,2,BUET MATH 143 Term Final Archive (Linear Algebra),,,,"Source exam PDFs (2021-2022 to 2024-2025)",Linear Algebra/
+Resources,3,BUET MATH 247 Term Final Archive (Linear Algebra Section),,,,"Source exam PDFs (2016-2017 to 2021-2022; Q1-Q3 Linear Algebra)","Linear Algebra, Laplace Transform and Fourier Analysis/"
